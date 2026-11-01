@@ -21,7 +21,11 @@ python second_sight.py --camera-smoke-test --max-frames 30
 
 ## Recording
 
-Each command counts down for 5 s, then records. A preview window shows the
+Each command counts down for 5 s, then spends about 2 s measuring the
+camera's real frame rate (those frames are discarded, not recorded), then
+records. The camera on this Mac reports 15 fps but delivers about 30, so the
+video file is saved at the **measured** rate and plays in real time; the
+reported and measured rates are both stored in the metadata. A preview window shows the
 elapsed time. **Press the number keys in the preview window** at the moments
 the scene describes (for example 1 = occlusion starts, 2 = occlusion ends);
 they are saved against the exact frame. Press `q` to stop early.
@@ -50,7 +54,14 @@ Output per recording, e.g. `recordings/S5/`:
 |---|---|
 | `S5-rep1-<time>.mp4` | H.264 video, frames in capture order |
 | `S5-rep1-<time>.timestamps.csv` | One row per captured frame: capture time, read time, gap, estimated skipped camera frames, marker key, video frame number (`-1` = dropped by the recorder) |
-| `S5-rep1-<time>.meta.json` | Scene, steps, camera, codec, frame counts, gap statistics, markers |
+| `S5-rep1-<time>.meta.json` | Scene, steps, camera, codec, reported vs measured fps, frame counts, gap statistics, long gaps, markers |
+
+`camera_frames_skipped_est` = round(gap ÷ measured period) − 1. A long gap
+may be skipped camera frames **or** a capture delay; timestamps alone cannot
+tell them apart, so long gaps are listed in the metadata rather than
+interpreted. Recordings made before this fix (e.g. the diagnostic S1-modified
+run) have a 15 fps container and play at half speed in a normal player; their
+timestamp sidecars are correct and replay is unaffected.
 
 Disk use (measured on synthetic 1080p content): avc1 ≈ 0.3 MB/s, so all 30
 recordings ≈ 0.5 GB. `--codec mjpg` is ≈ 13 MB/s (≈ 20 GB in total).
