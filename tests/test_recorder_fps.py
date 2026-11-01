@@ -163,7 +163,11 @@ class MisreportingCameraTests(unittest.TestCase):
         # A 3-period gap at the real 30 fps is 2 frames, not 0 as a 15 fps report implies.
         self.assertEqual("2", rows[60]["camera_frames_skipped_est"])
         self.assertEqual(2, meta["camera_frames_skipped_est_total"])
-        self.assertEqual([{"capture_index": 60, "gap_s": 0.1, "periods": 3.0}], meta["long_gaps"])
+        self.assertEqual(1, len(meta["long_gaps"]))
+        gap = meta["long_gaps"][0]
+        self.assertEqual({"capture_index": 60, "gap_s": 0.1, "periods": 3.0},
+                         {k: gap[k] for k in ("capture_index", "gap_s", "periods")})
+        self.assertEqual("camera_wait", gap["attributed_to"])
         self.assertIn("cannot distinguish", meta["skip_estimate_note"])
 
     def test_unusable_calibration_falls_back_and_says_so(self) -> None:

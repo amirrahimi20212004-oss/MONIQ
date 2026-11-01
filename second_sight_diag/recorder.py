@@ -33,7 +33,16 @@ CSV_FIELDS = (
     "gap_s",
     "camera_frames_skipped_est",
     "marker",
+    "outside_read_ms",
 )
+TIMESTAMP_SEMANTICS = {
+    "capture_monotonic": "application time.monotonic() taken immediately after camera.read() returns",
+    "capture_wall": "application time.time() taken immediately after camera.read() returns",
+    "read_ms": "time blocked inside camera.read() (waiting for the camera)",
+    "outside_read_ms": "time from the previous frame's capture to this read starting (recorder work: preview, CSV, queue)",
+    "sensor_exposure_timestamp": "not available: OpenCV's AVFoundation capture path does not expose it",
+    "camera_frames_skipped_est": "per-row estimate from the nominal container period; a gap never proves a physical frame drop",
+}
 CODECS = {"avc1": ".mp4", "mp4v": ".mp4", "mjpg": ".avi"}
 _STOP = object()
 
@@ -158,6 +167,7 @@ def record_session(
         read_start = clock()
         ok, frame = camera.read()
         captured = clock()
+        captured_wall = wall_clock()
         if not ok or frame is None or not getattr(frame, "size", 0):
             result.read_failures += 1
             state["failures"] += 1
@@ -182,7 +192,7 @@ def record_session(
                 marker = key
         if captured - state["started"] >= duration_s:
             state["stop"] = True
-        return frame, read_start, captured, marker
+        return frame, read_start, captured, captured_wall, marker
 
     # Phase 1: pre-roll. Read and discard frames to measure the real rate.
     calibration_times: list[float] = []
@@ -243,8 +253,9 @@ def record_session(
     worker.start()
 
     gaps: list[float] = []
-    long_gaps: list[dict] = []
-    skipped_total = 0
+    capture_times: list[float] = []
+    read_times: list[float] = []
+    outside_times: list[Optional[float]] = []
     started = first[2]
     previous: Optional[float] = None
 
@@ -252,18 +263,17 @@ def record_session(
         rows = csv.DictWriter(handle, fieldnames=CSV_FIELDS)
         rows.writeheader()
 
-        def store(frame, read_start: float, captured: float, marker: str) -> None:
-            nonlocal previous, skipped_total
+        def store(frame, read_start: float, captured: float, captured_wall: float,
+                  marker: str) -> None:
+            nonlocal previous
             gap = None if previous is None else captured - previous
             skipped = None if gap is None else max(0, round(gap / period) - 1)
+            outside = None if previous is None else max(0.0, read_start - previous)
             if gap is not None:
                 gaps.append(gap)
-                skipped_total += skipped
-                if gap > LONG_GAP_PERIODS * period:
-                    long_gaps.append(
-                        {"capture_index": result.frames_captured, "gap_s": round(gap, 5),
-                         "periods": round(gap / period, 2)}
-                    )
+            capture_times.append(captured)
+            read_times.append(captured - read_start)
+            outside_times.append(outside)
             previous = captured
 
             if frame.shape[:2] != (height, width):
@@ -288,11 +298,12 @@ def record_session(
                     "capture_index": result.frames_captured,
                     "video_frame": video_frame,
                     "capture_monotonic": f"{captured:.6f}",
-                    "capture_wall": f"{wall_clock():.6f}",
+                    "capture_wall": f"{captured_wall:.6f}",
                     "read_ms": f"{(captured - read_start) * 1000:.3f}",
                     "gap_s": "" if gap is None else f"{gap:.6f}",
                     "camera_frames_skipped_est": "" if skipped is None else skipped,
                     "marker": marker,
+                    "outside_read_ms": "" if outside is None else f"{outside * 1000:.3f}",
                 }
             )
             result.frames_captured += 1
@@ -315,6 +326,7 @@ def record_session(
         (result.frames_captured - 1) / result.duration_s if result.duration_s > 0 else None
     )
     median_gap = statistics.median(gaps) if gaps else None
+    timing = timing_report(capture_times, read_times, outside_times)
     container_duration = result.frames_written / container_fps
     meta = {
         **(metadata or {}),
@@ -345,9 +357,18 @@ def record_session(
             None if not median_gap else round(1.0 / median_gap, 3)
         ),
         "gap_stats": _gap_stats(gaps),
-        "camera_frames_skipped_est_total": skipped_total,
+        "camera_frames_skipped_est_total": timing["gap_excess_periods_total"],
         "skip_estimate_note": SKIP_ESTIMATE_NOTE,
-        "long_gaps": long_gaps,
+        "long_gaps": timing["long_gaps"],
+        "fps_per_second": timing["fps_per_second"],
+        "fps_variation": timing["fps_variation"],
+        "delay_breakdown": timing["delay_breakdown"],
+        "timestamp_semantics": TIMESTAMP_SEMANTICS,
+        "container_fps_note": (
+            "nominal only: the container plays every frame at container_fps, which may not "
+            "match real capture timing (see container_to_capture_duration_ratio). Scientific "
+            "replay must use the timestamps CSV."
+        ),
         "markers": result.markers,
         "stopped_by": result.stopped_by,
         "write_errors": write_errors,
@@ -358,6 +379,83 @@ def record_session(
     }
     meta_path.write_text(json.dumps(meta, indent=2, sort_keys=True), encoding="utf-8")
     return result
+
+
+def timing_report(
+    capture_times: list[float],
+    read_times: list[float],
+    outside_times: list[Optional[float]],
+) -> dict:
+    """Timing summary computed from the recording's own timestamps.
+
+    Long gaps are judged against the recording's median gap, not the nominal
+    container rate. Each is attributed to waiting inside camera.read() or to
+    recorder work outside it when one clearly dominates. A long gap is never
+    evidence on its own that the camera dropped a frame.
+    """
+    gaps = [b - a for a, b in zip(capture_times, capture_times[1:])]
+    report: dict = {
+        "long_gaps": [],
+        "gap_excess_periods_total": 0,
+        "fps_per_second": [],
+        "fps_variation": None,
+        "delay_breakdown": None,
+    }
+    if not gaps:
+        return report
+    median = statistics.median(gaps)
+    counts = {"camera_wait": 0, "recorder_delay": 0, "mixed": 0}
+    for i, gap in enumerate(gaps, start=1):
+        if median > 0:
+            report["gap_excess_periods_total"] += max(0, round(gap / median) - 1)
+        if median > 0 and gap > LONG_GAP_PERIODS * median:
+            read, outside = read_times[i], outside_times[i] or 0.0
+            cause = (
+                "camera_wait" if read >= 0.5 * gap
+                else "recorder_delay" if outside >= 0.5 * gap
+                else "mixed"
+            )
+            counts[cause] += 1
+            report["long_gaps"].append(
+                {"capture_index": i, "gap_s": round(gap, 5), "periods": round(gap / median, 2),
+                 "read_ms": round(read * 1000, 3), "outside_read_ms": round(outside * 1000, 3),
+                 "attributed_to": cause}
+            )
+    start = capture_times[0]
+    whole_seconds = int(capture_times[-1] - start)
+    per_second = [0] * whole_seconds
+    for t in capture_times:
+        k = int(t - start)
+        if k < whole_seconds:
+            per_second[k] += 1
+    report["fps_per_second"] = per_second
+    if per_second:
+        report["fps_variation"] = {
+            "windows": len(per_second),
+            "min": min(per_second),
+            "median": statistics.median(per_second),
+            "max": max(per_second),
+            "stdev": round(statistics.pstdev(per_second), 3),
+            "note": "frames counted in each complete 1 s window from the first recorded frame",
+        }
+    outside = [o for o in outside_times if o is not None]
+    report["delay_breakdown"] = {
+        "read_ms": _ms_stats(read_times),
+        "outside_read_ms": _ms_stats(outside),
+        "long_gap_attribution": counts,
+    }
+    return report
+
+
+def _ms_stats(values: list[float]) -> Optional[dict]:
+    if not values:
+        return None
+    ordered = sorted(values)
+    return {
+        "median": round(statistics.median(ordered) * 1000, 3),
+        "p95": round(ordered[min(len(ordered) - 1, round(0.95 * (len(ordered) - 1)))] * 1000, 3),
+        "max": round(ordered[-1] * 1000, 3),
+    }
 
 
 def result_dict(result: RecordingResult) -> dict:
