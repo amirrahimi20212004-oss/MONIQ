@@ -1,7 +1,40 @@
+# Environment and generated files
 .venv/
 __pycache__/
 *.pyc
-*.pt
-*.jpg
-logs/
+.pytest_cache/
 .DS_Store
+*.egg-info/
+build/
+dist/
+
+# Model weights (re-downloadable, large)
+*.pt
+*.onnx
+*.mlpackage/
+*.engine
+
+# Private camera imagery and recordings (may show homes or people)
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.mov
+*.mp4
+*.avi
+*.mkv
+recordings/
+captures/
+runs/
+
+# Event logs reveal home contents and routines
+logs/
+*.jsonl
+*.log
+
+# Credentials
+.env
+.env.*
+*.key
+*.pem
+secrets/
