@@ -351,6 +351,7 @@ class RecorderTests(unittest.TestCase):
             duration_s=10.0, codec="mp4v", reported_fps=30.0,
             writer_factory=cv2.VideoWriter, fourcc=cv2.VideoWriter_fourcc,
             clock=clock, wall_clock=lambda: 1.7e9,
+            calibration_frames=0,  # these tests cover recording, not calibration
         )
         options.update(kwargs)
         path = Path(tmp) / "S1" / "S1-rep1-test.mp4"
