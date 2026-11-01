@@ -26,9 +26,9 @@ SCENES: dict[str, Scene] = {
     s.scene_id: s
     for s in (
         Scene(
-            "S1", "Static desk", 60, "fixed on stand",
-            ("Phone, cup and book on a plain desk, all fully in frame.",
-             "Do not touch anything or walk into view for 60 s."),
+            "S1", "Static tabletop: phone + toilet roll", 60, "fixed on stand",
+            ("Plain tabletop. Phone screen-up, entirely in frame. Toilet roll standing apart from it.",
+             "Camera fixed; no hands in view; nothing moves for 60 s."),
             {"9": "anything unexpected"},
         ),
         Scene(

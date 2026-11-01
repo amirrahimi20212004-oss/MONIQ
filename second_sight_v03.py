@@ -388,6 +388,11 @@ class RunTracer:
             detector_conf_before_tracker=args.confidence,
             source=type(source).__name__,
             source_nominal_fps=getattr(source, "nominal_fps", None),
+            camera_frames_skipped_est_basis=(
+                "source nominal fps; for a live camera this is CAP_PROP_FPS, which can be "
+                "wrong (this Mac's camera reports 15 but delivers ~30), so treat the "
+                "estimate as unreliable for live runs"
+            ),
             timestamp_source=getattr(source, "timestamp_source", "unknown"),
             probe=probe_note,
             environment=environment_info(),

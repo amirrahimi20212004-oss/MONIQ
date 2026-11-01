@@ -13,6 +13,7 @@ Examples:
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 import time
 from datetime import datetime
@@ -97,7 +98,8 @@ def main(argv=None) -> int:
         for remaining in range(args.countdown, 0, -1):
             print(f"Recording starts in {remaining}...")
             time.sleep(1)
-        print("RECORDING")
+        print("Measuring the camera's real frame rate (~2 s, not recorded); "
+              "recording starts when the preview window opens.")
         window = f"Second Sight recorder - {scene.scene_id}"
         preview = None if args.no_preview else make_preview(scene, window)
         result = record_session(
@@ -135,6 +137,10 @@ def main(argv=None) -> int:
                 pass
 
     _, meta_path = sidecar_paths(video_path)
+    meta = json.loads(meta_path.read_text())
+    print(f"Camera reported {meta['camera_reported_fps']} fps; measured "
+          f"{meta['calibration_measured_fps']} fps; video saved at {meta['container_fps']} fps "
+          f"({meta['container_fps_source']})")
     print(f"Stopped by: {result.stopped_by}")
     print(f"Captured {result.frames_captured} frames in {result.duration_s:.1f} s; "
           f"written {result.frames_written}, recorder dropped {result.recorder_dropped}, "
