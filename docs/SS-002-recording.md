@@ -21,11 +21,9 @@ python second_sight.py --camera-smoke-test --max-frames 30
 
 ## Recording
 
-Each command counts down for 5 s, then spends about 2 s measuring the
-camera's real frame rate (those frames are discarded, not recorded), then
-records. The camera on this Mac reports 15 fps but delivers about 30, so the
-video file is saved at the **measured** rate and plays in real time; the
-reported and measured rates are both stored in the metadata. A preview window shows the
+Each command shows a live preview during a 5 s countdown (so opening the
+window does not delay the first recorded frame), spends about 2 s on a frame
+rate pre-roll (discarded, not recorded), then records. A preview window shows the
 elapsed time. **Press the number keys in the preview window** at the moments
 the scene describes (for example 1 = occlusion starts, 2 = occlusion ends);
 they are saved against the exact frame. Press `q` to stop early.
@@ -53,15 +51,28 @@ Output per recording, e.g. `recordings/S5/`:
 | File | Contents |
 |---|---|
 | `S5-rep1-<time>.mp4` | H.264 video, frames in capture order |
-| `S5-rep1-<time>.timestamps.csv` | One row per captured frame: capture time, read time, gap, estimated skipped camera frames, marker key, video frame number (`-1` = dropped by the recorder) |
-| `S5-rep1-<time>.meta.json` | Scene, steps, camera, codec, reported vs measured fps, frame counts, gap statistics, long gaps, markers |
+| `S5-rep1-<time>.timestamps.csv` | One row per captured frame: sequential capture index, video frame number (`-1` = dropped by the recorder), monotonic and wall capture time, time blocked in `camera.read()` (`read_ms`), recorder time outside it (`outside_read_ms`), gap, marker key |
+| `S5-rep1-<time>.meta.json` | Scene, camera, codec, reported vs pre-roll fps, **nominal** container fps, duration, median fps, fps in each 1 s window, long gaps attributed to camera wait or recorder delay, timestamp semantics, markers |
 
-`camera_frames_skipped_est` = round(gap ÷ measured period) − 1. A long gap
-may be skipped camera frames **or** a capture delay; timestamps alone cannot
-tell them apart, so long gaps are listed in the metadata rather than
-interpreted. Recordings made before this fix (e.g. the diagnostic S1-modified
-run) have a 15 fps container and play at half speed in a normal player; their
-timestamp sidecars are correct and replay is unaffected.
+### Timing: what to trust
+
+- **The timestamps CSV is the only authoritative timing.** Scientific replay
+  (`second_sight_v03.py --replay`, `tools/detect_trace.py`) uses it.
+- Timestamps are **application read times**: taken immediately after
+  `camera.read()` returns. Sensor exposure timestamps are not available
+  through OpenCV's AVFoundation capture path.
+- **The video file's frame rate is nominal.** The camera's rate varies during
+  a recording (measured: 16–30 fps within one minute), so a player may show
+  the wrong duration and per-frame times (e.g. the S1-rep2 diagnostic plays
+  73.5 s for 60 s of capture). Check `container_to_capture_duration_ratio`.
+  Do not read event times off a video player; use frame numbers and the CSV.
+- A long gap shows when a frame arrived, not why. `attributed_to` says
+  whether the recorder was waiting inside `camera.read()` or busy outside it;
+  **neither proves a physical camera frame was dropped**. The per-row
+  `camera_frames_skipped_est` uses the nominal period and is indicative only.
+- Recordings made before these fixes keep their original files: their
+  `capture_wall` was taken after the preview (up to ~0.23 s late) and they
+  have no `outside_read_ms` column. Their monotonic timestamps are correct.
 
 Disk use (measured on synthetic 1080p content): avc1 ≈ 0.3 MB/s, so all 30
 recordings ≈ 0.5 GB. `--codec mjpg` is ≈ 13 MB/s (≈ 20 GB in total).
