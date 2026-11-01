@@ -146,7 +146,9 @@ class VideoSource:
     def read(self) -> tuple[bool, object, float]:
         ok, frame = self._capture.read()
         index = self._count
-        if self._timestamps:
+        if not ok:
+            timestamp = 0.0  # end of video: no frame, so no timestamp claim
+        elif self._timestamps:
             if index < len(self._timestamps):
                 timestamp = self._timestamps[index] - self._timestamps[0]
             else:  # more video frames than sidecar rows: extrapolate, flagged
