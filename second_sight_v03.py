@@ -46,6 +46,18 @@ from second_sight_core import (
     TrackState,
 )
 from second_sight_core.event_log import JsonlEventLog
+from second_sight_diag.probe import UltralyticsProbe
+from second_sight_diag.recorder import read_timestamps, sidecar_paths
+from second_sight_diag.trace import (
+    FrameClock,
+    StageStats,
+    StageTimer,
+    TraceWriter,
+    bbox_list,
+    config_dict,
+    describe_records,
+    environment_info,
+)
 
 APP_NAME = "SECOND SIGHT V0.3"
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".bmp"}
@@ -87,9 +99,16 @@ class FrameSource(Protocol):
 
 class CameraSource:
     finite = False
+    source_frame = None
+    timestamp_source = "monotonic_after_read"
 
     def __init__(self, camera: object) -> None:
         self._camera = camera
+        try:
+            fps = float(camera.get(cv2.CAP_PROP_FPS))
+        except Exception:
+            fps = 0.0
+        self.nominal_fps = fps if fps > 0 else None
 
     def read(self) -> tuple[bool, object, float]:
         ok, frame = self._camera.read()
@@ -100,7 +119,12 @@ class CameraSource:
 
 
 class VideoSource:
-    """Replays a recorded clip using its own timestamps (deterministic)."""
+    """Replays a recorded clip using its own timestamps (deterministic).
+
+    Recordings from tools/record_session.py carry a timestamps sidecar with
+    the real capture times; those are used when present. Other clips use the
+    container timestamps as before.
+    """
 
     finite = True
 
@@ -110,12 +134,32 @@ class VideoSource:
             raise OSError(f"Cannot open video: {path}")
         fps = self._capture.get(cv2.CAP_PROP_FPS)
         self._fps = fps if fps and fps > 0 else 30.0
+        self.nominal_fps = self._fps
         self._count = 0
+        self.source_frame: Optional[int] = None
+        timestamps_path, _ = sidecar_paths(Path(path))
+        self._timestamps = (
+            read_timestamps(Path(path)) if timestamps_path.exists() else None
+        )
+        self.timestamp_source = "sidecar" if self._timestamps else "container"
 
     def read(self) -> tuple[bool, object, float]:
         ok, frame = self._capture.read()
-        position = self._capture.get(cv2.CAP_PROP_POS_MSEC) / 1000.0
-        timestamp = position if position > 0 else self._count / self._fps
+        index = self._count
+        if self._timestamps:
+            if index < len(self._timestamps):
+                timestamp = self._timestamps[index] - self._timestamps[0]
+            else:  # more video frames than sidecar rows: extrapolate, flagged
+                self.timestamp_source = "sidecar_exhausted"
+                last = len(self._timestamps) - 1
+                timestamp = (
+                    self._timestamps[last] - self._timestamps[0]
+                    + (index - last) / self._fps
+                )
+        else:
+            position = self._capture.get(cv2.CAP_PROP_POS_MSEC) / 1000.0
+            timestamp = position if position > 0 else self._count / self._fps
+        self.source_frame = index
         self._count += 1
         return ok, frame, timestamp
 
@@ -127,6 +171,7 @@ class ImageSource:
     """Repeats one still image at a synthetic frame rate (a static scene)."""
 
     finite = True
+    timestamp_source = "synthetic"
 
     def __init__(self, path: Path, frames: int, fps: float = 10.0) -> None:
         self._image = cv2.imread(str(path))
@@ -134,9 +179,12 @@ class ImageSource:
             raise OSError(f"Cannot read image: {path}")
         self._frames = frames
         self._fps = fps
+        self.nominal_fps = fps
         self._count = 0
+        self.source_frame: Optional[int] = None
 
     def read(self) -> tuple[bool, object, float]:
+        self.source_frame = self._count
         if self._count >= self._frames:
             return False, None, 0.0
         timestamp = self._count / self._fps
@@ -168,6 +216,7 @@ class Pipeline:
         self.core_latencies: list[float] = []
         self.event_counts: dict[str, int] = {}
         self.spoken: list[str] = []
+        self.last_speech: list[str] = []
 
     def process(
         self,
@@ -182,6 +231,7 @@ class Pipeline:
         events = self.detector.process(self.memory, result)
         requests = [self.policy.consider(event) for event in events]
         self.core_latencies.append(time.perf_counter() - started)
+        self.last_speech = []
 
         for event, request in zip(events, requests):
             self.event_counts[event.type.value] = (
@@ -194,6 +244,7 @@ class Pipeline:
             if request is None:
                 continue
             self.spoken.append(request.message)
+            self.last_speech.append(request.message)
             if self.announcer is not None:
                 self.announcer.offer(
                     PlannedAnnouncement(
@@ -298,6 +349,115 @@ def print_summary(
     print(f"speech requests: {len(pipeline.spoken)}")
 
 
+def _peak_rss_mb() -> float:
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return peak / (1 if sys.platform == "darwin" else 1024) / 1_048_576
+
+
+class RunTracer:
+    """Opt-in per-frame diagnostics (--trace). Observes only."""
+
+    def __init__(
+        self,
+        path: Path,
+        args: argparse.Namespace,
+        config: TemporalConfig,
+        source: FrameSource,
+        model: object,
+    ) -> None:
+        self.writer = TraceWriter(path)
+        self.probe: Optional[UltralyticsProbe] = None
+        probe_note = "model has no callback API (test double)"
+        if hasattr(model, "add_callback"):
+            try:
+                self.probe = UltralyticsProbe()
+                self.probe.attach(model)
+                probe_note = "attached before first track() call"
+            except RuntimeError as error:
+                self.probe = None
+                probe_note = str(error)
+        self.clock = FrameClock(getattr(source, "nominal_fps", None))
+        self.stats = StageStats()
+        self._previous_write_ms: Optional[float] = None
+        self.writer.start(
+            started_wall=datetime.now().isoformat(timespec="seconds"),
+            argv=sys.argv,
+            args={k: str(v) for k, v in vars(args).items()},
+            temporal_config=config_dict(config),
+            tracker="bytetrack.yaml",
+            detector_conf_before_tracker=args.confidence,
+            source=type(source).__name__,
+            source_nominal_fps=getattr(source, "nominal_fps", None),
+            timestamp_source=getattr(source, "timestamp_source", "unknown"),
+            probe=probe_note,
+            environment=environment_info(),
+        )
+
+    def frame(
+        self,
+        *,
+        frame_index: int,
+        now: float,
+        frame_size: tuple[int, int],
+        timer: StageTimer,
+        consumed: list[RawDetection],
+        events: list[Event],
+        pipeline: Pipeline,
+        source: FrameSource,
+    ) -> None:
+        self.stats.add(timer)
+        observed = (
+            self.probe.take()
+            if self.probe is not None
+            else {"available": False, "detector": [], "tracker_ran": False,
+                  "tracker_outputs": [], "tracker_state": None}
+        )
+        write_start = time.perf_counter()
+        self.writer.frame(
+            frame_index=frame_index,
+            timestamp=round(now, 6),
+            source_frame=getattr(source, "source_frame", None),
+            timestamp_source=getattr(source, "timestamp_source", "unknown"),
+            frame_size=list(frame_size),
+            **self.clock.tick(now),
+            timing_ms=timer.as_ms(),
+            previous_trace_write_ms=self._previous_write_ms,
+            detector_available=observed["available"],
+            detector=observed["detector"],
+            tracker_ran=observed["tracker_ran"],
+            tracker_outputs=observed["tracker_outputs"],
+            tracker_state=observed["tracker_state"],
+            consumed=[
+                {"tracker_id": d.tracker_id, "label": d.label,
+                 "conf": round(d.confidence, 4), "bbox": bbox_list(d.bbox)}
+                for d in consumed
+            ],
+            passthrough_without_ids=bool(consumed)
+            and all(d.tracker_id is None for d in consumed),
+            records=describe_records(pipeline.memory, frame_index, now),
+            camera_status=pipeline.memory.camera_status.value,
+            events=[e.to_dict() for e in events],
+            speech=list(pipeline.last_speech),
+        )
+        self._previous_write_ms = round((time.perf_counter() - write_start) * 1000, 3)
+
+    def close(self, pipeline: Pipeline, frames: int, wall_seconds: float) -> dict:
+        summary = {
+            "frames": frames,
+            "wall_seconds": round(wall_seconds, 3),
+            "effective_fps": round(frames / wall_seconds, 3) if wall_seconds > 0 else None,
+            "stage_ms": self.stats.summary(),
+            "peak_rss_mb": round(_peak_rss_mb(), 1),
+            "events": dict(sorted(pipeline.event_counts.items())),
+            "speech_requests": len(pipeline.spoken),
+        }
+        try:
+            self.writer.end(**summary)
+        finally:
+            self.writer.close()
+        return summary
+
+
 def build_source(args: argparse.Namespace) -> Optional[FrameSource]:
     if args.replay is not None:
         try:
@@ -345,6 +505,14 @@ def run(
         config, announcer=announcer, event_log=event_log, print_events=not args.quiet
     )
 
+    tracer = None
+    if args.trace:
+        stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+        tracer = RunTracer(
+            args.trace_dir / f"trace-{stamp}.jsonl", args, config, source, model
+        )
+        print(f"Tracing frames to {tracer.writer.path}")
+
     display_enabled = not args.no_display
     inference: list[float] = []
     frames = 0
@@ -357,7 +525,10 @@ def run(
 
     try:
         while True:
+            timer = StageTimer()
+            read_start = time.perf_counter()
             ok, frame, now = source.read()
+            timer.add("read", time.perf_counter() - read_start)
             if not ok or frame is None:
                 if source.finite:
                     print("End of replay.")
@@ -387,19 +558,45 @@ def run(
                 print(f"Inference failed: {error}")
                 return 4
             inference.append(time.perf_counter() - inference_start)
+            timer.add("inference", inference[-1])
 
+            stage_start = time.perf_counter()
             detections = extract_raw_detections(results, getattr(model, "names", {}))
-            pipeline.process(detections, now, frames, width, height)
+            timer.add("extract", time.perf_counter() - stage_start)
+            stage_start = time.perf_counter()
+            events = pipeline.process(detections, now, frames, width, height)
+            timer.add("pipeline", time.perf_counter() - stage_start)
+            frame_index = frames
             frames += 1
 
+            quit_requested = False
             if display_enabled:
                 try:
-                    cv2.imshow(f"{APP_NAME}", draw_overlay(frame, pipeline.memory, now))
-                    if cv2.waitKey(1) & 0xFF == ord("q"):
-                        return 0
+                    stage_start = time.perf_counter()
+                    annotated = draw_overlay(frame, pipeline.memory, now)
+                    timer.add("overlay", time.perf_counter() - stage_start)
+                    stage_start = time.perf_counter()
+                    cv2.imshow(f"{APP_NAME}", annotated)
+                    quit_requested = cv2.waitKey(1) & 0xFF == ord("q")
+                    timer.add("display", time.perf_counter() - stage_start)
                 except cv2.error as error:
                     display_enabled = False
                     print(f"Display unavailable; continuing without preview: {error}")
+            timer.add("loop", time.perf_counter() - read_start)
+
+            if tracer is not None:
+                tracer.frame(
+                    frame_index=frame_index,
+                    now=now,
+                    frame_size=(width, height),
+                    timer=timer,
+                    consumed=detections,
+                    events=events,
+                    pipeline=pipeline,
+                    source=source,
+                )
+            if quit_requested:
+                return 0
 
             if args.max_frames and frames >= args.max_frames:
                 print(f"Completed controlled run of {frames} frames.")
@@ -408,7 +605,15 @@ def run(
         print("Stopped by user.")
         return 0
     finally:
-        print_summary(pipeline, inference, frames, time.perf_counter() - started)
+        wall_seconds = time.perf_counter() - started
+        print_summary(pipeline, inference, frames, wall_seconds)
+        if tracer is not None:
+            summary = tracer.close(pipeline, frames, wall_seconds)
+            print("stage timings (median / p95 ms): " + ", ".join(
+                f"{name} {s['median_ms']:.2f}/{s['p95_ms']:.2f}"
+                for name, s in summary["stage_ms"].items()
+            ))
+            print(f"Trace written to {tracer.writer.path}")
         if announcer is not None:
             announcer.stop()
         if event_log is not None:
@@ -442,6 +647,12 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
         help="Seconds a lost object is remembered before it expires",
     )
     parser.add_argument("--quiet", action="store_true", help="Do not print each event")
+    parser.add_argument(
+        "--trace",
+        action="store_true",
+        help="Write a per-frame diagnostic trace to logs/trace-*.jsonl (observes only)",
+    )
+    parser.add_argument("--trace-dir", type=Path, default=PROJECT_DIR / "logs")
     args = parser.parse_args(argv)
     if not 0.0 < args.confidence <= 1.0:
         parser.error("--confidence must be between 0 and 1")
