@@ -38,3 +38,7 @@ logs/
 *.key
 *.pem
 secrets/
+
+# SS-003 lab: run outputs, detection caches and the local evaluation access log
+lab_results/
+lab_cache/
