@@ -47,21 +47,11 @@ appended to `lab_results/access_log.jsonl`.
 
 ## Validation status
 
-- **Detection scoring:** hand-calculated fixtures and edge cases (duplicates,
-  unmatched predictions, ignore regions, score ordering and ties, empty and
-  unannotated frames, inclusive IoU, strict operating threshold). The AP
-  definition follows COCO's 101-point method but has **not yet been
-  cross-checked against `pycocotools`** (not installed).
-- **Tracking scoring:** hand-computed sequences plus exhaustive brute-force
-  oracles for global ID assignment (IDF1) and the per-frame CLEAR procedure
-  (150 random sequences each). **Not yet cross-checked against TrackEval or
-  py-motmetrics** (not installed). Results carry `validation_level` and must
-  not be cited as reference-equivalent until that cross-check passes.
-- **Cached detections:** the post-hoc rule is proven for its stated
-  conditions; live vs cached output was bitwise identical in end-to-end
-  checks on local footage (see completion report). This holds for this model,
-  software versions and decoded frames only; any other setup must re-run
-  `cache-check` before cached comparisons are treated as authoritative.
+See `docs/SS-003A-validation.md` for the full validation record. In summary:
+- **AP and mAP** match pycocotools 2.0.11, and **CLEAR and identity metrics** match TrackEval 1.3.0.
+- **Provisional:** operating point, confusion, calibration, Frag_strict, SYN-MEM scores and the bootstrap.
+- **Reference packages** (lab only) are pinned in `requirements-lab.txt`.
+- **Cached detections** count as live-equivalent only for setups covered by a verified cache-check run (`cache_scope.py`).
 
 ## Rules enforced in code
 
@@ -73,3 +63,6 @@ appended to `lab_results/access_log.jsonl`.
 - Datasets must be in the register and not `not_downloaded` to be used.
 - Missed-LOST ground truth is a fixed benchmark rule (0.5 s), never derived
   from the configuration being evaluated.
+- SYN-MEM benchmark scenarios refuse holdout seeds unless given a logged
+  `holdout_final` access entry.
+- Cached detections require a covering, verified cache-equivalence run.

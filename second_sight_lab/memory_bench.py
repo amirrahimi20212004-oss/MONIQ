@@ -28,7 +28,7 @@ from second_sight_core import (
     TrackMemory,
 )
 
-from .errors import ScoringError
+from .errors import ScoringError, SplitViolation
 
 BENCHMARK = "SYN-MEM-v1"
 GENERATOR_VERSION = 1
@@ -89,8 +89,22 @@ def _tracker_id(spec: ObjectSpec, t: float) -> int:
     return current
 
 
-def generate(scenario: Scenario, seed: int) -> list[dict]:
+def _require_development(scenario: Scenario, seed: int, holdout_access: Optional[dict]) -> None:
+    """Benchmark scenarios on holdout seeds need a logged holdout_final access."""
+    if scenario not in SCENARIOS + ID_SCENARIOS:
+        return  # ad-hoc test scenarios are not benchmark data
+    from .splits import HOLDOUT, load_split
+    if f"seed-{seed}" not in load_split("syn_mem_v1")[HOLDOUT]:
+        return
+    if not (holdout_access and holdout_access.get("split") == HOLDOUT
+            and holdout_access.get("purpose") == "holdout_final"
+            and holdout_access.get("dataset") == "syn_mem_v1"):
+        raise SplitViolation(f"seed {seed} is SYN-MEM holdout; pass the AccessLog holdout_final entry")
+
+
+def generate(scenario: Scenario, seed: int, holdout_access: Optional[dict] = None) -> list[dict]:
     """Deterministic frames: {t, detections[(gt_id, RawDetection)], visible{gt_id: bool}}."""
+    _require_development(scenario, seed, holdout_access)
     rng = random.Random(f"{BENCHMARK}:{scenario.name}:{seed}")
     frames = []
     n = int(round(scenario.duration_s * scenario.fps))
@@ -125,9 +139,10 @@ def dataset_hash(frames: list[dict]) -> str:
     return hashlib.sha256(json.dumps(canonical, sort_keys=True).encode()).hexdigest()
 
 
-def run_scenario(scenario: Scenario, seed: int, config: Optional[TemporalConfig] = None) -> dict:
+def run_scenario(scenario: Scenario, seed: int, config: Optional[TemporalConfig] = None,
+                 holdout_access: Optional[dict] = None) -> dict:
     config = config or TemporalConfig()
-    frames = generate(scenario, seed)
+    frames = generate(scenario, seed, holdout_access)
     memory, detector, policy = TrackMemory(config), EventDetector(config), SpeechPolicy()
     record_gt: dict[str, set] = {}  # V0.3 record id -> ground-truth object ids it ever covered
     feeder: dict[str, str] = {}  # V0.3 record id -> object that fed it most recently
