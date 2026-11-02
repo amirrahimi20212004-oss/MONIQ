@@ -255,6 +255,7 @@ class OllamaVerifier:
         self._memory = memory or memory_sample
         self.monitor = monitor
         self.log: list[dict] = []
+        self.progress: Optional[Path] = None  # local, git-ignored JSON-lines copy of every query, written as it happens
         self.gui_seen: set = set()
         self.gui_new: list = []
 
@@ -293,6 +294,9 @@ class OllamaVerifier:
         if kind == "decision":
             entry["decision"] = parse_decision(entry["response"])
         self.log.append(entry)
+        if self.progress is not None:
+            with self.progress.open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps(entry) + "\n")
         if self.monitor is not None:
             reason = self.monitor.check(mem)
             if reason:
@@ -527,6 +531,7 @@ def stage_e3(results_dir: Path = RESULTS_DIR) -> Path:
     crop_dir.mkdir(parents=True, exist_ok=True)
     monitor = ResourceMonitor(gate0["memory_before"])
     verifier = OllamaVerifier(monitor)
+    verifier.progress = crop_dir.parent / "progress.jsonl"
     aborted, abort_reason = False, None
 
     # sample (frozen procedure)

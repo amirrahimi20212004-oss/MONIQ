@@ -117,6 +117,22 @@ class PrivacyAndResourceTests(unittest.TestCase):
         self.assertFalse(calls[0]["stream"])
         self.assertEqual(e3.urlparse(e3.OLLAMA_URL).hostname, "127.0.0.1")
 
+    def test_every_query_is_saved_incrementally_even_when_aborting(self):
+        import json
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as tmp:
+            monitor = e3.ResourceMonitor(dict(MEM, swap_used_mb=0.0))  # every sample is a strike
+            v, _ = stub_verifier("yes", monitor=monitor)
+            v.progress = Path(tmp) / "progress.jsonl"
+            v.ask("decision", "cup", b"a", "q1")
+            v.ask("decision", "cup", b"b", "q2")
+            with self.assertRaises(ScoringError):
+                v.ask("decision", "cup", b"c", "q3")
+            lines = [json.loads(l) for l in v.progress.read_text().splitlines()]
+            self.assertEqual([l["tag"] for l in lines], ["q1", "q2", "q3"])
+
     def test_memory_abort_needs_sustained_pressure(self):
         m = e3.ResourceMonitor(dict(MEM))
         high = dict(MEM, swap_used_mb=MEM["swap_used_mb"] + 2000)
