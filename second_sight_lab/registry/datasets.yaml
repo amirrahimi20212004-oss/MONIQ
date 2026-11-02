@@ -1,0 +1,99 @@
+# SS-003 licence and data-provenance register.
+# Status values: not_downloaded | local_private | generated | in_repo_fixture
+# Every flag must be reviewed before the dataset is downloaded or used.
+# Facts marked "verify" were not confirmed from an official page.
+
+datasets:
+  coco_val2017:
+    title: COCO 2017 validation (5,000 images)
+    source: https://cocodataset.org
+    annotations_licence: CC BY 4.0 (COCO Consortium)
+    content_licence: per-image Flickr licences (mix incl. CC BY, CC BY-NC, PDM, CC0); verify per image
+    status: not_downloaded
+    approx_download: "~1 GB images + ~0.25 GB annotations (verify)"
+    flags: {noncommercial: mixed, sharealike: false, attribution_required: true,
+            privacy_sensitive: true, redistribution_restricted: true, review_required: true}
+    notes: Contains people. Do not redistribute images. Not in YOLO11n training data (train2017 is).
+
+  coco8_coco128:
+    title: Ultralytics coco8 / coco128
+    source: Ultralytics configs (local)
+    annotations_licence: CC BY 4.0 (COCO)
+    content_licence: Flickr per image
+    status: not_downloaded
+    flags: {noncommercial: mixed, sharealike: false, attribution_required: true,
+            privacy_sensitive: true, redistribution_restricted: true, review_required: true}
+    notes: EXCLUDED FROM EVALUATION - drawn from COCO train2017, which YOLO11n was trained on.
+
+  open_images_v7_validation:
+    title: Open Images V7 validation subset (household classes)
+    source: https://storage.googleapis.com/openimages/web/download_v7.html
+    annotations_licence: CC BY 4.0 (Google LLC)
+    content_licence: images "listed as" CC BY 2.0; no warranty of per-image licence status
+    status: not_downloaded
+    approx_download: "~0.2 GB for ~500 images + CSVs (verify)"
+    flags: {noncommercial: false, sharealike: false, attribution_required: true,
+            privacy_sensitive: true, redistribution_restricted: true, review_required: true}
+    notes: Labels are not exhaustive; score false positives only on verified image-level labels.
+
+  mot17_train:
+    title: MOT17 training sequences
+    source: https://motchallenge.net/data/MOT17/
+    annotations_licence: CC BY-NC-SA 3.0
+    content_licence: CC BY-NC-SA 3.0; third-party source conditions may also apply
+    status: not_downloaded
+    approx_download: 5.5 GB zip (MOT17.zip); ~2 GB retained
+    flags: {noncommercial: true, sharealike: true, attribution_required: true,
+            privacy_sensitive: true, redistribution_restricted: true, review_required: true}
+    notes: Pedestrians in public spaces. Non-commercial and ShareAlike - needs explicit approval.
+
+  tao_charades:
+    title: TAO (Charades portion)
+    source: https://github.com/TAO-Dataset/tao (annotations via motchallenge.net)
+    annotations_licence: verify (repository MIT licence covers code only)
+    content_licence: Charades - non-commercial research terms, gated access (verify)
+    status: not_downloaded
+    approx_download: "~12.7 GB Charades val frames as listed in TAO-Amodal (verify)"
+    flags: {noncommercial: true, sharealike: unknown, attribution_required: true,
+            privacy_sensitive: true, redistribution_restricted: true, review_required: true}
+    notes: Deferred. Sparse annotation rate to verify.
+
+  homeobjects_3k:
+    title: Ultralytics HomeObjects-3K
+    source: https://docs.ultralytics.com/datasets/detect/homeobjects-3k
+    annotations_licence: AGPL-3.0 per Ultralytics config header (verify)
+    content_licence: verify
+    status: not_downloaded
+    flags: {noncommercial: false, sharealike: true, attribution_required: true,
+            privacy_sensitive: unknown, redistribution_restricted: unknown, review_required: true}
+    notes: Furniture classes for later Home Memory work.
+
+  second_sight_recordings:
+    title: Second Sight private recordings (S1-S10)
+    source: local recordings/ (never uploaded)
+    annotations_licence: private
+    content_licence: private - owner's home
+    status: local_private
+    flags: {noncommercial: true, sharealike: false, attribution_required: false,
+            privacy_sensitive: true, redistribution_restricted: true, review_required: true}
+    notes: Shows the owner's home. Never commit, upload or share imagery or derived frames.
+
+  syn_mem_v1:
+    title: SYN-MEM-v1 generated detection streams
+    source: second_sight_lab/memory_bench.py (deterministic, seeded)
+    annotations_licence: project code
+    content_licence: generated - no imagery
+    status: generated
+    flags: {noncommercial: false, sharealike: false, attribution_required: false,
+            privacy_sensitive: false, redistribution_restricted: false, review_required: false}
+    notes: Engineering test only. Never real-world accuracy evidence.
+
+  lab_toy_fixtures:
+    title: Hand-constructed scoring fixtures
+    source: second_sight_lab/fixtures.py
+    annotations_licence: project code
+    content_licence: no imagery
+    status: in_repo_fixture
+    flags: {noncommercial: false, sharealike: false, attribution_required: false,
+            privacy_sensitive: false, redistribution_restricted: false, review_required: false}
+    notes: Hand-calculated expected values; validates scoring code only.

@@ -1,0 +1,9 @@
+# SS-003 Phase 0 example: verifies scoring code and V0.3 memory behaviour.
+# Uses only hand-constructed fixtures and synthetic streams (no real data).
+experiment: phase0-example
+datasets: [lab_toy_fixtures, syn_mem_v1]
+operating_threshold: 0.55
+memory_benchmark:
+  split_dataset: syn_mem_v1
+  split: development
+  max_seeds: 5

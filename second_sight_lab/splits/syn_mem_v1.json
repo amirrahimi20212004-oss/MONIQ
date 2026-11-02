@@ -1,0 +1,31 @@
+{
+  "dataset": "syn_mem_v1",
+  "unit_type": "generator seed (independent synthetic run)",
+  "salt": "ss003-syn-mem-v1",
+  "holdout_fraction": 0.3,
+  "overrides": {},
+  "development": [
+    "seed-0",
+    "seed-1",
+    "seed-10",
+    "seed-11",
+    "seed-12",
+    "seed-13",
+    "seed-15",
+    "seed-16",
+    "seed-17",
+    "seed-18",
+    "seed-19",
+    "seed-2",
+    "seed-4",
+    "seed-5",
+    "seed-7",
+    "seed-9"
+  ],
+  "holdout": [
+    "seed-14",
+    "seed-3",
+    "seed-6",
+    "seed-8"
+  ]
+}
