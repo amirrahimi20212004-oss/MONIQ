@@ -123,6 +123,12 @@ class DetectionReferenceTests(unittest.TestCase):
         self.assertEqual(IOU_THRESHOLDS[8], iou(gt, pred))
         self.assert_same(det_frames(([("a", gt)], [("a", pred, 0.9)])))
 
+    def test_zero_area_predictions_overlap_nothing(self) -> None:
+        # YOLO emits zero-width boxes clipped at the image edge (seen on COCO).
+        crowd = (0, 0, 40, 40)
+        self.assert_same(det_frames(([("a", A), ("a", crowd, True)],
+                                     [("a", (5, 0, 5, 10), 0.95), ("a", (20, 20, 20, 20), 0.9), ("a", A, 0.5)])))
+
     def test_score_ties_across_frames(self) -> None:
         self.assert_same(det_frames(([("a", A)], [("a", B, 0.5)]), ([("a", A)], [("a", A, 0.5)]),
                                     ([("a", B)], [("a", B, 0.5), ("a", A, 0.5)])))

@@ -1,4 +1,4 @@
-"""CLI: python -m second_sight_lab {run,verify,cache-check,register}"""
+"""CLI: python -m second_sight_lab {run,verify,cache-check,register,coco-prepare,coco-infer,coco-reference,coco-evaluate}"""
 
 from __future__ import annotations
 
@@ -25,6 +25,18 @@ def main(argv=None) -> int:
     cc.add_argument("--frames", type=int, default=900)
     cc.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
     sub.add_parser("register", help="Show datasets needing licence/privacy review")
+    for name, text in (("coco-prepare", "Verify COCO archives, extract read-only, hash images"),
+                       ("coco-infer", "Detector cache + live-setting equivalence on COCO val2017"),
+                       ("coco-reference", "Ultralytics validator replication of the published mAP"),
+                       ("coco-evaluate", "Official metrics, cross-check, household analysis")):
+        c = sub.add_parser(name, help=text)
+        c.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
+        if name in ("coco-infer", "coco-reference"):
+            c.add_argument("--limit", type=int, default=None, help="first N images (smoke tests only)")
+        if name == "coco-reference":
+            c.add_argument("--batch", type=int, default=32)
+        if name == "coco-evaluate":
+            c.add_argument("infer_run", type=Path)
     args = parser.parse_args(argv)
 
     try:
@@ -40,6 +52,18 @@ def main(argv=None) -> int:
             path = run_cache_check(args.video, args.model, args.frames, args.results_dir)
             print(f"Run complete: {path}")
             print((path / "report.md").read_text())
+        elif args.command.startswith("coco-"):
+            from . import phase1
+            if args.command == "coco-prepare":
+                path = phase1.stage_prepare(results_dir=args.results_dir)
+            elif args.command == "coco-infer":
+                path = phase1.stage_infer(results_dir=args.results_dir, limit=args.limit)
+            elif args.command == "coco-reference":
+                path = phase1.stage_reference(results_dir=args.results_dir, batch=args.batch, limit=args.limit)
+            else:
+                path = phase1.stage_evaluate(args.infer_run, results_dir=args.results_dir)
+            print(f"Run complete: {path}")
+            print(json.dumps(verify_run(path)))
         elif args.command == "register":
             from .registry import review_flags
             for name, flags in review_flags().items():

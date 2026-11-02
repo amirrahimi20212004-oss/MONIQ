@@ -102,7 +102,7 @@ class RegisterTests(unittest.TestCase):
         with self.assertRaises(ScoringError):
             require_registered("imagenet")
         with self.assertRaises(ScoringError):
-            require_registered("coco_val2017")
+            require_registered("open_images_v7_validation")
         self.assertEqual("generated", require_registered("syn_mem_v1")["status"])
 
     def test_malformed_entry_rejected(self) -> None:
@@ -175,7 +175,7 @@ class RunnerTests(unittest.TestCase):
         from second_sight_lab.__main__ import main
         with tempfile.TemporaryDirectory() as tmp:
             bad = Path(tmp) / "bad.yaml"
-            bad.write_text(EXAMPLE.read_text().replace("lab_toy_fixtures", "coco_val2017"))
+            bad.write_text(EXAMPLE.read_text().replace("lab_toy_fixtures", "open_images_v7_validation"))
             with mock.patch("sys.stderr"):
                 self.assertEqual(1, main(["run", str(bad), "--results-dir", tmp]))
 

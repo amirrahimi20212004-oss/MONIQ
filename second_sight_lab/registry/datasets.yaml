@@ -9,8 +9,9 @@ datasets:
     source: https://cocodataset.org
     annotations_licence: CC BY 4.0 (COCO Consortium)
     content_licence: per-image Flickr licences (mix incl. CC BY, CC BY-NC, PDM, CC0); verify per image
-    status: not_downloaded
-    approx_download: "~1 GB images + ~0.25 GB annotations (verify)"
+    status: downloaded
+    local_path: ~/Second-Sight-data/coco (outside Git; provenance in the coco-prepare run)
+    download: "val2017.zip 815,585,330 B + annotations_trainval2017.zip 252,907,541 B (SS-003 Phase 1, 2026-11-02)"
     flags: {noncommercial: mixed, sharealike: false, attribution_required: true,
             privacy_sensitive: true, redistribution_restricted: true, review_required: true}
     notes: Contains people. Do not redistribute images. Not in YOLO11n training data (train2017 is).

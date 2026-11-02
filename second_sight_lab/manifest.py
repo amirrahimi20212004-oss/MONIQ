@@ -53,9 +53,13 @@ def git_state(project_dir: Path = PROJECT_DIR) -> dict:
 
 def environment() -> dict:
     info = {"python": platform.python_version(), "platform": platform.platform(), "lab_version": LAB_VERSION}
-    for module in ("numpy", "lap", "cv2", "torch", "ultralytics"):
+    for module in ("numpy", "lap", "cv2", "torch", "ultralytics", "scipy", "pycocotools", "trackeval"):
         try:
-            info[module] = getattr(__import__(module), "__version__", "unknown")
+            version = getattr(__import__(module), "__version__", None)
+            if version is None:
+                from importlib.metadata import version as dist_version
+                version = dist_version(module)
+            info[module] = version
         except Exception:
             info[module] = "unavailable"
     return info

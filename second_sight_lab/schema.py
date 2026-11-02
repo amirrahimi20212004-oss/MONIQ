@@ -11,13 +11,16 @@ from .errors import ScoringError
 Box = tuple[float, float, float, float]  # x1, y1, x2, y2 in pixels
 
 
-def check_box(box: Box, where: str) -> Box:
+def check_box(box: Box, where: str, allow_empty: bool = False) -> Box:
+    """Validate a corner box. Predictions may be zero-area (detectors emit them
+    after clipping to the image edge; they overlap nothing, as in pycocotools);
+    ground truth must have positive area; inverted boxes are always errors."""
     if len(box) != 4:
         raise ScoringError(f"{where}: box must have 4 values, got {box!r}")
     x1, y1, x2, y2 = (float(v) for v in box)
     if not all(math.isfinite(v) for v in (x1, y1, x2, y2)):
         raise ScoringError(f"{where}: non-finite box {box!r}")
-    if x2 <= x1 or y2 <= y1:
+    if x2 < x1 or y2 < y1 or (not allow_empty and (x2 == x1 or y2 == y1)):
         raise ScoringError(f"{where}: empty or inverted box {box!r}")
     return (x1, y1, x2, y2)
 
@@ -45,7 +48,7 @@ class Prediction:
     track_id: Optional[str] = None
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "box", check_box(self.box, f"prediction {self.label}"))
+        object.__setattr__(self, "box", check_box(self.box, f"prediction {self.label}", allow_empty=True))
         if not (0.0 <= self.score <= 1.0) or not math.isfinite(self.score):
             raise ScoringError(f"prediction score out of range: {self.score!r}")
 

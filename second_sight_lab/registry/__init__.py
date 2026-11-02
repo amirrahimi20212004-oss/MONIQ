@@ -12,7 +12,7 @@ REGISTER = Path(__file__).resolve().parent / "datasets.yaml"
 REQUIRED_FIELDS = ("title", "source", "annotations_licence", "content_licence", "status", "flags", "notes")
 REQUIRED_FLAGS = ("noncommercial", "sharealike", "attribution_required",
                   "privacy_sensitive", "redistribution_restricted", "review_required")
-STATUSES = {"not_downloaded", "local_private", "generated", "in_repo_fixture", "local_approved"}
+STATUSES = {"not_downloaded", "downloaded", "local_private", "generated", "in_repo_fixture", "local_approved"}
 FLAG_VALUES = {True, False, "mixed", "unknown"}
 
 
