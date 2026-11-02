@@ -155,11 +155,14 @@ def stage_reference(data_dir: Path = coco.DATA_DIR, results_dir: Path = RESULTS_
         os.symlink(data_dir / "raw" / "val2017", derived / "images" / "val2017")
     gt = _gt(data_dir)
     image_ids, names = _images(gt, limit)
-    val_target = "images/val2017"
-    if limit:
-        listing = derived / f"subset_{limit}.list"  # deliberately not *val2017.txt (Ultralytics' COCO path)
-        listing.write_text("".join(f"./images/val2017/{n}\n" for n in names))
-        val_target = listing.name
+    # Always an explicit image list: Ultralytics resolves a directory path
+    # through the images symlink, losing the /images/ -> /labels/ mapping, so
+    # it finds no labels (first full run, native metric 0). List entries are
+    # not resolved. Deliberately not named *val2017.txt (Ultralytics' COCO
+    # path, which would try to install faster-coco-eval).
+    listing = derived / f"images_{len(names)}.list"
+    listing.write_text("".join(f"./images/val2017/{n}\n" for n in names))
+    val_target = listing.name
     yolo = YOLO(str(model))
     data_yaml = derived / "dataset.yaml"
     data_yaml.write_text(json.dumps({"path": str(derived), "train": val_target, "val": val_target,
@@ -189,6 +192,11 @@ def stage_reference(data_dir: Path = coco.DATA_DIR, results_dir: Path = RESULTS_
     metrics = yolo.val(validator=CapturingValidator, data=str(data_yaml), imgsz=640, batch=batch, conf=0.001,
                        iou=0.7, max_det=300, device="cpu", half=False, plots=False, save_json=True, workers=0,
                        project=str(work), name=run.run_id, exist_ok=False, verbose=False)
+    expected_labels = len(gt.getAnnIds(imgIds=image_ids, iscrowd=False))
+    found_labels = int(metrics.nt_per_class.sum())
+    if found_labels != expected_labels:
+        raise ScoringError(f"Ultralytics validator saw {found_labels} labelled objects, "
+                           f"annotations have {expected_labels} non-crowd objects")
     predictions = json.loads((work / run.run_id / "predictions.json").read_text())
     for p in predictions:
         p["image_id"] = int(p["image_id"])
@@ -202,6 +210,7 @@ def stage_reference(data_dir: Path = coco.DATA_DIR, results_dir: Path = RESULTS_
         "difference_vs_published_points": measured - PUBLISHED["mAP50_95"],
         "agrees": abs(measured - PUBLISHED["mAP50_95"]) <= AGREEMENT_TOLERANCE if not limit else None,
         "speed_ms_per_image": dict(metrics.speed),
+        "validator_label_instances": found_labels,
         "predictions": len(predictions), "peak_rss_mb": coco.peak_rss_mb(),
         "predictions_sha256": sha256_file(work / run.run_id / "predictions.json"),
     }
