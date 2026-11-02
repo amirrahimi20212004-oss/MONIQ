@@ -43,14 +43,26 @@ class MeasurementTests(unittest.TestCase):
         r = mb.run_scenario(self.by_name("disappears"), DEV_SEEDS[0])
         self.assertEqual([0.0], r["objects"]["phone"]["expiry_timing_error_s"])
 
-    def test_late_id_change_duplicates_speech(self) -> None:
+    def test_late_id_change_is_a_reannouncement_not_a_duplicate(self) -> None:
+        # Scorer v2: after 12 s absence (memory expired) a second announcement
+        # is legitimate; V0.3 does the same with an unchanged tracker id.
         r = mb.run_scenario(self.by_name("id_change_late"), DEV_SEEDS[0])
-        self.assertEqual(1, r["objects"]["phone"]["duplicate_announcements"])
+        phone = r["objects"]["phone"]
+        self.assertEqual((2, 0, 1), (phone["announcements"], phone["duplicate_announcements"],
+                                     phone["reannouncements_after_absence"]))
+        same_id = mb.Scenario("same_id", "test", 20.0, (mb.ObjectSpec(
+            "phone", "cell phone", (320, 240), visible=((0, 3.0), (15.0, 99))),))
+        self.assertEqual(1, mb.run_scenario(same_id, DEV_SEEDS[0])["objects"]["phone"]["reannouncements_after_absence"])
 
     def test_id_swap_is_flagged_and_records_span_objects(self) -> None:
         r = mb.run_scenario(self.by_name("id_swap"), DEV_SEEDS[0])
         self.assertEqual(["bt:1", "bt:2"], r["_scenario"]["records_spanning_multiple_objects"])
         self.assertGreaterEqual(r["_scenario"]["identity_uncertain_total"], 2)
+        # Scorer v2 attributes each event to the object feeding the record at
+        # that moment, so the swap no longer double-counts announcements.
+        for obj in ("phone", "roll"):
+            self.assertEqual((1, 0), (r["objects"][obj]["announcements"],
+                                      r["objects"][obj]["duplicate_announcements"]))
 
     def test_scorer_detects_false_lost_when_v03_reports_visible_object_lost(self) -> None:
         # Heavy dropout guarantees runs of missing frames while ground truth

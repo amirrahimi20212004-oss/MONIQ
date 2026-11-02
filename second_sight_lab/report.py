@@ -49,21 +49,25 @@ def render_report(metrics: dict) -> str:
         f"Source: {s['tracking_quality']['source']}. Evidence: {s['tracking_quality']['evidence_type']}.",
         f"Validation level: {s['tracking_quality']['validation_level']}.",
         "",
-        f"- MOTA {_fmt(c['MOTA'])}, IDF1 {_fmt(i['IDF1'])}, IDSW {c['IDSW']}, Frag {c['Frag']}, "
+        f"- MOTA {_fmt(c['MOTA'])}, IDF1 {_fmt(i['IDF1'])}, IDSW {c['IDSW']}, Frag {c['Frag']} "
+        f"(lab Frag_strict {c['Frag_strict']}, not reference-validated), "
         f"FP {c['FP']}, FN {c['FN']}, MT/PT/ML {c['MT']}/{c['PT']}/{c['ML']}",
         "",
         "## 3. Temporal memory (V0.3)",
         f"Source: {s['temporal_memory']['source']}.",
-        f"Evidence: **{s['temporal_memory']['evidence_type']}**.",
+        f"Evidence: **{s['temporal_memory']['evidence_type']}**. Scorer version {mem['scorer_version']}.",
         "",
-        "| Scenario | Runs | False LOST | Missed LOST | False EXPIRED | Duplicate announcements | Stale-position claims | Identity-uncertain events |",
-        "|---|---|---|---|---|---|---|---|",
+        "| Scenario | Runs | False LOST | Missed LOST | False EXPIRED | Duplicate announcements | "
+        "Re-announcements after absence | Duplicate-record frames | Stale-position claims | Identity-uncertain events |",
+        "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for name, row in mem["scenarios"].items():
         lines.append(f"| {name} | {row['runs']} | {row['false_lost']} | {row['missed_lost']} | {row['false_expired']} | "
-                     f"{row['duplicate_announcements']} | {row['stale_position_violations']} | {row['identity_uncertain']} |")
+                     f"{row['duplicate_announcements']} | {row['reannouncements_after_absence']} | "
+                     f"{row['duplicate_record_frames']} | {row['stale_position_violations']} | {row['identity_uncertain']} |")
     failures = mem["engineering_failures"]
     lines += ["", f"Engineering expectations: {'all met' if not failures else str(len(failures)) + ' FAILED'}.",
+              f"Proposed identity-fix criteria (informational): {mem['identity_target_runs_unmet']} runs not yet met.",
               "", "## 4. Real-world validity",
               f"Established: **{s['real_world_validity']['established']}**. {s['real_world_validity']['reason']}.", ""]
     return "\n".join(lines)

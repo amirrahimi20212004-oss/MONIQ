@@ -65,14 +65,19 @@ def run_experiment(config_path: Path, results_dir: Path = RESULTS_DIR) -> Path:
                               purpose="development_report", run_id=run.run_id))
     seeds = [int(u.split("-")[1]) for u in split[DEVELOPMENT]][: mem_cfg["max_seeds"]]
     scenario_results, failures, hashes = [], [], []
-    for scenario in memory_bench.SCENARIOS:
+    targets_unmet = 0
+    for scenario in memory_bench.SCENARIOS + memory_bench.ID_SCENARIOS:
         for seed in seeds:
             result = memory_bench.run_scenario(scenario, seed)
             failures += memory_bench.check_expectations(result)
+            targets_unmet += bool(memory_bench.check_targets(result))
             hashes.append(result["dataset_sha256"])
             scenario_results.append(result)
     memory = summarise_memory(scenario_results)
     memory["engineering_failures"] = failures
+    memory["scorer_version"] = memory_bench.SCORER_VERSION
+    # Proposed identity-fix criteria: informational, never a run failure.
+    memory["identity_target_runs_unmet"] = targets_unmet
 
     metrics = {
         "experiment": name,
@@ -84,7 +89,8 @@ def run_experiment(config_path: Path, results_dir: Path = RESULTS_DIR) -> Path:
                                  "evidence_type": "scoring-code verification only",
                                  "validation_level": VALIDATION_LEVEL,
                                  "fixture_check": tracking_check, "result": tracking},
-            "temporal_memory": {"source": f"{memory_bench.BENCHMARK} development seeds {seeds}",
+            "temporal_memory": {"source": f"{memory_bench.BENCHMARK} + {memory_bench.ID_BENCHMARK} "
+                                          f"development seeds {seeds}",
                                 "evidence_type": "synthetic engineering test - not real-world accuracy",
                                 "result": memory},
             "real_world_validity": {"established": False,
@@ -97,7 +103,8 @@ def run_experiment(config_path: Path, results_dir: Path = RESULTS_DIR) -> Path:
     datasets = [{"name": d, "licence": registered[d]["annotations_licence"], "status": registered[d]["status"]}
                 for d in config["datasets"]]
     datasets.append({"name": memory_bench.BENCHMARK, "generator_version": memory_bench.GENERATOR_VERSION,
-                     "dataset_sha256": sha256_json(hashes), "ground_truth_version": "SYN-MEM-v1 scenario specs"})
+                     "dataset_sha256": sha256_json(hashes), "scorer_version": memory_bench.SCORER_VERSION,
+                     "ground_truth_version": "SYN-MEM-v1 and SYN-MEM-ID-v1 scenario specs"})
     datasets.append({"name": "toy fixtures", "dataset_sha256": sha256_json(
         [repr(fixtures.TOY_DETECTION_V1), repr(fixtures.TOY_TRACKING_V1)]),
         "ground_truth_version": "hand-calculated, see fixtures.py"})
@@ -110,7 +117,7 @@ def run_experiment(config_path: Path, results_dir: Path = RESULTS_DIR) -> Path:
     )
     run.finalise(manifest)
     if failures:
-        raise ScoringError(f"SYN-MEM-v1 engineering expectations failed (run {run.run_id}): {failures[:5]}")
+        raise ScoringError(f"SYN-MEM engineering expectations failed (run {run.run_id}): {failures[:5]}")
     return run.path
 
 
@@ -119,6 +126,7 @@ def summarise_memory(results: list[dict]) -> dict:
     for r in results:
         s = by_scenario.setdefault(r["scenario"], {"runs": 0, "false_lost": 0, "missed_lost": 0,
                                                     "false_expired": 0, "duplicate_announcements": 0,
+                                                    "reannouncements_after_absence": 0, "duplicate_record_frames": 0,
                                                     "stale_position_violations": 0,
                                                     "identity_uncertain": 0, "visible_minutes": 0.0})
         s["runs"] += 1
@@ -129,6 +137,8 @@ def summarise_memory(results: list[dict]) -> dict:
             s["missed_lost"] += obj["missed_lost"]
             s["false_expired"] += obj["false_expired"]
             s["duplicate_announcements"] += obj["duplicate_announcements"]
+            s["reannouncements_after_absence"] += obj["reannouncements_after_absence"]
+            s["duplicate_record_frames"] += obj["duplicate_record_frames"]
             s["visible_minutes"] += obj["visible_frames"] / r["fps"] / 60
     for s in by_scenario.values():
         s["false_lost_per_visible_minute"] = (
