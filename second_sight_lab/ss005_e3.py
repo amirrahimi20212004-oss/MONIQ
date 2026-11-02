@@ -608,7 +608,7 @@ def stage_e3(results_dir: Path = RESULTS_DIR) -> Path:
                               "synthetic_expected": "unit tests only (tests/test_lab_ss005_e3.py)"}}
     run.write_json("metrics.json", out)
     run.write_json("verifier_log.json", verifier.log)
-    write_review_sheet(run.path, sample, crop_dir)
+    write_review_sheet(run, sample, crop_dir)
     run.write_text("report.md", render(out))
     manifest = build_manifest(
         experiment="ss005-e3", config=config,
@@ -657,7 +657,7 @@ def run_replays(sample: list[dict], verifier: OllamaVerifier) -> dict:
 
 
 # ------------------------------------------------------------- review sheet
-def write_review_sheet(run_path: Path, sample: list[dict], crop_dir: Path) -> None:
+def write_review_sheet(run, sample: list[dict], crop_dir: Path) -> None:
     """Blinded sheet: crops in shuffled order, no YOLO label, no verifier output, no reference verdict."""
     order = list(sample)
     random.Random(20261102).shuffle(order)
@@ -674,9 +674,9 @@ def write_review_sheet(run_path: Path, sample: list[dict], crop_dir: Path) -> No
             "</style><p style='width:100%'>For each image: name the main object, and say whether it is a physical "
             "object, something shown on a screen, or nothing in particular. Write your answers in "
             "review_sheet.csv. Do not open any other file in this folder.</p>" + "".join(rows))
-    (run_path / "review_sheet.html").write_text(page)
-    (run_path / "review_sheet.csv").write_text("\n".join(csv) + "\n")
-    (run_path / "review_key.json").write_text(json.dumps(key, indent=1))
+    run.write_text("review_sheet.html", page)  # through the run directory, so the manifest lists them
+    run.write_text("review_sheet.csv", "\n".join(csv) + "\n")
+    run.write_json("review_key.json", key)
 
 
 # ------------------------------------------------------------------- report

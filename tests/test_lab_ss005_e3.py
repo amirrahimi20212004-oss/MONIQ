@@ -172,6 +172,30 @@ class PermissionIsolationTests(unittest.TestCase):
             "A", frames, [i / FPS for i in range(len(frames))], SHAPE, NAMES, None)))
 
 
+class ReviewSheetTests(unittest.TestCase):
+    def test_sheet_is_blind_and_listed_in_the_run_manifest(self):
+        import json
+        import tempfile
+        from pathlib import Path
+
+        from second_sight_lab.manifest import RunDirectory
+
+        with tempfile.TemporaryDirectory() as tmp:
+            crops = Path(tmp) / "crops"
+            crops.mkdir()
+            sample = []
+            for i, label in enumerate(("toilet", "cell phone"), 1):
+                (crops / f"S00{i}.jpg").write_bytes(e3.encode_crop(np.zeros((100, 100, 3), np.uint8), BOX))
+                sample.append({"id": f"S00{i}", "label": label, "reference": "wrong", "decision": "REJECTED"})
+            run = RunDirectory("test", {}, Path(tmp) / "results")
+            e3.write_review_sheet(run, sample, crops)
+            self.assertEqual(set(run.outputs), {"review_sheet.html", "review_sheet.csv", "review_key.json"})
+            page = (run.path / "review_sheet.html").read_text() + (run.path / "review_sheet.csv").read_text()
+            for leak in ("toilet", "cell phone", "wrong", "REJECTED", "S001", "S002"):
+                self.assertNotIn(leak, page)
+            self.assertEqual(sorted(json.loads((run.path / "review_key.json").read_text()).values()), ["S001", "S002"])
+
+
 class MetricTests(unittest.TestCase):
     def sample(self):
         rows = [("correct", "SUPPORTED", 0.9, 3), ("correct", "SUPPORTED", 0.6, 3), ("person_poor_box", "UNCERTAIN", 0.7, 3),
