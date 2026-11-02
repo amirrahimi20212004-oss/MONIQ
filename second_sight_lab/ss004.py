@@ -71,6 +71,17 @@ CONFIGS = {
 }
 TRACKER_CONFS = (0.55, 0.10)
 
+# SS-004 E2 (pre-registered in docs/SS-004-E2.md before this code existed).
+MIN_STRONG = 3
+EVIDENCE_WINDOW_S = 1.0
+JUMP_IOU = 0.1  # V0.3 TemporalConfig.identity_jump_iou
+EPOCH_STRIDE = 1_000_000
+E2_CONFIGS = {
+    "Bp": {"tracker_input_conf": 0.10, "admission": "strong_evidence", "min_strong": MIN_STRONG,
+           "evidence_window_s": EVIDENCE_WINDOW_S, "jump_iou": JUMP_IOU, "weak_outputs": "carry established class"},
+}
+ALL_CONFIGS = {**CONFIGS, **E2_CONFIGS}
+
 REC_DIR = PROJECT_DIR / "recordings" / "S1"
 SS002 = PROJECT_DIR / "logs" / "ss002"
 RECORDINGS = {
@@ -176,6 +187,10 @@ class AdmissionGate:
             ev.first_admitted_frame = frame
         ev.admissions.append((frame, path, evidence))
 
+    def permit(self, event, memory, frame: int, now: float) -> bool:
+        """E1 policies have no speech-permission layer."""
+        return True
+
     def after_update(self, frame: int, memory) -> None:
         """Temporal admission does not survive V0.3 LOST (pre-registered rule)."""
         if self.policy != "strong_or_temporal":
@@ -189,6 +204,127 @@ class AdmissionGate:
             if record is None or record.state in (TrackState.LOST, TrackState.EXPIRED):
                 ev.status = None
                 ev.revocations.append(frame)
+
+
+@dataclass
+class EpochEvidence(TrackEvidence):
+    """One unbroken stretch of a ByteTrack ID (B′). `track_id` is the memory tracker ID."""
+    bytetrack_id: int = 0
+    epoch: int = 0
+    established: Optional[int] = None
+    class_changes: list = field(default_factory=list)  # (frame, old, new)
+    ended: Optional[int] = None  # frame of the jump that closed this epoch
+
+
+class StrongEvidenceGate:
+    """B′ (pre-registered in docs/SS-004-E2.md, section 3).
+
+    Track existence: an epoch of a ByteTrack ID enters V0.3 memory once one
+    class has MIN_STRONG outputs > STRONG within EVIDENCE_WINDOW_S; afterwards
+    weak outputs carry location only (they enter memory under the established
+    class). A box jump (IoU < JUMP_IOU with the ID's previous output) starts a
+    new epoch under a fresh memory ID, with no evidence.
+
+    Speech permission: APPEARED / STARTED_MOVING for label L reaches the speech
+    policy only with MIN_STRONG observations of L > STRONG on that record
+    within the window. Withheld events are logged, never retried.
+    """
+
+    policy = "strong_evidence"
+
+    def __init__(self, names: dict) -> None:
+        self.names = names
+        self.tracks: dict[int, EpochEvidence] = {}  # memory tracker ID -> epoch
+        self.current: dict[int, EpochEvidence] = {}  # ByteTrack ID -> open epoch
+        self.last_box: dict[int, tuple] = {}
+        self.epochs: Counter = Counter()
+        self.times: dict[int, float] = {}
+        self.routing: list = []  # per output of the last frame: (memory ID, memory class) or None
+        self.breaks: list = []  # (frame, bytetrack ID, closed memory ID, IoU)
+        self.decisions: list = []  # speech-permission decisions
+
+    def _strong(self, ev: EpochEvidence, cls: int, now: float) -> list:
+        return [(f, s) for f, c, s in ev.observations
+                if c == cls and s > STRONG and self.times[f] >= now - EVIDENCE_WINDOW_S]
+
+    def filter(self, frame: int, outputs: list[tuple], now: float) -> tuple[list[tuple], list[bool]]:
+        self.times[frame] = now
+        admitted, flags, self.routing = [], [], []
+        for cls, score, box, tid in outputs:
+            if tid is None:
+                ok = score > STRONG
+                flags.append(ok)
+                self.routing.append((None, cls) if ok else None)
+                if ok:
+                    admitted.append((cls, score, box, None))
+                continue
+            ev = self.current.get(tid)
+            if ev is not None:
+                overlap = iou(box, self.last_box[tid])
+                if overlap < JUMP_IOU:
+                    ev.ended = frame
+                    self.breaks.append((frame, tid, ev.track_id, round(overlap, 4)))
+                    ev = None
+            if ev is None:
+                k = self.epochs[tid]
+                self.epochs[tid] += 1
+                memory_id = tid + EPOCH_STRIDE * k
+                ev = self.current[tid] = self.tracks[memory_id] = EpochEvidence(
+                    memory_id, frame, deque(), bytetrack_id=tid, epoch=k)
+            self.last_box[tid] = box
+            ev.observations.append((frame, cls, score))
+            ev.max_by_class[cls] = max(score, ev.max_by_class.get(cls, 0.0))
+            if score > STRONG:
+                support = self._strong(ev, cls, now)
+                if len(support) >= MIN_STRONG:
+                    if ev.status is None:
+                        ev.status = "strong3"
+                        ev.first_admitted_frame = frame
+                        ev.admissions.append((frame, "strong3", {"cls": cls, "support": support}))
+                        ev.established = cls
+                    elif ev.established != cls:
+                        ev.class_changes.append((frame, ev.established, cls))
+                        ev.established = cls
+            if ev.status is None:
+                flags.append(False)
+                self.routing.append(None)
+                continue
+            memory_cls = cls if score > STRONG else ev.established
+            flags.append(True)
+            self.routing.append((ev.track_id, memory_cls))
+            admitted.append((memory_cls, score, box, ev.track_id))
+        return admitted, flags
+
+    def permit(self, event, memory, frame: int, now: float) -> bool:
+        from second_sight_core import EventType
+
+        if event.type not in (EventType.APPEARED, EventType.STARTED_MOVING):
+            return True
+        support = self.support(event.track_id, event.label, memory, now)
+        ok = len(support) >= MIN_STRONG
+        self.decisions.append({"frame": frame, "t": round(now, 4), "event": event.type.value,
+                               "track_id": event.track_id, "label": event.label, "permitted": ok,
+                               "support": [[f, round(s, 4)] for f, s in sorted(support.items())]})
+        return ok
+
+    def support(self, track_id: str, label: str, memory, now: float) -> dict:
+        """Distinct frames with an observation of `label` > STRONG on this record in the window."""
+        out = {}
+        if track_id.startswith("bt:"):
+            ev = self.tracks.get(int(track_id[3:]))
+            if ev is not None:
+                for f, c, s in ev.observations:
+                    if str(self.names[c]) == label and s > STRONG and self.times[f] >= now - EVIDENCE_WINDOW_S:
+                        out[f] = s
+        record = memory.records.get(track_id)
+        if record is not None:  # ID-less or adopted observations (all > STRONG on entry)
+            for o in record.history:
+                if o.label == label and o.confidence > STRONG and o.timestamp >= now - EVIDENCE_WINDOW_S:
+                    out.setdefault(o.frame_index, o.confidence)
+        return out
+
+    def after_update(self, frame: int, memory) -> None:
+        return None
 
 
 # --------------------------------------------------------------- ground truth
@@ -212,11 +348,13 @@ def run_config(config_name: str, cached_frames: list[np.ndarray], timestamps: li
     """Fresh tracker, gate, memory, events and speech policy; identical inputs."""
     from second_sight_core import EventDetector, RawDetection, SpeechPolicy, TemporalConfig, TrackMemory, TrackState
 
-    spec = CONFIGS[config_name]
+    spec = ALL_CONFIGS[config_name]
     conf = spec["tracker_input_conf"]
     height, width = shape
     replay = ByteTrackReplay()
-    gate = AdmissionGate(spec["admission"])
+    gate = (StrongEvidenceGate(names) if spec["admission"] == "strong_evidence"
+            else AdmissionGate(spec["admission"]))
+    routed = isinstance(gate, StrongEvidenceGate)
     temporal = TemporalConfig()
     memory, detector, speech = TrackMemory(temporal), EventDetector(temporal), SpeechPolicy()
     gt_frames = (gt or {}).get("frames", {})
@@ -236,18 +374,21 @@ def run_config(config_name: str, cached_frames: list[np.ndarray], timestamps: li
         t0 = time.perf_counter()
         outputs = replay.step(rows, shape)
         t1 = time.perf_counter()
-        admitted, flags = gate.filter(index, outputs)
+        admitted, flags = gate.filter(index, outputs, now) if routed else gate.filter(index, outputs)
         t2 = time.perf_counter()
         detections = [RawDetection(str(names[c]), s, box, tid) for c, s, box, tid in admitted]
         result = memory.update(detections, now, index, width, height)
         events = detector.process(memory, result)
-        requests = [speech.consider(e) for e in events]
+        requests = [speech.consider(e) if gate.permit(e, memory, index, now) else None for e in events]
         t3 = time.perf_counter()
         gate.after_update(index, memory)
         timing["tracker_ms"].append((t1 - t0) * 1000)
         timing["gate_ms"].append((t2 - t1) * 1000)
         timing["core_ms"].append((t3 - t2) * 1000)
-        for _c, _s, _b, tid in outputs:
+        for k, (_c, _s, _b, tid) in enumerate(outputs):
+            if routed:
+                tid = None if gate.routing[k] is None else gate.routing[k][0]
+                tid = tid if tid is not None else _raw_memory_id(gate, outputs[k][3])
             if tid is not None:
                 first_output.setdefault(tid, index)
 
@@ -255,9 +396,15 @@ def run_config(config_name: str, cached_frames: list[np.ndarray], timestamps: li
                      "bbox": [round(v, 1) for v in r.last_observation.bbox],
                      "conf": round(r.last_observation.confidence, 4)}
                     for r in memory.records.values() if r.observed_in_frame(index)]
+        logged = [[tid, str(names[c]), round(s, 4), [round(v, 1) for v in box], bool(f)]
+                  for (c, s, box, tid), f in zip(outputs, flags)]
+        if routed:  # memory ID first (so traces match records), then ByteTrack ID and memory label
+            for k, entry in enumerate(logged):
+                raw = entry[0]
+                entry[0] = gate.routing[k][0] if gate.routing[k] else _raw_memory_id(gate, raw)
+                entry += [raw, str(names[gate.routing[k][1]]) if gate.routing[k] else None]
         log = {"frame": index, "t": round(now, 4), "inputs": len(rows),
-               "outputs": [[tid, str(names[c]), round(s, 4), [round(v, 1) for v in box], bool(f)]
-                           for (c, s, box, tid), f in zip(outputs, flags)],
+               "outputs": logged,
                "records": observed,
                "events": [[e.type.value, e.track_id, e.label] for e in events]}
         if index in gt_frames and gt_frames[index] is not None:
@@ -269,13 +416,29 @@ def run_config(config_name: str, cached_frames: list[np.ndarray], timestamps: li
                 continue
             announcements.append(_trace_announcement(config_name, index, now, event, request, memory, gate,
                                                      first_output, timestamps, names))
-    return {"config": config_name, "spec": spec, "frames": frames, "announcements": announcements,
-            "inputs": inputs, "timing": timing,
-            "tracks": {str(t): {"first_frame": e.first_frame, "outputs": len(e.observations),
-                                "max_by_class": {str(names[c]): round(s, 4) for c, s in e.max_by_class.items()},
-                                "admissions": [[f, p, ev] for f, p, ev in e.admissions],
-                                "revocations": e.revocations}
-                       for t, e in gate.tracks.items()}}
+    tracks = {str(t): {"first_frame": e.first_frame, "outputs": len(e.observations),
+                       "max_by_class": {str(names[c]): round(s, 4) for c, s in e.max_by_class.items()},
+                       "admissions": [[f, p, ev] for f, p, ev in e.admissions],
+                       "revocations": e.revocations}
+              for t, e in gate.tracks.items()}
+    result = {"config": config_name, "spec": spec, "frames": frames, "announcements": announcements,
+              "inputs": inputs, "timing": timing, "tracks": tracks}
+    if routed:
+        for t, e in gate.tracks.items():
+            tracks[str(t)].update(bytetrack_id=e.bytetrack_id, epoch=e.epoch, ended=e.ended,
+                                  established=None if e.established is None else str(names[e.established]),
+                                  class_changes=[[f, str(names[a]), str(names[b])] for f, a, b in e.class_changes])
+        result["epoch_breaks"] = gate.breaks
+        result["speech_decisions"] = gate.decisions
+    return result
+
+
+def _raw_memory_id(gate, tid):
+    """Memory ID of an unadmitted output: its ByteTrack ID's open epoch (for logs only)."""
+    if tid is None:
+        return None
+    ev = gate.current.get(tid)
+    return ev.track_id if ev is not None else tid
 
 
 def _trace_announcement(config_name, index, now, event, request, memory, gate, first_output, timestamps, names):
@@ -300,6 +463,12 @@ def _trace_announcement(config_name, index, now, event, request, memory, gate, f
         label_scores = [o.confidence for o in record.history if o.label == event.label] if record else []
         trace.update(tracker_id=None, admissions=[], label_max_score=max(label_scores) if label_scores else None,
                      label_strong_support=bool(label_scores and max(label_scores) > STRONG))
+    if isinstance(gate, StrongEvidenceGate):
+        decision = next(d for d in reversed(gate.decisions)
+                        if d["frame"] == index and d["track_id"] == request.track_id and d["label"] == event.label)
+        trace.update(speech_permission=decision,
+                     bytetrack_id=ev.bytetrack_id if ev is not None else None,
+                     epoch=ev.epoch if ev is not None else None)
     return trace
 
 
@@ -499,10 +668,10 @@ GUARDS = (
 )
 
 
-def evaluate_guards(summaries: dict) -> list[dict]:
+def evaluate_guards(summaries: dict, configs: tuple = ("B", "C")) -> list[dict]:
     out = []
     base = summaries["A"]
-    for config in ("B", "C"):
+    for config in configs:
         s = summaries[config]
         for gid, name, get, rule in GUARDS:
             a, x = get(base), get(s)

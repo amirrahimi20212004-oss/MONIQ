@@ -1,4 +1,4 @@
-"""CLI: python -m second_sight_lab {run,verify,cache-check,register,coco-*,ss004-cache,ss004-e1}"""
+"""CLI: python -m second_sight_lab {run,verify,cache-check,register,coco-*,ss004-cache,ss004-e1,ss004-e2}"""
 
 from __future__ import annotations
 
@@ -45,6 +45,11 @@ def main(argv=None) -> int:
     se.add_argument("cache_run", type=Path)
     se.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
     se.add_argument("--repeats", type=int, default=2)
+    s2 = sub.add_parser("ss004-e2", help="SS-004 E2: A/B/B' replay; A and B must reproduce the E1 run")
+    s2.add_argument("cache_run", type=Path)
+    s2.add_argument("e1_run", type=Path)
+    s2.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
+    s2.add_argument("--repeats", type=int, default=2)
     args = parser.parse_args(argv)
 
     try:
@@ -77,6 +82,10 @@ def main(argv=None) -> int:
             from . import ss004
             if args.command == "ss004-cache":
                 path = ss004.stage_cache(results_dir=args.results_dir, limit=args.limit)
+            elif args.command == "ss004-e2":
+                from . import ss004_e2
+                path = ss004_e2.stage_e2(args.cache_run, args.e1_run, results_dir=args.results_dir,
+                                         repeats=args.repeats)
             else:
                 path = ss004.stage_e1(args.cache_run, results_dir=args.results_dir, repeats=args.repeats)
             print(f"Run complete: {path}")
