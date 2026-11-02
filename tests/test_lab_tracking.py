@@ -44,16 +44,27 @@ class HandComputedTests(unittest.TestCase):
     def test_switch_counted_against_last_ever_id_even_after_gap(self) -> None:
         r = evaluate_tracking(seq(([g("A")], [g("1")]), ([g("A")], []), ([g("A")], [g("2")])))
         self.assertEqual(1, r["clear"]["IDSW"])
-        self.assertEqual(1, r["clear"]["Frag"])
+        # TrackEval keeps continuity through a frame with no tracker output
+        # (SS-003A D3); the lab's strict count breaks the segment there.
+        self.assertEqual((0, 1), (r["clear"]["Frag"], r["clear"]["Frag_strict"]))
 
     def test_returning_to_old_id_is_also_a_switch(self) -> None:
         r = evaluate_tracking(seq(([g("A")], [g("1")]), ([g("A")], [g("2")]), ([g("A")], [g("1")])))
         self.assertEqual(2, r["clear"]["IDSW"])
         self.assertEqual(0, r["clear"]["Frag"])
 
-    def test_gt_absence_breaks_segment_like_trackeval(self) -> None:
+    def test_empty_frame_keeps_trackeval_continuity(self) -> None:
+        # Phase 0 asserted Frag 1 here "like TrackEval"; TrackEval 1.3.0 gives 0
+        # because a frame with no GT and no tracker boxes is skipped (D3).
         r = evaluate_tracking(seq(([g("A")], [g("1")]), ([], []), ([g("A")], [g("1")])))
-        self.assertEqual((0, 1), (r["clear"]["IDSW"], r["clear"]["Frag"]))
+        self.assertEqual((0, 0, 1), (r["clear"]["IDSW"], r["clear"]["Frag"], r["clear"]["Frag_strict"]))
+
+    def test_gt_absent_while_other_objects_tracked_breaks_segment(self) -> None:
+        B = (100, 0, 110, 10)
+        r = evaluate_tracking(seq(([g("A"), g("B", B)], [g("1"), g("2", B)]),
+                                  ([g("B", B)], [g("2", B)]),
+                                  ([g("A"), g("B", B)], [g("1"), g("2", B)])))
+        self.assertEqual((1, 1), (r["clear"]["Frag"], r["clear"]["Frag_strict"]))
 
     def test_iou_threshold_inclusive(self) -> None:
         r = evaluate_tracking(seq(([g("A")], [g("1", (0, 0, 10, 5))]),))  # IoU 0.5

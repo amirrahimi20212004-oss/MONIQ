@@ -1,0 +1,15 @@
+# SS-003A reference implementations for independent metric validation only.
+# Never imported by the Second Sight runtime. Install into the project venv:
+#   pip install --require-hashes --no-deps -r requirements-lab.txt
+# trackeval 1.3.0 is the PyPI-maintained fork (github.com/kovalp/TrackEval) of
+# the official JonathonLuiten/TrackEval @ 12c8791b; the metric and MOT
+# preprocessing code used here differs only by np.int/np.float -> int/float
+# (numpy 2 compatibility) and type hints. See docs/SS-003A-validation.md.
+pycocotools==2.0.11 \
+    --hash=sha256:a2e9634bc7cadfb01c88e0b98589aaf0bd12983c7927bde93f19c0103e5441f4
+scipy==1.18.1 \
+    --hash=sha256:ea324d9dd34c38bfb9bec8ca4d1b407db97dbb74029f566b8e322b1b6fe56fe6
+trackeval==1.3.0 \
+    --hash=sha256:bf5ed90f7b5a3eafc6dcfce36fb900259a587e8f3b2438ef23d72e7d4ab94efb
+tabulate==0.10.0 \
+    --hash=sha256:f0b0622e567335c8fabaaa659f1b33bcb6ddfe2e496071b743aa113f8774f2d3

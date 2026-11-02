@@ -3,13 +3,17 @@
 Matching (per frame, per class, COCO-style greedy):
   predictions in descending score order (ties: original order) each claim
   the unmatched, non-ignored ground truth of the same class with the highest
-  IoU >= threshold (ties: lowest index). A prediction that matches nothing
+  IoU >= threshold (equal IoU: the later ground truth, as pycocotools does).
+  A prediction that matches nothing
   but lies inside an ignore region of its class (IoA >= threshold) is
   ignored: neither true nor false positive. Everything else is a false
   positive. Ignored ground truth never counts as a miss.
 
-AP is the COCO 101-point interpolated average precision. Classes with no
-non-ignored ground truth have no AP (reported as None, not 0).
+AP is the COCO 101-point interpolated average precision over COCO's exact
+IoU thresholds (np.linspace(0.5, 0.95, 10); its 0.90 is 0.8999999999999999).
+Classes with no non-ignored ground truth have no AP (reported as None, not 0).
+Validated against pycocotools 2.0.11 (SS-003A) for area range "all" with no
+detection limit. COCO area ranges and maxDets are not implemented here.
 
 Frames with `annotated=False` are skipped and counted; their predictions are
 not scored, because absence of labels is not evidence of absence of objects.
@@ -29,6 +33,8 @@ from .schema import Frame, ioa, iou
 
 IGNORE_ANY_CLASS = "*"
 TP, FP, IGNORED = "tp", "fp", "ignored"
+# Exactly pycocotools' Params.iouThrs (SS-003A discrepancy D2).
+IOU_THRESHOLDS = tuple(float(t) for t in np.linspace(0.5, 0.95, 10))
 
 
 @dataclass(frozen=True)
@@ -67,7 +73,9 @@ def match_frame(frame: Frame, iou_threshold: float = 0.5) -> list[MatchedPredict
                 if g in taken:
                     continue
                 overlap = iou(pred.box, frame.ground_truth[g].box)
-                if overlap >= best_iou and (best is None or overlap > best_iou):
+                # ">=" lets a later equal-IoU ground truth win, as in
+                # pycocotools (SS-003A discrepancy D1).
+                if overlap >= best_iou:
                     best, best_iou = g, overlap
             if best is not None:
                 taken.add(best)
@@ -121,7 +129,7 @@ def evaluate_detection(
     frames: Iterable[Frame],
     *,
     operating_threshold: float,
-    iou_thresholds: tuple[float, ...] = tuple(np.round(np.arange(0.5, 0.96, 0.05), 2)),
+    iou_thresholds: tuple[float, ...] = IOU_THRESHOLDS,
     calibration_bins: int = 10,
 ) -> dict:
     """Full detector report. `operating_threshold` uses strict '>' like Ultralytics."""
