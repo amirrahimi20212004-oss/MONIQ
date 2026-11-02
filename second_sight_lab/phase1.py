@@ -127,7 +127,7 @@ def stage_infer(data_dir: Path = coco.DATA_DIR, results_dir: Path = RESULTS_DIR,
 
 
 def stage_reference(data_dir: Path = coco.DATA_DIR, results_dir: Path = RESULTS_DIR, model: Path = MODEL,
-                    batch: int = 32, limit: Optional[int] = None) -> Path:
+                    batch: int = 32, limit: Optional[int] = None, multi_label: bool = True) -> Path:
     """Ultralytics' DetectionValidator (rect batches, multi-label NMS, conf 0.001, iou 0.7,
     max_det 300) on labels converted locally from the official annotations by
     Ultralytics' own convert_coco; predictions also scored by pycocotools."""
@@ -137,6 +137,7 @@ def stage_reference(data_dir: Path = coco.DATA_DIR, results_dir: Path = RESULTS_
     from ultralytics import YOLO
     from ultralytics.data import converter
     from ultralytics.models.yolo.detect import DetectionValidator
+    from ultralytics.utils import nms
 
     require_registered("coco_val2017")
 
@@ -182,7 +183,16 @@ def stage_reference(data_dir: Path = coco.DATA_DIR, results_dir: Path = RESULTS_
         def eval_json(self, stats):
             return stats
 
-    config = {"stage": "reference", "images": len(image_ids), "batch": batch, "imgsz": 640, "conf": 0.001,
+        def postprocess(self, preds):
+            if multi_label:
+                return super().postprocess(preds)
+            # Diagnostic variant: single-label NMS as in YOLO.predict (live path).
+            outputs = nms.non_max_suppression(preds, self.args.conf, self.args.iou, nc=0, multi_label=False,
+                                              agnostic=False, max_det=self.args.max_det, end2end=self.end2end)
+            return [{"bboxes": x[:, :4], "conf": x[:, 4], "cls": x[:, 5], "extra": x[:, 6:]} for x in outputs]
+
+    config = {"stage": "reference" if multi_label else "reference-diagnostic-single-label-nms",
+              "multi_label_nms": multi_label, "images": len(image_ids), "batch": batch, "imgsz": 640, "conf": 0.001,
               "iou": 0.7, "max_det": 300, "rect": True, "device": "cpu", "half": False, "workers": 0,
               "labels": "ultralytics.data.converter.convert_coco(cls91to80=True) of instances_val2017.json"}
     started = _now()
@@ -208,7 +218,8 @@ def stage_reference(data_dir: Path = coco.DATA_DIR, results_dir: Path = RESULTS_
         "ultralytics_native_metric": native,
         "pycocotools_on_ultralytics_predictions": {k: v * 100 for k, v in official.items()},
         "difference_vs_published_points": measured - PUBLISHED["mAP50_95"],
-        "agrees": abs(measured - PUBLISHED["mAP50_95"]) <= AGREEMENT_TOLERANCE if not limit else None,
+        "agrees": (abs(measured - PUBLISHED["mAP50_95"]) <= AGREEMENT_TOLERANCE
+                   if not limit and multi_label and batch == 32 else None),
         "speed_ms_per_image": dict(metrics.speed),
         "validator_label_instances": found_labels,
         "predictions": len(predictions), "peak_rss_mb": coco.peak_rss_mb(),

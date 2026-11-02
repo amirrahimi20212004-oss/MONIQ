@@ -35,6 +35,7 @@ def main(argv=None) -> int:
             c.add_argument("--limit", type=int, default=None, help="first N images (smoke tests only)")
         if name == "coco-reference":
             c.add_argument("--batch", type=int, default=32)
+            c.add_argument("--single-label-nms", action="store_true", help="diagnostic: predict-style NMS")
         if name == "coco-evaluate":
             c.add_argument("infer_run", type=Path)
     args = parser.parse_args(argv)
@@ -59,7 +60,8 @@ def main(argv=None) -> int:
             elif args.command == "coco-infer":
                 path = phase1.stage_infer(results_dir=args.results_dir, limit=args.limit)
             elif args.command == "coco-reference":
-                path = phase1.stage_reference(results_dir=args.results_dir, batch=args.batch, limit=args.limit)
+                path = phase1.stage_reference(results_dir=args.results_dir, batch=args.batch, limit=args.limit,
+                                              multi_label=not args.single_label_nms)
             else:
                 path = phase1.stage_evaluate(args.infer_run, results_dir=args.results_dir)
             print(f"Run complete: {path}")
