@@ -344,8 +344,13 @@ def load_ground_truth(name: str, width: int, height: int) -> dict:
 
 # ----------------------------------------------------------------- one config
 def run_config(config_name: str, cached_frames: list[np.ndarray], timestamps: list[float],
-               shape: tuple[int, int], names: dict, gt: Optional[dict]) -> dict:
-    """Fresh tracker, gate, memory, events and speech policy; identical inputs."""
+               shape: tuple[int, int], names: dict, gt: Optional[dict], permission=None) -> dict:
+    """Fresh tracker, gate, memory, events and speech policy; identical inputs.
+
+    `permission` (SS-005 E3) replaces only the speech-permission step; detection,
+    tracking, memory and events are untouched. None keeps the configuration's own gate.
+    """
+    permit = permission.permit if permission is not None else None
     from second_sight_core import EventDetector, RawDetection, SpeechPolicy, TemporalConfig, TrackMemory, TrackState
 
     spec = ALL_CONFIGS[config_name]
@@ -379,7 +384,7 @@ def run_config(config_name: str, cached_frames: list[np.ndarray], timestamps: li
         detections = [RawDetection(str(names[c]), s, box, tid) for c, s, box, tid in admitted]
         result = memory.update(detections, now, index, width, height)
         events = detector.process(memory, result)
-        requests = [speech.consider(e) if gate.permit(e, memory, index, now) else None for e in events]
+        requests = [speech.consider(e) if (permit or gate.permit)(e, memory, index, now) else None for e in events]
         t3 = time.perf_counter()
         gate.after_update(index, memory)
         timing["tracker_ms"].append((t1 - t0) * 1000)

@@ -1,4 +1,4 @@
-"""CLI: python -m second_sight_lab {run,verify,cache-check,register,coco-*,ss004-cache,ss004-e1,ss004-e2}"""
+"""CLI: python -m second_sight_lab {run,verify,cache-check,register,coco-*,ss004-cache,ss004-e1,ss004-e2,ss005-e3}"""
 
 from __future__ import annotations
 
@@ -50,6 +50,8 @@ def main(argv=None) -> int:
     s2.add_argument("e1_run", type=Path)
     s2.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
     s2.add_argument("--repeats", type=int, default=2)
+    s3 = sub.add_parser("ss005-e3", help="SS-005 E3: local Moondream verifier feasibility on S1 claims (loopback only)")
+    s3.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
     args = parser.parse_args(argv)
 
     try:
@@ -76,6 +78,11 @@ def main(argv=None) -> int:
                                               multi_label=not args.single_label_nms)
             else:
                 path = phase1.stage_evaluate(args.infer_run, results_dir=args.results_dir)
+            print(f"Run complete: {path}")
+            print(json.dumps(verify_run(path)))
+        elif args.command == "ss005-e3":
+            from . import ss005_e3
+            path = ss005_e3.stage_e3(results_dir=args.results_dir)
             print(f"Run complete: {path}")
             print(json.dumps(verify_run(path)))
         elif args.command.startswith("ss004-"):
