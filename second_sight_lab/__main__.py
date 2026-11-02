@@ -1,4 +1,4 @@
-"""CLI: python -m second_sight_lab {run,verify,cache-check,register,coco-prepare,coco-infer,coco-reference,coco-evaluate}"""
+"""CLI: python -m second_sight_lab {run,verify,cache-check,register,coco-*,ss004-cache,ss004-e1}"""
 
 from __future__ import annotations
 
@@ -38,6 +38,13 @@ def main(argv=None) -> int:
             c.add_argument("--single-label-nms", action="store_true", help="diagnostic: predict-style NMS")
         if name == "coco-evaluate":
             c.add_argument("infer_run", type=Path)
+    sc = sub.add_parser("ss004-cache", help="SS-004 E1: S1 detection cache + direct-inference checks at 0.55 and 0.10")
+    sc.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
+    sc.add_argument("--limit", type=int, default=None, help="first N frames per recording (smoke tests only)")
+    se = sub.add_parser("ss004-e1", help="SS-004 E1: A/B/C replay on a verified ss004-cache run")
+    se.add_argument("cache_run", type=Path)
+    se.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
+    se.add_argument("--repeats", type=int, default=2)
     args = parser.parse_args(argv)
 
     try:
@@ -64,6 +71,14 @@ def main(argv=None) -> int:
                                               multi_label=not args.single_label_nms)
             else:
                 path = phase1.stage_evaluate(args.infer_run, results_dir=args.results_dir)
+            print(f"Run complete: {path}")
+            print(json.dumps(verify_run(path)))
+        elif args.command.startswith("ss004-"):
+            from . import ss004
+            if args.command == "ss004-cache":
+                path = ss004.stage_cache(results_dir=args.results_dir, limit=args.limit)
+            else:
+                path = ss004.stage_e1(args.cache_run, results_dir=args.results_dir, repeats=args.repeats)
             print(f"Run complete: {path}")
             print(json.dumps(verify_run(path)))
         elif args.command == "register":
