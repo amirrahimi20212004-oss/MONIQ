@@ -26,7 +26,7 @@ sys.path.insert(0, str(PROJECT_DIR))
 import cv2  # noqa: E402
 
 from second_sight import CAMERA_INDEX, open_camera  # noqa: E402
-from second_sight_diag.recorder import CODECS, record_session, sidecar_paths  # noqa: E402
+from second_sight_diag.recorder import CODEC_FALLBACKS, CODECS, record_session, sidecar_paths  # noqa: E402
 from second_sight_diag.scenes import SCENES  # noqa: E402
 from second_sight_diag.trace import environment_info  # noqa: E402
 
@@ -89,6 +89,9 @@ def main(argv=None) -> int:
     parser.add_argument("--camera-index", type=int, default=CAMERA_INDEX)
     parser.add_argument("--codec", choices=sorted(CODECS), default="avc1",
                         help="avc1 (H.264, small) or mjpg (larger, fewer compression artefacts)")
+    parser.add_argument("--strict-codec", action="store_true",
+                        help="Fail instead of falling back (avc1 -> mp4v) when the encoder is "
+                             "unavailable on this platform")
     parser.add_argument("--countdown", type=int, default=5, help="Seconds before recording starts")
     parser.add_argument("--no-preview", action="store_true", help="No window (markers unavailable)")
     parser.add_argument("--notes", default="", help="Free-text notes saved in the metadata")
@@ -136,6 +139,8 @@ def main(argv=None) -> int:
             reported_fps=reported_fps,
             writer_factory=cv2.VideoWriter,
             fourcc=cv2.VideoWriter_fourcc,
+            reader_factory=cv2.VideoCapture,
+            codec_fallbacks=() if args.strict_codec else CODEC_FALLBACKS.get(args.codec, ()),
             preview=preview,
             metadata={
                 "scene_id": scene.scene_id,
@@ -167,6 +172,13 @@ def main(argv=None) -> int:
     print(f"Camera reported {meta['camera_reported_fps']} fps; measured "
           f"{meta['calibration_measured_fps']} fps; video saved at {meta['container_fps']} fps "
           f"({meta['container_fps_source']})")
+    if meta["codec_fallback_used"]:
+        print(f"WARNING: {meta['codec_requested']} encoder unavailable on this platform; recorded "
+              f"with {meta['codec']}. Do not pool with {meta['codec_requested']} recordings "
+              "without a detection-equivalence check.")
+    decode = meta["post_recording_decode"]
+    if decode and not decode["matches_frames_written"]:
+        print(f"WARNING: decoded {decode['frames_decoded']} frames but wrote {result.frames_written}.")
     print(f"Stopped by: {result.stopped_by}")
     print(f"Captured {result.frames_captured} frames in {result.duration_s:.1f} s; "
           f"written {result.frames_written}, recorder dropped {result.recorder_dropped}, "

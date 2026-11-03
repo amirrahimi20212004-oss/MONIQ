@@ -44,7 +44,131 @@ TIMESTAMP_SEMANTICS = {
     "camera_frames_skipped_est": "per-row estimate from the nominal container period; a gap never proves a physical frame drop",
 }
 CODECS = {"avc1": ".mp4", "mp4v": ".mp4", "mjpg": ".avi"}
+# Codecs that may stand in for a requested one when its encoder is unavailable
+# on this platform (pip OpenCV on Linux ships FFmpeg without an H.264 encoder).
+# Only same-container substitutes are listed, so the file extension stays valid.
+CODEC_FALLBACKS = {"avc1": ("mp4v",)}
+CODEC_PROBE_FRAMES = 10
+CODEC_PROBE_SIZE = (48, 64)  # (height, width) when no calibration frame is known
+CODEC_PROBE_TOLERANCE = 12.0  # max mean-brightness error of a decoded probe frame
+CODEC_EQUIVALENCE_NOTE = (
+    "Recordings made with different codecs are not scientifically interchangeable: "
+    "compression artefacts differ, so detection equivalence must be checked before "
+    "pooling or comparing results across codecs."
+)
 _STOP = object()
+
+
+def _writer_code(codec: str) -> str:
+    return "MJPG" if codec == "mjpg" else codec
+
+
+def probe_codec(
+    codec: str,
+    *,
+    writer_factory: Callable[..., Any],
+    fourcc: Callable[..., int],
+    reader_factory: Optional[Callable[[str], Any]],
+    fps: float,
+    size: tuple[int, int],
+) -> dict:
+    """Write a short test clip with `codec` in a temporary directory and, when a
+    reader is given, decode it back and check frame count, size and order.
+
+    Nothing is written next to the real recording. Returns a report dict whose
+    "ok" says whether the codec is usable for this recording.
+    """
+    import tempfile
+
+    import numpy as np
+
+    height, width = size
+    report: dict = {
+        "codec": codec, "probe_size": [width, height], "writer_opened": False,
+        "frames_written": 0, "decode_checked": reader_factory is not None,
+        "frames_decoded": None, "size_ok": None, "order_ok": None, "ok": False, "error": None,
+    }
+    expected = [20.0 + 20.0 * i for i in range(CODEC_PROBE_FRAMES)]
+    with tempfile.TemporaryDirectory(prefix="second-sight-codec-probe-") as tmp:
+        path = str(Path(tmp) / f"probe{CODECS[codec]}")
+        try:
+            writer = writer_factory(path, fourcc(*_writer_code(codec)), fps, (width, height))
+        except Exception as error:  # an encoder can raise instead of failing to open
+            report["error"] = f"writer raised: {error}"
+            return report
+        try:
+            if not writer.isOpened():
+                report["error"] = "writer did not open"
+                return report
+            report["writer_opened"] = True
+            for value in expected:
+                writer.write(np.full((height, width, 3), int(value), dtype=np.uint8))
+                report["frames_written"] += 1
+        except Exception as error:
+            report["error"] = f"write failed: {error}"
+            return report
+        finally:
+            writer.release()
+        if reader_factory is None:
+            report["ok"] = True
+            return report
+        capture = reader_factory(path)
+        means, shapes = [], set()
+        try:
+            while True:
+                ok, frame = capture.read()
+                if not ok or frame is None:
+                    break
+                shapes.add(tuple(frame.shape[:2]))
+                means.append(float(frame.mean()))
+        finally:
+            capture.release()
+    report["frames_decoded"] = len(means)
+    report["size_ok"] = shapes == {(height, width)}
+    report["order_ok"] = len(means) == len(expected) and all(
+        abs(got - want) <= CODEC_PROBE_TOLERANCE for got, want in zip(means, expected)
+    )
+    report["ok"] = report["size_ok"] and report["order_ok"]
+    if not report["ok"]:
+        report["error"] = (
+            f"decoded {len(means)}/{len(expected)} frames, sizes {sorted(shapes)}, "
+            "frame order/content did not match"
+        )
+    return report
+
+
+def select_codec(
+    requested: str,
+    fallbacks: tuple[str, ...] | list[str],
+    *,
+    writer_factory: Callable[..., Any],
+    fourcc: Callable[..., int],
+    reader_factory: Optional[Callable[[str], Any]],
+    fps: float,
+    size: tuple[int, int],
+) -> tuple[str, list[dict]]:
+    """First codec, in order requested + fallbacks, that passes `probe_codec`.
+
+    Raises RuntimeError (with every attempt in the message) if none works.
+    """
+    attempts = []
+    for codec in (requested, *fallbacks):
+        if CODECS[codec] != CODECS[requested]:
+            raise ValueError(f"fallback {codec} changes the container from {CODECS[requested]}")
+        report = probe_codec(codec, writer_factory=writer_factory, fourcc=fourcc,
+                             reader_factory=reader_factory, fps=fps, size=size)
+        attempts.append(report)
+        if report["ok"]:
+            return codec, attempts
+    details = "; ".join(f"{a['codec']}: {a['error']}" for a in attempts)
+    raise RuntimeError(f"no usable video codec ({details})")
+
+
+def platform_info() -> dict:
+    import platform
+
+    return {"system": platform.system(), "machine": platform.machine(),
+            "platform": platform.platform(), "python": platform.python_version()}
 
 
 @dataclass
@@ -147,12 +271,24 @@ def record_session(
     max_consecutive_failures: int = 30,
     calibration_frames: int = CALIBRATION_FRAMES,
     calibration_seconds: float = CALIBRATION_SECONDS,
+    codec_fallbacks: tuple[str, ...] = (),
+    reader_factory: Optional[Callable[[str], Any]] = None,
 ) -> RecordingResult:
-    """Record until `duration_s` elapses, preview returns 'q', or the camera fails."""
+    """Record until `duration_s` elapses, preview returns 'q', or the camera fails.
+
+    Before the first recorded frame the codec is probed (a short clip written in
+    a temporary directory and, with `reader_factory`, decoded back). If the
+    requested codec fails, `codec_fallbacks` are tried in order; each must use
+    the same container. Once recording starts the codec never changes: if the
+    real writer then fails to open, recording stops with an error.
+    """
     if codec not in CODECS:
         raise ValueError(f"unknown codec {codec!r}; choose from {sorted(CODECS)}")
     if video_path.suffix != CODECS[codec]:
         raise ValueError(f"{codec} needs a {CODECS[codec]} file")
+    for fallback in codec_fallbacks:
+        if fallback not in CODECS or CODECS[fallback] != CODECS[codec]:
+            raise ValueError(f"fallback {fallback!r} must be a known {CODECS[codec]} codec")
     timestamps_path, meta_path = sidecar_paths(video_path)
     for path in (video_path, timestamps_path, meta_path):
         if path.exists():
@@ -221,6 +357,13 @@ def record_session(
     container_fps, fps_source = choose_container_fps(measured_fps, reported_fps)
     period = 1.0 / container_fps
 
+    # Codec selection happens here, before any frame is recorded, and is final.
+    selected, codec_attempts = select_codec(
+        codec, codec_fallbacks, writer_factory=writer_factory, fourcc=fourcc,
+        reader_factory=reader_factory, fps=container_fps,
+        size=tuple(size) if size is not None else CODEC_PROBE_SIZE,
+    )
+
     # Phase 2: record. The first recorded frame fixes the video size.
     first = None
     while first is None:
@@ -231,10 +374,11 @@ def record_session(
             raise RuntimeError("camera stopped after calibration; nothing recorded")
     height, width = first[0].shape[:2]
 
-    writer_code = "MJPG" if codec == "mjpg" else codec
-    writer = writer_factory(str(video_path), fourcc(*writer_code), container_fps, (width, height))
+    writer = writer_factory(str(video_path), fourcc(*_writer_code(selected)), container_fps,
+                            (width, height))
     if not writer.isOpened():
-        raise RuntimeError(f"cannot open video writer for codec {codec}")
+        # No substitution at this point: the codec was fixed before recording.
+        raise RuntimeError(f"cannot open video writer for codec {selected}")
 
     frames: "queue.Queue[Any]" = queue.Queue(maxsize=max_queue)
     write_errors: list[str] = []
@@ -328,10 +472,31 @@ def record_session(
     median_gap = statistics.median(gaps) if gaps else None
     timing = timing_report(capture_times, read_times, outside_times)
     container_duration = result.frames_written / container_fps
+    decode_check = None
+    if reader_factory is not None:
+        capture = reader_factory(str(video_path))
+        decoded = 0
+        try:
+            while True:
+                ok, frame = capture.read()
+                if not ok or frame is None:
+                    break
+                decoded += 1
+        finally:
+            capture.release()
+        decode_check = {"frames_decoded": decoded,
+                        "matches_frames_written": decoded == result.frames_written}
     meta = {
         **(metadata or {}),
         "video_file": video_path.name,
-        "codec": codec,
+        "codec": selected,
+        "codec_requested": codec,
+        "codec_fallback_used": selected != codec,
+        "codec_fallbacks_allowed": list(codec_fallbacks),
+        "codec_probe": codec_attempts,
+        "codec_equivalence_note": CODEC_EQUIVALENCE_NOTE,
+        "recording_platform": platform_info(),
+        "post_recording_decode": decode_check,
         "frame_size": [width, height],
         "camera_reported_fps": reported_fps,
         "calibration_measured_fps": None if measured_fps is None else round(measured_fps, 3),

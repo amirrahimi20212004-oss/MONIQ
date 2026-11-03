@@ -6,6 +6,7 @@ import csv
 import json
 import random
 import struct
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -14,6 +15,7 @@ import cv2
 import numpy as np
 
 from second_sight_diag.recorder import (
+    CODEC_FALLBACKS,
     choose_container_fps,
     measure_frame_rate,
     read_timestamps,
@@ -69,11 +71,17 @@ def record(tmp: str, times, reported_fps, codec: str = "avc1", **kwargs):
         _Camera(times, clock), path,
         duration_s=kwargs.pop("duration_s", 1000.0), codec=codec, reported_fps=reported_fps,
         writer_factory=cv2.VideoWriter, fourcc=cv2.VideoWriter_fourcc,
+        # avc1 on macOS; mp4v where the platform has no H.264 encoder (Linux pip
+        # OpenCV). The rate measurement under test does not depend on the codec.
+        codec_fallbacks=CODEC_FALLBACKS.get(codec, ()), reader_factory=cv2.VideoCapture,
         clock=clock, wall_clock=lambda: 0.0, max_consecutive_failures=3,
         # The fake camera is instantaneous; an unbounded queue keeps every frame.
         max_queue=0, **kwargs,
     )
     meta = json.loads(sidecar_paths(path)[1].read_text())
+    if sys.platform == "darwin":
+        assert meta["codec"] == codec, "macOS must keep the requested codec"
+    assert meta["post_recording_decode"]["matches_frames_written"], meta["post_recording_decode"]
     return path, result, meta
 
 

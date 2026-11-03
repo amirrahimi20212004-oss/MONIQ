@@ -12,7 +12,9 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from second_sight_diag.recorder import read_timestamps, record_session, sidecar_paths
+from second_sight_diag.recorder import (
+    CODEC_FALLBACKS, read_timestamps, record_session, sidecar_paths,
+)
 from second_sight_v03 import VideoSource
 from tools.record_session import warm_up_preview
 
@@ -48,6 +50,9 @@ def record(tmp, times, *, preview=None, wall_clock=None, clock=None):
         _ScheduledCamera(times, clock), path,
         duration_s=1e9, codec="avc1", reported_fps=30.0,
         writer_factory=cv2.VideoWriter, fourcc=cv2.VideoWriter_fourcc,
+        # avc1 on macOS; mp4v where the platform has no H.264 encoder (Linux pip
+        # OpenCV). The timing behaviour under test does not depend on the codec.
+        codec_fallbacks=CODEC_FALLBACKS["avc1"], reader_factory=cv2.VideoCapture,
         clock=clock, wall_clock=wall_clock or (lambda: 0.0),
         preview=preview, max_queue=0, calibration_frames=0, max_consecutive_failures=2,
     )

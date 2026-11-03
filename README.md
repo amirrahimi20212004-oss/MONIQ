@@ -60,6 +60,14 @@ The tests use synthetic image frames for movement and memory, validate
 priority/non-overlapping audio scheduling without playing audio, and simulate a
 closed camera without accessing hardware.
 
+## Linux and GitHub Codespaces
+
+`.devcontainer/` builds a CPU-only, headless Linux environment that installs
+the pinned dependencies (lab packages hash-verified) and runs the full test
+suite. The camera, speech and audio cues are macOS-only and stay inactive on
+Linux. See `docs/linux-codespaces.md` for the differences, the recorder's
+codec fallback and the recommended machine size.
+
 ## Controlled real-camera check (only with permission and supervision)
 
 First allow the terminal application (or the IDE running Python) to access the
