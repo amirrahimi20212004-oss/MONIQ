@@ -93,12 +93,11 @@ file.
 
 ## Before running experiments on Linux
 
-- **SS-005 E3 memory and privacy guards are macOS-specific.**
-  `second_sight_lab/ss005_e3.py` samples memory with `sysctl vm.swapusage` and
-  `memory_pressure`, and checks sockets with `lsof`. On Linux the first two do
-  not exist, so the pre-registered memory abort would not work as designed. A
-  Linux implementation (for example `/proc/meminfo` and cgroup memory) must be
-  added and validated before E3 runs in a Codespace.
+- **SS-005 E3 resource safety on Linux.** Cgroup-aware memory, swap, OOM and
+  PSI monitoring is implemented (see `docs/SS-CLOUD-002.md`). The Linux rule is
+  a proposed amendment: E3 refuses to run on Linux until it is approved, and
+  until monitoring is established. The dev container installs `lsof` and
+  `procps` for the E3 guards.
 - **Private data.** Recordings, `lab_cache/` and `lab_results/` exist only on
   the Mac. Running lab work in the cloud needs a separate decision about how,
   or whether, private data is transferred.

@@ -15,7 +15,9 @@ cd "$(dirname "$0")/.."
 sudo rm -f /etc/apt/sources.list.d/yarn.list
 sudo apt-get update -qq
 # libgl1/libglib2.0-0: shared libraries that the opencv-python wheel loads.
-sudo apt-get install -y -qq --no-install-recommends libgl1 libglib2.0-0
+# lsof/procps: the SS-005 E3 privacy and memory guards inspect processes with
+# them; without them the lab refuses to start E3 (resources_linux.readiness).
+sudo apt-get install -y -qq --no-install-recommends libgl1 libglib2.0-0 lsof procps
 
 python -m venv .venv
 .venv/bin/python -m pip install -q --upgrade pip

@@ -11,6 +11,9 @@ run. Crops and raw responses stay in git-ignored lab_cache/ and lab_results/.
 
 Resources: queries are strictly sequential. Swap and memory pressure are
 sampled after every query; a sustained rise aborts the run (see ABORT).
+On Linux the measurement differs (container limits, often no swap), so E3 runs
+there only under an approved amendment (LINUX_AMENDMENT_APPROVED; proposal in
+docs/SS-CLOUD-002.md) and only when monitoring can be established.
 """
 
 from __future__ import annotations
@@ -36,6 +39,7 @@ import numpy as np
 
 from .detcache import load_cache
 from .errors import ScoringError
+from . import resources_linux
 from .manifest import PROJECT_DIR, RESULTS_DIR, RunDirectory, build_manifest, sha256_file, sha256_json, verify_run
 from .splits import DEVELOPMENT, AccessLog
 from .ss004 import EVIDENCE_WINDOW_S, MIN_STRONG, STRONG, canonical, run_config
@@ -60,6 +64,9 @@ UNCERTAIN_WORDS = {"unsure", "uncertain", "maybe", "possibly", "perhaps", "uncle
 UNCERTAIN_PHRASES = ("not sure", "i'm not sure", "i am not sure", "it is unclear", "it's unclear", "hard to tell",
                      "cannot tell", "can't tell", "cannot determine", "can't determine")
 ABORT = {"swap_rise_mb": 1024, "min_free_percent": 10, "consecutive": 3}
+# Not pre-registered. The Linux rule (resources_linux.LINUX_RULE) is a proposed
+# amendment; E3 refuses to run on Linux until it is explicitly approved.
+LINUX_AMENDMENT_APPROVED = False
 CORRECT = {"correct", "person_poor_box"}
 INCORRECT = {"wrong", "false", "roll_as_toilet"}
 DECISIONS = ("SUPPORTED", "REJECTED", "UNCERTAIN", "UNPARSEABLE")
@@ -217,6 +224,21 @@ def gui_remotes(groups: dict) -> set:
 
 
 def memory_sample() -> dict:
+    """macOS: the pre-registered measurement. Linux: the cgroup-aware analogue."""
+    if sys.platform == "darwin":
+        return _memory_sample_macos()
+    if sys.platform.startswith("linux"):
+        return resources_linux.linux_memory_sample(lab_peak_rss_mb=_lab_peak_rss_mb, now=time.time)
+    raise resources_linux.MonitoringUnavailable(f"no memory monitoring for platform {sys.platform}")
+
+
+def _lab_peak_rss_mb() -> float:
+    """Peak RSS of this process in MB (ru_maxrss is bytes on macOS, kB on Linux)."""
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return round(peak * (1 if sys.platform == "darwin" else 1024) / 2**20, 1)
+
+
+def _memory_sample_macos() -> dict:
     swap = subprocess.run(["sysctl", "-n", "vm.swapusage"], capture_output=True, text=True).stdout
     used = float(re.search(r"used = ([\d.]+)M", swap).group(1))
     mp = subprocess.run(["memory_pressure", "-Q"], capture_output=True, text=True).stdout
@@ -240,6 +262,36 @@ class ResourceMonitor:
         if self.strikes >= ABORT["consecutive"]:
             return f"memory abort: swap rise {rise:.0f} MB, free {sample['free_percent']}%"
         return None
+
+
+def monitor_for(baseline: dict):
+    """The pre-registered monitor on macOS; the (amendment) Linux monitor on Linux."""
+    if sys.platform == "darwin":
+        return ResourceMonitor(baseline)
+    return resources_linux.LinuxResourceMonitor(baseline)
+
+
+def require_platform_monitoring(platform: Optional[str] = None, approved: Optional[bool] = None,
+                                check=None) -> Optional[dict]:
+    """Refuse to start E3 where adequate monitoring or an approved rule is missing.
+
+    macOS: no change (returns None). Linux: monitoring must be established
+    (memory, cgroup limit and OOM events, ps and lsof) and the Linux rule
+    amendment must be approved. Anything else: refused.
+    """
+    platform = platform or sys.platform
+    approved = LINUX_AMENDMENT_APPROVED if approved is None else approved
+    if platform == "darwin":
+        return None
+    if not platform.startswith("linux"):
+        raise ScoringError(f"E3 has no resource monitoring for platform {platform}; refusing to run")
+    state = (check or (lambda: resources_linux.readiness(memory_sample)))()
+    if not state["ready"]:
+        raise ScoringError("cannot establish E3 resource monitoring on Linux: " + "; ".join(state["problems"]))
+    if not approved:
+        raise ScoringError("the Linux resource rule differs from the pre-registered macOS measurement and is a "
+                           "proposed amendment (docs/SS-CLOUD-002.md); it has not been approved, so E3 will not run")
+    return state
 
 
 # ------------------------------------------------------------------- verifier
@@ -506,6 +558,7 @@ def ms_stats(values: list) -> Optional[dict]:
 
 # --------------------------------------------------------------------- stage
 def stage_e3(results_dir: Path = RESULTS_DIR) -> Path:
+    linux_monitoring = require_platform_monitoring()  # before tests, model check or any inference
     tests = run_tests()
     if not all(t["returncode"] == 0 for t in tests.values()):
         raise ScoringError(f"tests failing: {tests}")
@@ -522,6 +575,8 @@ def stage_e3(results_dir: Path = RESULTS_DIR) -> Path:
                                                     "jpeg_quality": JPEG_QUALITY},
               "dedup_frames": DEDUP_FRAMES, "abort": ABORT, "criteria": CRITERIA,
               "reference_sha256": REFERENCE_SHA256, "sources": [list(s) for s in SOURCES]}
+    if linux_monitoring is not None:
+        config["resource_rule_linux"] = {"rule": resources_linux.LINUX_RULE, "amendment": "docs/SS-CLOUD-002.md"}
     started = datetime.now(timezone.utc).isoformat()
     run = RunDirectory("ss005-e3", config, results_dir)
     access = [AccessLog(Path(results_dir) / "access_log.jsonl").request(
@@ -529,7 +584,7 @@ def stage_e3(results_dir: Path = RESULTS_DIR) -> Path:
         reason="SS-005 E3 verifier feasibility on S1 announcement crops (development only)")]
     crop_dir = PROJECT_DIR / "lab_cache" / "ss005" / run.run_id / "crops"
     crop_dir.mkdir(parents=True, exist_ok=True)
-    monitor = ResourceMonitor(gate0["memory_before"])
+    monitor = monitor_for(gate0["memory_before"])
     verifier = OllamaVerifier(monitor)
     verifier.progress = crop_dir.parent / "progress.jsonl"
     aborted, abort_reason = False, None
