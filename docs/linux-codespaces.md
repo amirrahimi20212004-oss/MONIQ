@@ -24,7 +24,12 @@ The runtime (`second_sight.py`) was not changed for Linux.
 ## Dev container
 
 `.devcontainer/` uses `mcr.microsoft.com/devcontainers/python:1-3.13-bookworm`,
-pinned by digest. It installs `libgl1` and `libglib2.0-0`, which the
+pinned by digest. A small Dockerfile removes the image's unused Yarn apt source.
+That source's signing key is missing (`NO_PUBKEY 62D54FD4003F6525`), which
+makes `apt-get update` fail with exit code 100. The Dockerfile removes it
+before the SSH feature (`ghcr.io/devcontainers/features/sshd:1`, for
+`gh codespace ssh`) installs. Signature checking stays fully enabled. The
+post-create script installs `libgl1` and `libglib2.0-0`, which the
 opencv-python wheel needs. It then installs `requirements.txt` with the CPU-only
 torch build (`2.15.0+cpu`, from download.pytorch.org/whl/cpu) and
 `requirements-lab.txt` with `--require-hashes`, and finally runs the whole test
