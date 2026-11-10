@@ -916,3 +916,112 @@ below is measured on half B (2,500 images, 10,387 objects).
   after the runs.
 - Latency on the M2 is not measured.
 - Non-COCO objects (keys, toilet roll) are untouched by X3.
+
+---
+
+# X3 post hoc analysis (NOT pre-registered; added after the X3 run log)
+
+This breakdown was requested with the X3 execution approval, after section 9
+was frozen. It is **descriptive only**. It computes no gate and changes no
+pre-registered result. The stage (`second_sight_lab/x3_posthoc.py`) was
+committed as `c1b42d4` before its first output, and it reads only the caches
+of the supervised X3 runs.
+
+**Run.**
+
+| Item | Value |
+|---|---|
+| Run | `20261110T203242780803Z-x3-per-class-27fbf4bb` (authoritative, verified) |
+| Supervisor | `…203241992620Z-x1-supervisor-20156ad6` |
+| Wall time | 15 s |
+| Child peak RSS | 431 MB |
+| Min free memory | 87% |
+| Aborts | none |
+
+**Compute.** X3 used 4,763 s (79.4 min) in total, against the approved 120 min.
+
+**Consistency.** The pooled CONFUSION counts at 0.55 equal the pre-registered
+evaluation's for all four arms: 115, 112, 103 and 149. A0's per-class TP
+counts equal Phase 1's.
+
+## Per class at the unchanged 0.55 threshold (all 5,000 images)
+
+Precision / recall, with TP over annotated objects in brackets.
+
+| Class | A0 YOLO11n | A1 YOLO11s | A2 YOLO26n | A3 YOLO26s |
+|---|---|---|---|---|
+| cell phone | 81.8% / 24.0% (63/262) | 83.8% / 33.6% (88/262) | 83.8% / 21.8% (57/262) | 84.3% / 38.9% (102/262) |
+| cup | 81.0% / 25.7% (230/895) | 82.9% / 35.2% (315/895) | 84.5% / 26.3% (235/895) | 84.0% / 38.2% (342/895) |
+| chair | 84.6% / 18.0% (318/1,771) | 85.7% / 25.0% (442/1,771) | 88.7% / 17.2% (305/1,771) | 85.6% / 29.0% (513/1,771) |
+| bottle | 90.7% / 21.2% (215/1,013) | 86.5% / 29.1% (295/1,013) | 91.4% / 17.8% (180/1,013) | 86.5% / 31.1% (315/1,013) |
+| backpack | 68.4% / 3.5% (13/371) | 76.6% / 9.7% (36/371) | 83.3% / 2.7% (10/371) | 77.6% / 10.2% (38/371) |
+
+## Per class at each arm's pre-registered matched threshold (half B)
+
+Recall, with the gain against A0 in points and its paired image-level 95%
+interval (2,000 resamples, seed 0, the same resampled images as the
+pre-registered bootstrap).
+
+| Class (objects in half B) | A0 at 0.55 | A1 at 0.59 | A2 at 0.53 | A3 at 0.60 |
+|---|---|---|---|---|
+| cell phone (119) | 23.5% | 31.9%; +8.4 (+1.1, +15.7) | 23.5%; +0.0 (−4.8, +4.7) | 34.5%; +10.9 (+3.6, +18.8) |
+| cup (433) | 26.3% | 34.4%; +8.1 (+5.2, +11.1) | 26.8%; +0.5 (−2.0, +3.2) | 35.3%; +9.0 (+5.4, +12.8) |
+| chair (801) | 16.9% | 22.2%; +5.4 (+2.9, +8.0) | 17.4%; +0.5 (−1.4, +2.5) | 26.0%; +9.1 (+6.4, +11.8) |
+| bottle (516) | 17.6% | 21.9%; +4.3 (+1.7, +6.9) | 15.3%; −2.3 (−5.2, +0.4) | 23.1%; +5.4 (+2.0, +9.0) |
+| backpack (205) | 4.9% | 6.3%; +1.5 (−1.6, +4.8) | 4.9%; +0.0 (−2.7, +2.8) | 6.8%; +2.0 (−1.4, +5.3) |
+
+Precision at these thresholds on half B:
+
+| Class | A0 | A1 | A2 | A3 |
+|---|---|---|---|---|
+| cell phone | 75.7% | 90.5% | 82.4% | 87.2% |
+| cup | 80.3% | 87.1% | 85.9% | 87.4% |
+| chair | 78.9% | 84.4% | 86.3% | 87.0% |
+| bottle | 92.9% | 91.1% | 96.3% | 90.8% |
+| backpack | 71.4% | 76.5% | 83.3% | 77.8% |
+
+## Confident wrong labels (27 primary classes, 0.55 threshold, all 5,000 images)
+
+Intervals are image-level bootstraps. Rises are paired against A0.
+
+| Arm | Claims | CONFUSION | Share (95% CI) | Per 1,000 images (95% CI) | Rise per 1,000 images vs A0 (95% CI) |
+|---|---|---|---|---|---|
+| A0 | 8,092 | 115 | 1.42% (1.15–1.69) | 23.0 (18.6–27.2) | baseline |
+| A1 | 9,840 | 112 | 1.14% (0.92–1.37) | 22.4 (18.0–27.0) | −5.0 to +4.0 |
+| A2 | 7,790 | 103 | 1.32% (1.06–1.60) | 20.6 (16.6–24.8) | −6.6 to +2.0 |
+| A3 | 10,283 | 149 | 1.45% (1.22–1.71) | 29.8 (25.2–35.2) | **+2.2 to +12.2** |
+
+The same, restricted to detector score ≥ 0.75. These claims are identical at
+every threshold below 0.75, so they also apply at the matched thresholds.
+
+| Arm | Claims | CONFUSION | Share (95% CI) | Per 1,000 images (95% CI) | Rise per 1,000 images vs A0 (95% CI) | Share rise, points (95% CI) |
+|---|---|---|---|---|---|---|
+| A0 | 4,984 | 24 | 0.48% (0.29–0.70) | 4.8 (3.0–7.0) | baseline | baseline |
+| A1 | 6,578 | 40 | 0.61% (0.41–0.82) | 8.0 (5.4–10.8) | **+0.6 to +5.6** | −0.08 to +0.33 |
+| A2 | 4,681 | 24 | 0.51% (0.31–0.74) | 4.8 (3.0–7.0) | −2.0 to +2.2 | −0.18 to +0.26 |
+| A3 | 6,920 | 47 | 0.68% (0.49–0.88) | 9.4 (6.8–12.2) | **+2.0 to +7.4** | −0.02 to +0.43 |
+
+## Reading (post hoc; treat as hypotheses for SS-D1, not conclusions)
+
+- **The gain is broad across the requested classes, except backpacks.**
+  At matched precision, phones, cups, chairs and bottles each gain 4–11 points
+  of recall with A1 and A3, with intervals above zero. Backpacks stay at 5–7%
+  and their gain is not distinguishable from zero.
+- **Every one of these classes is still missed most of the time.** The best
+  matched-precision recall is 35% (cups and phones, A3). The phone interval is
+  wide, because half B holds only 119 phones.
+- **More claims bring more confident wrong labels in absolute terms.**
+  - **Share: no evidence of a rise.** The pre-registered G2 result stands: the
+    *share* of wrong-label claims did not rise.
+  - **Count: a rise.** The s models make 32–39% more high-confidence claims.
+    Their high-confidence CONFUSION counts rose from 24 to 40 (A1) and 47
+    (A3), with intervals for the rise above zero.
+  - **In use.** A user would therefore hear more confidently wrong labels per
+    hour, even though each claim is no less reliable on average.
+- **The 0.75 cut is not precision-matched.** The s models score higher overall:
+  their matched thresholds are 0.59 and 0.60 against 0.55. Part of the
+  high-confidence rise may be that shift. This was not analysed further, to
+  avoid slicing the data after seeing it. SS-D1 should measure confident wrong
+  labels with model-specific thresholds fixed in advance.
+- **Counts are small.** Per-class CONFUSION counts are 0–18, so no per-class
+  statement about wrong labels is supported.
