@@ -1,4 +1,4 @@
-"""CLI: python -m second_sight_lab {run,verify,cache-check,register,coco-*,ss004-cache,ss004-e1,ss004-e2,ss005-e3}"""
+"""CLI: python -m second_sight_lab {run,verify,cache-check,register,coco-*,ss004-cache,ss004-e1,ss004-e2,ss005-e3,x1-run,x1-gate,x1-verify}"""
 
 from __future__ import annotations
 
@@ -52,6 +52,17 @@ def main(argv=None) -> int:
     s2.add_argument("--repeats", type=int, default=2)
     s3 = sub.add_parser("ss005-e3", help="SS-005 E3: local Moondream verifier feasibility on S1 claims (loopback only)")
     s3.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
+    xr = sub.add_parser("x1-run", help="SS-PERCEPTION-001 X1: run a lab stage under the X1 Linux memory rule")
+    xr.add_argument("stage", help="coco-prepare | coco-infer | coco-evaluate | x1-verify")
+    xr.add_argument("stage_args", nargs=argparse.REMAINDER)
+    xr.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
+    xg = sub.add_parser("x1-gate", help="SS-PERCEPTION-001 X1 Stage A: Linux reproduction of the Phase 1 detector path")
+    xg.add_argument("infer_supervisor_run", type=Path)
+    xg.add_argument("evaluate_supervisor_run", type=Path)
+    xg.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
+    xv = sub.add_parser("x1-verify", help="SS-PERCEPTION-001 X1 Stage B: OpenCLIP crop verifier (supervised only)")
+    xv.add_argument("gate_run", type=Path)
+    xv.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
     args = parser.parse_args(argv)
 
     try:
@@ -78,6 +89,27 @@ def main(argv=None) -> int:
                                               multi_label=not args.single_label_nms)
             else:
                 path = phase1.stage_evaluate(args.infer_run, results_dir=args.results_dir)
+            print(f"Run complete: {path}")
+            print(json.dumps(verify_run(path)))
+        elif args.command == "x1-run":
+            from . import x1
+            if args.stage not in x1.SUPERVISED_STAGES:
+                raise ScoringError(f"x1-run supervises only {', '.join(x1.SUPERVISED_STAGES)}")
+            command = [sys.executable, "-m", "second_sight_lab", args.stage, *args.stage_args]
+            path, summary = x1.supervise(command, label=args.stage, results_dir=args.results_dir)
+            print(f"Supervisor run: {path}")
+            print(json.dumps({k: summary[k] for k in ("exit_code", "aborted", "abort_reason", "child_run",
+                                                      "duration_s", "min_free_percent", "max_child_peak_rss_mb")}))
+            if summary["aborted"] or summary["exit_code"] != 0:
+                return 1
+        elif args.command == "x1-gate":
+            from . import x1
+            path = x1.stage_gate(args.infer_supervisor_run, args.evaluate_supervisor_run, results_dir=args.results_dir)
+            print(f"Run complete: {path}")
+            print((path / "report.md").read_text())
+        elif args.command == "x1-verify":
+            from . import x1
+            path = x1.stage_verify(args.gate_run, results_dir=args.results_dir)
             print(f"Run complete: {path}")
             print(json.dumps(verify_run(path)))
         elif args.command == "ss005-e3":

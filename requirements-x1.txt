@@ -1,0 +1,51 @@
+# SS-PERCEPTION-001 X1 crop verifier (OpenCLIP) - lab only, never imported by the
+# Second Sight runtime. Install into the project venv:
+#   pip install --require-hashes --no-deps -r requirements-x1.txt
+# Resolved 2026-11-10 for Linux x86_64 / CPython 3.13 with
+#   pip install --dry-run --uploaded-prior-to 2026-10-27T00:00:00Z open_clip_torch
+# (releases at least two weeks old). Every hash was checked two ways: the
+# SHA-256 of the downloaded wheel equals PyPI's JSON API digest for that file.
+# Already-pinned packages (torch, torchvision, numpy, pillow, PyYAML, requests,
+# filelock, fsspec, packaging, typing_extensions) are not repeated here.
+# No macOS hashes: X1 runs in the Codespace only.
+#
+# package            uploaded     licence
+#   open_clip_torch    2026-02-27   MIT
+#   timm               2026-09-22   Apache-2.0
+#   ftfy               2024-10-26   Apache-2.0
+#   huggingface_hub    2026-10-23   Apache-2.0
+#   click              2026-08-26   BSD-3-Clause
+#   hf-xet             2026-10-06   Apache-2.0
+#   httpx2             2026-10-21   BSD-3-Clause
+#   httpcore2          2026-10-21   BSD-3-Clause
+#   tqdm               2026-09-11   MPL-2.0 AND MIT
+#   truststore         2026-10-12   MIT
+#   regex              2026-09-29   Apache-2.0 AND CNRI-Python
+#   safetensors        2026-06-09   see classifiers
+#   wcwidth            2026-10-24   see classifiers
+open_clip_torch==3.3.0 \
+    --hash=sha256:c549ad5ed6bfc119cc11105033c0a2b9d7a2a4afeb40a58a09aab3da1a0043ce
+timm==1.0.30 \
+    --hash=sha256:c8e27adf6801a2fdfb570dbbdd171f2f084756eefc673df8cfaab06bd14864f3
+ftfy==6.3.1 \
+    --hash=sha256:7c70eb532015cd2f9adb53f101fb6c7945988d023a085d127d1573dc49dd0083
+huggingface_hub==2.3.0 \
+    --hash=sha256:5da369600233568a126eb5578754935b2add9446b42d9e2fc0927d56840ac1a5
+click==8.5.0 \
+    --hash=sha256:255bc9599cf7748b4b1a446ccc735421bd08a2ae529a8b88597d3de5664ee360
+hf-xet==1.7.0 \
+    --hash=sha256:2814a6e999d13464c4d679b788cc5d784eb5a4edfc638a31f10e9a11ab531ef8
+httpx2==2.16.0 \
+    --hash=sha256:fd2c5d7909e8d86fe92d53020c310ca0e4e431b838c207c5754b9bbf0308d49a
+httpcore2==2.16.0 \
+    --hash=sha256:5c4358319f2602d984ad93182c9fee5160f22e9da7babdda870a5e7c4e2dc34f
+tqdm==4.70.1 \
+    --hash=sha256:c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73
+truststore==0.10.5 \
+    --hash=sha256:9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c
+regex==2026.9.29 \
+    --hash=sha256:d49c18f1ea294cf4adde2e5ac256e98c82ea9d708462ce4bf799dffa7cfe8a2c
+safetensors==0.8.0 \
+    --hash=sha256:fd6f3f93c9a0a7cc2788ee63fb763353d4bd2e89b0751bc78fcf7dda00bea774
+wcwidth==0.9.4 \
+    --hash=sha256:b185c8b927b23af2721be1783499d1cfa5c028b098b0858951b4ae224477f1c2

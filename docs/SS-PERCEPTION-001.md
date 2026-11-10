@@ -1,0 +1,477 @@
+# SS-PERCEPTION-001: open-world object recognition (research plan)
+
+Status: **plan, with X1 approved and pre-registered (section 8).**
+Sections 1–7 were written before any X1 approval and are kept as written.
+Section 8 records the approvals and freezes X1 before any output. No
+runtime, threshold, tracker or memory change was made. No private recording is
+present in, or was sent to, the Codespace. The E3 gate
+(`LINUX_AMENDMENT_APPROVED = False`) is unchanged.
+
+The system is experimental and is not validated for navigation or mobility
+safety. Nothing in this plan changes that.
+
+**Evidence labels** (as in SS-005):
+- **[measured]**: our own authoritative runs.
+- **[observed]**: read in this Codespace on 2026-11-10, no experiment.
+- **[published]**: an author or vendor number, not reproduced by us.
+- **[unverified]**: the assistant's background knowledge; must be checked
+  against the primary source before any decision relies on it.
+- **[hypothesis]**: not yet tested.
+
+---
+
+## 1. Starting point
+
+### 1.1 The three problems, with the evidence behind each
+
+| Problem | Evidence | What it rules out |
+|---|---|---|
+| **Confidently incorrect labels** | [measured] SS-004 E1 A: the visual check judged 20 of 23 S1 announcements incorrect, and 19 of those 20 had the same 3-strong (> 0.55) support as the correct ones. Bedding is "tie" above 0.55; the toilet roll is "toilet". On COCO, about 1 in 5 live-setting detections scoring 0.55–0.65 is wrong (SS-003 Phase 1) | Any rule built only on detector confidence or temporal agreement (SS-004 B, C; SS-005 §1) |
+| **Missed objects** | [measured] COCO val2017 at the live setting: recall cell phone 24%, cup 26%, bottle 21%, chair 18%, book 1.6%. Small-object recall about 5%. "Low confidence" is the largest miss cause. On S1 the dark phone's best "cell phone" score is 0.08. Keys, wallets, glasses, doors, stairs and toilet paper have no COCO class at all | Lowering the threshold: SS-004 B raised phone coverage mostly under wrong labels ("tie", "remote", "skateboard") |
+| **Unstable object identities** | [measured] SS-004 E2 B′ bt:116: weak outputs carried an announced record from the toilet roll onto the phone with no step below IoU 0.37. Class flips on confirmed records rose from 1–3 (A) to 20–27 (B) | Geometry-only continuity rules; label transfer through the tracker without new recognition evidence |
+
+The SS-005 diagnosis stands: **the bottleneck is recognition, not tracking
+policy.** This plan therefore puts verification and unknown handling first,
+detector strength second and identity third, while designing all three
+against the SS-005 §6 module architecture.
+
+### 1.2 What exists and what is blocked
+
+- **Lab** (`second_sight_lab/`): run directories with manifests and `verify`,
+  a detection cache with posthoc filtering and ByteTrack replay, the COCO
+  evaluation path (pycocotools cross-checked against the lab scorer),
+  operating-point, miss-cause and calibration analysis, TrackEval-validated
+  tracking metrics, sealed-holdout access logging, and the Linux resource
+  monitor (`resources_linux.py`).
+- **E3** (Moondream verifier on the 68 S1 claims) is **not completed**. Both
+  Mac attempts hit the pre-registered memory abort. Running it in the cloud
+  needs three separate decisions: amendment A1, transfer of private
+  recordings, and installing Ollama with Moondream (`docs/SS-CLOUD-002.md`).
+- **Codespace** [observed]:
+  - The `.venv` interpreter (Python 3.13.5) has every pinned runtime and lab
+    package, and `pip check` passes. torch is `2.15.0+cpu` with no CUDA.
+  - The machine is 4 vCPU (2 physical cores, AMD EPYC 7763) with 16 GB of RAM
+    and 25 GB of free disk.
+  - The cgroup v2 memory limit is `max`: no container limit, so the VM's
+    16 GB applies. Swap is 0 (`container_can_swap: false`). PSI is available.
+  - At rest, about 11 GB is available. About 4.5 GB of cgroup usage is the
+    editor and agent tooling.
+  - `resources_linux.readiness()` reports `ready: True` with no problems.
+    This was a read-only check. It does not approve A1.
+  - Not present: model weights, COCO, `lab_results/`, `lab_cache/` and
+    recordings.
+
+**Consequence.** The only evidence the cloud can produce without a
+private-data decision is evidence on **public** data. The Codespace CPU is also
+not the target device. Every latency measured here is a relative cost, and the
+M2 (or later wearable hardware) must be re-measured before any runtime claim.
+
+### 1.3 Constraints carried forward
+
+- **Runtime.** The live runtime (`second_sight.py`, `second_sight_v03.py`,
+  `second_sight_core/`) is not modified by any stage before stage 6
+  (section 6). All work is lab-only.
+- **Evidence.** Historical docs, runs and caches are never edited or
+  regenerated. New results go in new run directories and new documents.
+- **Pre-registration.** Each experiment's procedure, decision rule and gates
+  are committed before its first output, with no tuning after seeing results.
+  COCO val2017 is an already-used public benchmark: it is development evidence
+  and a sanity check, never a holdout.
+- **Linux resources.** "No inference may run on Linux" until A1 or an
+  equivalent rule is approved and committed (SS-CLOUD-002). This plan does not
+  work around that gate. Every cloud experiment below assumes the approved
+  Linux rule and runs under `LinuxResourceMonitor`.
+- **Privacy.** Private recordings stay on the Mac unless you decide
+  otherwise. No cloud API (hosted VLM, hosted detector) ever receives
+  Second Sight imagery.
+
+---
+
+## 2. Candidate families compared
+
+The SS-005 §3 table (YOLO11s/m, D-FINE / DEIM, RF-DETR, YOLOE, YOLO-World,
+Grounding DINO, OWLv2, CLIP / SigLIP / MobileCLIP, DINOv2, Moondream) remains
+the base. Newer candidates are added below, **all [unverified]**: their
+existence, licence, size and support in the installed ultralytics 8.4.192 must
+be checked against primary sources in stage 0 before any shortlist.
+
+### 2.1 By role and by problem addressed
+
+| Role (SS-005 §6 module) | Options | Confident wrong labels | Missed objects | Unstable identity | CPU fit | Main risk |
+|---|---|---|---|---|---|---|
+| **Stronger closed-set detector** (1) | YOLO11s/m; YOLO26n/s [unverified: NMS-free, in ultralytics 8.4]; D-FINE-N / DEIM-N / DEIMv2-N; RF-DETR-N/S | Partly: fewer COCO confusions | **Yes, within the 80 COCO classes**; small objects need a larger input size or tiling | Indirect: steadier scores mean fewer flips | Good for N/S sizes | Same taxonomy. Wrong-name behaviour on non-COCO objects persists |
+| **Open-vocabulary detector** (1) | YOLOE-11/26 text-prompted and prompt-free; YOLO-World v2; offline only: OWLv2, Grounding DINO, SAM 3 concept prompts [unverified] | Can make it **worse**: a larger vocabulary gives more ways to be wrong | **Yes, for non-COCO classes** in principle; low zero-shot AP on rare classes [published, SS-005] | — | YOLOE fits; the others are offline only | Vocabulary presence is not reliability. Needs per-class measurement |
+| **Segmentation** (1, 3, 4) | YOLO-seg heads (same cost as detection); box-prompted SAM 2-tiny / MobileSAM / EfficientSAM on candidates only [unverified sizes] | Indirect: background-masked crops make a cleaner verifier input [hypothesis] | No | **Yes** [hypothesis]: mask-appearance and mask-overlap gates are stricter than box IoU against the bt:116 transfer. Screen containment uses masks | YOLO-seg yes; SAM-family per candidate only | Extra latency. Masks of thin or transparent objects are unreliable |
+| **Visual verifier** (2) | CLIP-family zero-shot: OpenCLIP, SigLIP 2, MobileCLIP 2 [unverified]; DINOv2/v3 kNN on exemplars; small local VLM (Moondream; others) | **Yes**, the most direct response, **if its errors are uncorrelated with the detector's** | No (it only filters); it can rename a proposal | Can re-confirm the label at each identity step | CLIP B-size: tens of ms per crop [hypothesis]; VLM: about 1.8 s per query [measured, M2 E3 partial] | Correlated errors; calibration of abstention; training-data overlap with benchmarks |
+| **Unknown-object handling** (2, 6) | Explicit `unknown` outcome: verifier disagreement or abstention; low-margin or high-entropy class scores; class-agnostic objectness (prompt-free YOLOE or a detector's any-class score); "something on your right" wording | **Yes**: converts wrong names into honest "unknown" | Partly: reports an unnamed object instead of nothing | — | Cheap once a verifier exists | Over-abstention makes the device useless. Needs suppressed-correct accounting |
+| **Identity and tracking** (3, 4) | ByteTrack (current); BoT-SORT with ReID (in ultralytics) [unverified for 8.4.192]; epoch splitting (B′ idea, without its weak admission); appearance-gated label transfer; enrolled-instance matching (DINO embeddings) | Prevents a wrong label moving between objects | — | **Yes** | ReID embedding per track | Needs video ground truth with IDs, which we do not have yet |
+
+### 2.2 What each problem most needs
+
+1. **Confidently incorrect labels → verifier + `unknown` (modules 2 and 6).**
+   The one decisive unknown is **error independence**: does a differently
+   trained model reject the detector's confident mistakes while keeping its
+   correct claims? E3 asks this on our own claims; it is blocked. Section 4
+   asks it on public data, with **independent** labels, which E3 never had.
+2. **Missed objects → a stronger detector at the live operating point, and
+   open-vocabulary detection only for named non-COCO targets.** Measure
+   recall at the operating point we would actually ship, not AP. Small-object
+   recall needs a larger input size or tiling, which costs latency.
+3. **Unstable identities → appearance-gated identity hypotheses (module 4).**
+   A label may move with a track only when new recognition evidence agrees.
+   This needs video with persistent IDs, so it comes after SS-D1 or an
+   approved public video set.
+
+---
+
+## 3. Evaluation design, shared by every stage
+
+- **Operating point first.** The primary metrics are precision and recall at
+  the live setting: conf > 0.55, `max_det` 10, single-label NMS, `imgsz` 640.
+  AP is reported as a secondary sanity check against published numbers.
+- **Claim-level verification metrics.** Each detection claim is classified,
+  using ground truth, into exactly one of:
+  - **TP:** IoU ≥ 0.5 with a same-class box.
+  - **CONFUSION:** IoU ≥ 0.5 with a box of another class, and no same-class
+    match. This is the "confident wrong label" case with an **independent**
+    reference label.
+  - **BACKGROUND:** no box at IoU ≥ 0.5. Reported separately, because COCO
+    annotations are not exhaustive, so some of these are correct.
+  - **IGNORED:** matches a crowd region.
+
+  The verifier's output is SUPPORTED, REJECTED or UNCERTAIN.
+- **Unknown handling.** Wrong-name rate on out-of-vocabulary objects, meaning
+  objects whose category the detector cannot name; `unknown` recall; and
+  suppressed-correct counts.
+- **Identity.** IDF1, HOTA, ID switches, label flips per physical object, and
+  **label-transfer events** (a label moving between ground-truth objects
+  inside one track). All of these use the existing TrackEval-validated path.
+- **Statistics.** Image-level or clip-level bootstrap, with Wilson intervals
+  for rates. Frames are never treated as independent.
+- **Cost.** Per-stage wall time, peak RSS and model size, on the Codespace
+  CPU (relative) and later on the M2 (absolute).
+- **Data ladder.**
+  1. COCO val2017 (public, already used): mechanism and sanity evidence.
+  2. LVIS annotations on the COCO val2017 images: out-of-vocabulary evidence.
+  3. SS-D1 development part (private; SS-005 §5): our camera and failure
+     cases.
+  4. SS-D1 sealed holdout, used once.
+
+  Only rungs 3 and 4 can support a runtime decision.
+
+---
+
+## 4. The smallest useful next experiment: X1
+
+**SS-PERCEPTION-001 X1: crop-verifier error independence on COCO val2017
+confusions, gated by a Linux reproduction of the Phase 1 detector path.**
+
+### 4.1 Why X1, and why not something else
+
+- It attacks the dominant failure, confident wrong labels, and asks the exact
+  question E3 asks: does a second model disagree with YOLO on its confident
+  mistakes?
+- Unlike E3, it has **independent reference labels** (COCO ground truth for
+  what the object really is) and enough confusion claims for useful
+  intervals. E3 had 68 claims labelled by the assistant.
+- It needs **no private data, no Ollama and no runtime change**, and it fits
+  this Codespace with a wide memory margin.
+- Stage A is needed for **every** later cloud experiment anyway: no Linux
+  result may be pooled with Mac results until the detector path is shown to be
+  equivalent.
+
+Alternatives considered:
+- **Re-running E3 on the Mac after freeing memory.** Free, and pre-registered
+  already. But it is development-only, the labels are not independent, and it
+  does not use the Codespace. It stays open as a parallel option (section 7).
+- **A detector bake-off first.** This addresses missed objects but not the
+  dominant failure, and several weights downloads would be needed. It is X3.
+- **Stage A alone.** Smaller still, but it answers only a platform question.
+
+### 4.2 Design (to be frozen in a pre-registration before any output)
+
+**Stage A: Linux reproduction gate.**
+- **Detector:** `yolo11n.pt`. Its SHA-256 must equal
+  `0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1`.
+- **Data:** COCO val2017 and `instances_val2017.json`. They must match the
+  Phase 1 archive hashes and per-image manifest, stored outside Git.
+- **Procedure:** the existing Phase 1 Second Sight detector path, unchanged.
+- **Gate:** mAP@0.5:0.95 within ±0.3 of the Mac value, **38.68**. The
+  live-setting per-class precision and recall for the 13 household classes
+  are reported against the Mac values with their bootstrap intervals.
+  Bitwise identity across CPU architectures is not expected; differences are
+  reported, not tuned.
+- **On failure:** stop, and report platform non-equivalence. Stage B does not
+  run.
+
+**Stage B: verifier.**
+- **Sample:** every live-setting YOLO11n detection on val2017, classified as
+  TP, CONFUSION, BACKGROUND or IGNORED (section 3).
+- **Verifier:** one CLIP-family model, frozen in the pre-registration.
+  - The default proposal is OpenCLIP ViT-B/32 (LAION-2B), because it is the
+    smallest well-documented option on CPU [unverified size about 150 M
+    parameters, about 600 MB in FP32].
+  - SigLIP 2 B/16 is the alternative if its licence and size check out.
+- **Crop:** the E3 rule, for comparability: 20% padding, minimum side 64 px,
+  clipped to the frame, area-downscaled, no overlay.
+- **Decision rule (fixed):**
+  - Zero-shot over the 80 COCO class names, with the fixed template
+    "a photo of a {label}."
+  - **SUPPORTED** if the claimed label is the verifier's top 1.
+  - **REJECTED** if the claimed label is outside the verifier's top 3.
+  - **UNCERTAIN** otherwise.
+  - The claimed label's softmax probability is also kept, for threshold-free
+    analysis.
+- **Primary measures:**
+  - **Error independence:** the verifier's REJECTED rate among CONFUSION
+    claims against its REJECTED rate among TP claims, overall and for
+    detector scores of 0.75 or more (the confident-error regime).
+  - **Separation against detector confidence:** the AUROC of the verifier's
+    claimed-label probability for TP against CONFUSION, compared with the
+    AUROC of the detector score on the same claims. Image-level bootstrap for
+    the difference.
+  - **S1-like confusion pairs**, reported individually: cell phone ↔ remote,
+    cup ↔ bowl, chair ↔ couch, tv / book → laptop, bed ↔ couch.
+- **Proposed gates.** These are yours to change before the freeze.
+
+  | ID | Criterion |
+  |---|---|
+  | V1 | REJECTED ≥ 40% of CONFUSION claims, household classes pooled, lower 95% bound ≥ 30% |
+  | V2 | REJECTED ≤ 10% of TP claims, household classes pooled |
+  | V3 | Verifier AUROC minus detector-score AUROC > 0, with the 95% bootstrap interval excluding 0 |
+  | V4 | Resource rule never triggered; latency and memory recorded |
+
+- **Caveats, registered in advance:**
+  - CLIP-family training data may include COCO or Flickr images. If so, the
+    verifier result may be optimistic.
+  - COCO photographs are not our camera.
+  - A pass shows only that the **mechanism** works on public data. It
+    justifies running the same frozen verifier on S1 claims (E3-style, on the
+    Mac or after a transfer decision) and on SS-D1. It does not justify any
+    runtime change.
+
+### 4.3 Estimated requirements (this Codespace, 4 vCPU / 16 GB)
+
+| Item | Estimate | Basis |
+|---|---|---|
+| **Peak RAM** | 2–4 GB for the lab process (COCO ground truth in pycocotools about 1–1.5 GB, YOLO11n under 0.5 GB, CLIP B/32 about 1 GB) | [hypothesis] from model sizes and the Phase 1 run. The monitor aborts on the approved Linux rule. About 11 GB is available, with no swap |
+| **CPU** | All 4 vCPUs (torch uses 2 threads by default, matching the 2 physical cores). No GPU | [observed] `torch.get_num_threads() = 2` |
+| **Disk** | About 3.5 GB: COCO archives 1.07 GB plus 1.3 GB extracted; weights about 0.6 GB; new Python packages about 0.1–0.3 GB | Archive sizes [measured, Phase 1]; the rest [hypothesis]. 25 GB is free |
+| **Downloads** | COCO about 1.07 GB (public, previously used, hashes recorded); `yolo11n.pt` 5.6 MB; one verifier weight about 0.4–0.8 GB | |
+| **Compute time** | Stage A about 10–20 min (5,000 images at about 60–120 ms each, at conf 0.001 and at the live check). Stage B about 5–15 min (about 7,000–15,000 crops at about 30–60 ms each) | [hypothesis]. CPU latency here is not M2 latency |
+| **Wall time** | About 45–75 min unattended, including download and hashing. Plus about half a day of lab engineering (stage code, scorer, tests, pre-registration) | |
+| **Money** | About $0.36/hour for this 4-core machine, so the run itself is about $0.30–0.50, and $0 if it is within the free monthly core-hours. Storage for 3.5 GB is pennies per month. No paid APIs. **No machine upgrade needed** | Rates from `docs/linux-codespaces.md`. Check current billing and allowance |
+
+### 4.4 Approvals X1 needs (a yes or no for each)
+
+1. **The Linux resource rule.** Approve A1 (with your choice on its point 5:
+   a stricter free-memory threshold without swap; 20% was recommended), or
+   approve an X1-specific rule. Commit it before any inference. X1 refuses to
+   start without it, like E3.
+2. **Download COCO val2017 and its annotations** (about 1.07 GB) into the
+   Codespace, outside Git (proposed location: `/workspaces/Second-Sight-data/`).
+   They are verified against the Phase 1 hashes and never redistributed.
+3. **Download `yolo11n.pt`** (5.6 MB), verified against the recorded SHA-256.
+4. **A new lab dependency.** `open_clip_torch` and its dependencies,
+   hash-pinned in a new lab requirements file. Plus one verifier weight
+   (about 0.4–0.8 GB), with its SHA-256 recorded.
+5. **Lab-only code.** A new stage in `second_sight_lab/` with tests. No
+   runtime file changes.
+6. **The pre-registration.** This section, frozen with your gate values and
+   committed before any output.
+
+---
+
+## 5. Later experiments (each needs its own approval)
+
+| ID | Question | Data | New downloads | Rough cost here |
+|---|---|---|---|---|
+| **X2** | **Out-of-vocabulary wrong naming.** How often does YOLO11n name LVIS-only objects (toilet tissue, key, wallet, eyeglasses) as a COCO class at the live setting? Can the X1 verifier say `unknown` for them? | LVIS v1 annotations, restricted to the COCO **val2017** images. LVIS val also draws images from train2017, which YOLO was trained on [unverified] | LVIS val annotations, about 0.2 GB [unverified] | Under 1 h |
+| **X3** | **Detector shortlist at the live operating point.** YOLO11s, YOLO26n/s, DEIM-N or D-FINE-N, RF-DETR-N; recall by size; `imgsz` 640 against 960 for small objects | COCO val2017 (sanity), then SS-D1 dev | 4–5 weights, about 10–130 MB each; possibly `rfdetr` (a new dependency) | 1–3 h |
+| **X4** | **Open-vocabulary detection on a household vocabulary** (about 50–150 terms, not LVIS-1200). YOLOE text-prompted and prompt-free: per-class recall and wrong-name rate | LVIS∩val2017 (X2), then SS-D1 dev | YOLOE weights; possibly the MobileCLIP text encoder | 1–2 h |
+| **X5** | **Identity:** ByteTrack against BoT-SORT-ReID against appearance-gated label transfer. Label-transfer events and IDF1 | Needs video with persistent IDs: SS-D1 (private, Mac or approved transfer), or MOT17 (non-commercial, pedestrians; needs approval) | ReID weights; dataset | Depends on data |
+| **X6** | **Segmentation for identity and screen containment.** Mask-based gates against box IoU on the X5 data; masked against padded verifier crops on X1 claims | X1 claims; X5 video | YOLO-seg or a SAM-family tiny model | 1–2 h |
+
+**Not proposed:** hosted VLM or detector APIs (privacy); GPU machines (not
+needed at these sizes, and cost); Grounding DINO, OWLv2 or SAM 3 at runtime.
+These may be used offline only as annotation pre-labellers, with human
+correction, and only after approval.
+
+---
+
+## 6. Staged roadmap
+
+| Stage | Work | Gate |
+|---|---|---|
+| 0 | This plan. Verify every [unverified] candidate fact (licence, size, ultralytics support) from primary sources | Your decision on section 4.4 |
+| 1 | **X1** (cloud). In parallel and optionally, E3 re-run on the Mac after freeing memory, unchanged | X1 gates V1–V4 |
+| 2 | X2 and X4 (cloud, public data) | Pre-registered per experiment |
+| 3 | SS-D1 development recording and independent annotation (Mac; SS-005 §5) | Annotation agreement check |
+| 4 | X3 shortlist and the frozen verifier on SS-D1 dev. M2 latency and RAM. Lab prototype of modules 2, 4 and 6: verification, `unknown`, screen containment, appearance-gated identity | Regression tests; S1 negative controls |
+| 5 | SS-D1 holdout: one sealed comparison of A against the frozen pipeline | Pre-registered precision and suppressed-correct gates |
+| 6 | Only then: a proposal for a runtime change, and a wearable-hardware assessment | Your approval |
+
+---
+
+## 7. Open decisions for you
+
+1. **X1 approvals** (section 4.4), including the gate values in 4.2.
+2. **E3.** Re-run it on the Mac after freeing memory, unchanged; or leave it
+   until X1 reports. A cloud E3 needs A1, the private-data transfer and the
+   Ollama install, and is not proposed here.
+3. **Verifier choice.** OpenCLIP ViT-B/32 (smallest) or SigLIP 2 B/16 (likely
+   stronger, larger); this is frozen in the pre-registration.
+4. **Private data in the cloud.** It is not needed until X5 or SS-D1 work.
+   The default remains Mac-only.
+
+---
+
+## 8. X1 pre-registration (frozen 2026-11-10, before any output)
+
+This section, `second_sight_lab/x1.py` and `tests/test_lab_x1.py` are
+committed **before** Stage A or Stage B produces any output. Stage A also
+waits for this commit, because a run from a dirty Git tree is
+non-authoritative.
+
+Before this commit, the only executions were:
+- the hash checks below;
+- the unit tests;
+- one load of the verifier on synthetic grey 100×80 images, to confirm it
+  loads offline. Measured: 6.9 s to load, 64 ms per crop with 2 threads,
+  peak RSS 1.5 GB.
+
+No detector or verifier has seen any COCO image.
+
+### 8.1 Approvals (2026-11-10)
+
+- **All six items in section 4.4: approved as written** ("Approve X1").
+- **Resource rule: "X1 only, 20% floor."**
+  - X1 runs under the SS-CLOUD-002 Linux rule (`LINUX_RULE`), with the
+    free-memory threshold raised from 10% to 20%.
+  - All other clauses are unchanged:
+    - swap rise above 1,024 MB;
+    - 3 consecutive strikes;
+    - immediate abort on an OOM kill or a lost metric;
+    - a strike when the cgroup memory limit is hit;
+    - a strike when PSI "full" avg10 is 10% or more.
+  - Implemented as `x1.X1_RULE`, with `x1.X1_RULE_APPROVED = True`.
+  - **A1 is not approved.** E3's `LINUX_AMENDMENT_APPROVED` stays `False`,
+    and E3 still refuses to run on Linux.
+- **Verifier:** the section 4.2 default, OpenCLIP ViT-B/32 LAION-2B. **Gates:**
+  the section 4.2 values.
+
+### 8.2 Provenance (verified 2026-11-10)
+
+| Item | Value |
+|---|---|
+| COCO archives | `val2017.zip` 815,585,330 B, SHA-256 `4f7e2ccb…`; `annotations_trainval2017.zip` 252,907,541 B, SHA-256 `113a836d…`. Byte count, S3 ETag and zip CRC all match `coco.ARCHIVES`, the same files as Phase 1. Stored at `/workspaces/Second-Sight-data/coco/` (`~/Second-Sight-data` is a symlink to it), outside Git |
+| Detector | `yolo11n.pt` from `github.com/ultralytics/assets/releases/download/v8.4.0/`, 5,613,764 B, SHA-256 `0ebbc80d…44ee1`, identical to Phase 1 |
+| Verifier | `laion/CLIP-ViT-B-32-laion2B-s34B-b79K` at revision `1a25a446712ba5ee05982a381eed697ef9b435cf`, file `open_clip_model.safetensors`, 605,143,316 B. Its SHA-256 `ac4f8c4b…56e6` equals the Hugging Face LFS digest. MIT licence (model card). Stored at `/workspaces/Second-Sight-data/models/`. Checked again on every load |
+| New packages | `requirements-x1.txt`: 13 hash-pinned wheels for Linux x86_64 / CPython 3.13, including open_clip_torch 3.3.0 and timm 1.0.30. Resolved with `--uploaded-prior-to 2026-10-27`, so every release is at least two weeks old. Each wheel's SHA-256 equals PyPI's JSON digest. Installed with `--require-hashes --no-deps`; `pip check` is clean. The runtime never imports them |
+
+### 8.3 Procedure
+
+Every stage that loads data or a model runs as a child of `x1-run`. That
+supervisor samples memory once a second under `X1_RULE` and terminates the
+child on an abort. `x1-verify` refuses to run without the supervisor.
+
+Stage A uses the existing Phase 1 code, unchanged, and gates Stage B:
+
+```bash
+cd /workspaces/Second-Sight && source .venv/bin/activate
+python -m second_sight_lab x1-run coco-prepare
+python -m second_sight_lab x1-run coco-infer                 # conf 0.001 cache + direct live-setting check
+python -m second_sight_lab x1-run coco-evaluate lab_results/<coco-infer run>
+python -m second_sight_lab x1-gate lab_results/<infer supervisor run> lab_results/<evaluate supervisor run>
+python -m second_sight_lab x1-run x1-verify lab_results/<x1-gate run>
+```
+
+**Stage A gate.**
+- **Pass condition:** |mAP@0.5:0.95 (Linux) − 38.68| ≤ 0.3, where 38.68 is the
+  Mac value from Phase 1 run `20261102T084412243896Z-coco-evaluate-bf0956fb`.
+- `coco-evaluate` refuses unless the direct live-setting inference is bitwise
+  identical to the cache rule on this machine.
+- **Reported, not gated:** per-class live-setting TP, FP, precision and recall
+  for the 13 requested household classes against the Mac counts.
+- **On failure:** Stage B does not run, and the result is platform
+  non-equivalence.
+
+**Stage B claims.**
+- Every live-setting YOLO11n detection on the 5,000 images. It uses the live
+  cache of the gated infer run: conf > 0.55, `max_det` 10, single-label NMS.
+- Each detection gets exactly one category, using Phase 1's own rules
+  (`x1.classify_claims`):
+  1. **TP:** matched one-to-one to same-class ground truth at IoU ≥ 0.5.
+  2. **IGNORED:** inside a crowd region.
+  3. Otherwise a false positive, labelled with the first cause that applies:
+     - **DUPLICATE:** same-class IoU ≥ 0.5;
+     - **CONFUSION:** another class's box at IoU ≥ 0.5; the true label is the
+       highest-IoU other-class box;
+     - **LOCALISATION:** same-class IoU ≥ 0.1;
+     - **BACKGROUND:** anything else.
+- **Guard:** for all 27 primary classes, the TP and FP-cause counts must equal
+  the evaluate run's own counts, or the run fails.
+
+**Stage B verifier.**
+- **Crop:** the E3 rule (20% padding, 64 px minimum side, clipped, area
+  downscale above 768 px). Then BGR to RGB.
+- **Deviation from E3:** no JPEG re-encoding. E3 needed JPEG bytes for HTTP.
+- **Preprocessing:** open_clip's own, with the pretrained configuration
+  stated explicitly: shortest-side bicubic resize to 224, centre crop,
+  OpenAI mean and std.
+- **Prompts:** text features for the 80 COCO class names in model order,
+  with the template `a photo of a {label}.` There is no prompt ensemble and no
+  "other" prompt.
+- **Scoring:** softmax of `logit_scale` × cosine similarity, FP32 on CPU, in
+  batches of 64.
+- **Decision** (by the claimed label's rank among the 80):
+  - rank 1 → **SUPPORTED**;
+  - rank 2–3 → **UNCERTAIN**;
+  - rank ≥ 4 → **REJECTED**.
+  - The claimed label's probability `p_claim` is kept for the AUROC.
+- No retries, no prompt changes and no second verifier. A failure is
+  reported, not rescued.
+
+### 8.4 Gates
+
+All gates are on the **27 primary classes**: Phase 1's 13 requested household
+classes plus its 14 additional indoor classes (`coco.HOUSEHOLD +
+coco.HOUSEHOLD_EXTRA`). These include remote, toilet and tv from the S1
+failures. Section 4.2 left "household" undefined; this fixes it.
+
+| ID | Criterion |
+|---|---|
+| V1 | REJECTED ≥ 40% of CONFUSION claims, and Wilson 95% lower bound ≥ 30% |
+| V2 | REJECTED ≤ 10% of TP claims |
+| V3 | AUROC(`p_claim`) − AUROC(detector score), TP against CONFUSION: the 95% interval excludes 0 from above. The interval is an image-level bootstrap with 2,000 resamples and seed 0, over the images holding at least one primary TP or CONFUSION claim |
+| V4 | The X1 rule never triggered in any supervised stage, and latency and memory are recorded |
+
+**Verdict.**
+- **Promising** only if V1–V4 all pass.
+- **Not promising** otherwise, with each failed gate named.
+
+**Reported, not gated:**
+- decisions by category, for all 80 classes and for the 27;
+- rejection rates at detector score ≥ 0.75;
+- how often the verifier's top 1 is the true label among CONFUSION claims;
+- the S1-like pairs (cell phone ↔ remote, cup ↔ bowl, chair ↔ couch, tv or
+  book called laptop, bed ↔ couch);
+- per-class rates;
+- per-crop latency and verifier load time.
+
+### 8.5 Interpretation fixed in advance
+
+- **What COCO measures here.** COCO val2017 is an already-used public
+  benchmark, so this is development evidence about a **mechanism**: does a
+  second model reject a detector's confident mistakes?
+- **What it does not measure.** Second Sight's camera, homes or failure cases,
+  and no runtime decision follows from it.
+- **Possible optimism.** LAION-2B may contain COCO or Flickr images, which
+  would make the verifier result optimistic.
+- **What the categories mean.** CONFUSION is the only false-positive category
+  with an independent true label. BACKGROUND false positives include objects
+  COCO left unannotated, so they are reported but never gated.
+- **If X1 is promising:** run the same frozen verifier on S1 claims (Mac, or
+  after a transfer decision) and on SS-D1 development data.
+- **If X1 is not promising:** a CLIP-family zero-shot verifier is not a cheap
+  module 2, and the VLM route (E3) or a detector change comes first.
