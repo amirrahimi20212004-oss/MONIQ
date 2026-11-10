@@ -33,7 +33,7 @@ from .x1 import (BACKGROUND, CONFUSION, DUPLICATE, IGNORED, LOCALISATION, PRIMAR
 SUPERVISED_STAGES = ("x3-infer", "x3-evaluate")
 # X3 runs under the X1 supervisor and rule (x1.X1_RULE). That rule was approved for X1 only, so X3
 # refuses to run until its own approval is recorded (docs/SS-PERCEPTION-001.md section 9.6).
-X3_RULE_APPROVED = False
+X3_RULE_APPROVED = True  # 2026-11-10 X3 execution approval (docs section 9.7)
 
 
 def require_x3_approved(approved: Optional[bool] = None) -> None:

@@ -69,8 +69,7 @@ class RegistryTests(unittest.TestCase):
                 x3.stage_evaluate([])
 
     def test_not_approved_refuses(self):
-        self.assertFalse(x3.X3_RULE_APPROVED)
-        with mock.patch.dict(os.environ, {x1.SUPERVISOR_ENV: "test"}):
+        with mock.patch.dict(os.environ, {x1.SUPERVISOR_ENV: "test"}), mock.patch.object(x3, "X3_RULE_APPROVED", False):
             with self.assertRaises(ScoringError):
                 x3.stage_infer("A1")
             with self.assertRaises(ScoringError):

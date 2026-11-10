@@ -740,3 +740,50 @@ python -m second_sight_lab x1-run x3-evaluate lab_results/<sup A0> lab_results/<
    Peak RAM about 3 GB in evaluation; under 1 GB per inference arm (A0 used
    0.76 GB). Disk under 0.2 GB. No new packages. [hypothesis, except where
    measured]
+
+### 9.7 X3 approval record (2026-11-10; sections 9.1–9.6 unchanged)
+
+**Approved, with the following limits:**
+1. **Memory.**
+   - The 20% free-memory floor applies to X3 only.
+   - All Linux monitoring, memory-pressure and abort safeguards stay as they
+     are.
+   - Abort if monitoring becomes unreliable or memory limits are approached.
+     The existing immediate aborts on a lost metric and on an OOM kill, and
+     the strikes on limit hits and PSI, implement this.
+   - The E3 amendment A1 remains **unapproved**.
+2. **Downloads.**
+   - Only `yolo11s.pt`, `yolo26n.pt` and `yolo26s.pt`.
+   - No other models, and no dependency changes.
+   - Downloaded 2026-11-10 from the v8.4.0 release. Each matches its frozen
+     size and SHA-256 (`x3.verify_weights`).
+3. **Compute.**
+   - At most **2 hours** of X3 execution on the existing 4-core / 16 GB
+     Codespace.
+   - Within the included allowance; no additional machines; no knowing paid
+     overage.
+   - Stop and report if the projected workload exceeds the limit.
+   - **Allowance:** the Codespace token cannot read billing (HTTP 403), so the
+     remaining included allowance was not verified from here.
+
+**Before execution.**
+- **Commits checked.** The X1 and X3 commits contain only docs, lab code,
+  tests and `requirements-x1.txt`. No weights, images, caches, logs,
+  credentials or personal paths.
+- **Pushed.** The repository is confirmed private by the GitHub API. The
+  branch `ss-perception-001-x1` was pushed at `0afcff9`, before this
+  approval commit.
+
+**Timing projection.**
+- **Method.** 20 cache-plus-live predictions per arm on a synthetic noise
+  image (no COCO data), scaled by X1's measured A0 duration of 690 s.
+- **Result.** A0 about 11.5 min, A1 about 30 min, A2 about 10.5 min, A3 about
+  31 min, plus about 10 min of evaluation. **About 93 min in total**, within
+  the limit.
+- **Enforcement.** Each stage starts only if the elapsed X3 time plus that
+  stage's projection fits in 120 min. Each stage also runs under a hard
+  timeout equal to the remaining budget.
+
+**Head settings.** All four models load with the default `Detect` head and
+`end2end = False`. YOLO26 therefore runs its one-to-many NMS head, as the
+documentation states.
