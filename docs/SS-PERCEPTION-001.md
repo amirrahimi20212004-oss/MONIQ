@@ -475,3 +475,104 @@ failures. Section 4.2 left "household" undefined; this fixes it.
   after a transfer decision) and on SS-D1 development data.
 - **If X1 is not promising:** a CLIP-family zero-shot verifier is not a cheap
   module 2, and the VLM route (E3) or a detector change comes first.
+
+---
+
+# X1 run log (added after the runs; sections 1–8 are unchanged)
+
+**Outcome: X1 is not promising.** Stage A passed. Stage B failed V1, V2 and
+V3. V4 passed. Under the pre-registered rule this is a negative result. It
+gets no prompt change, no other verifier and no rescue.
+
+## Runs (all authoritative, from commit `c557d00`; every manifest verified)
+
+| Stage | Run | Supervisor | Wall time | Min free | Child peak RSS | Max PSI full avg10 |
+|---|---|---|---|---|---|---|
+| coco-prepare | `20261110T011247406833Z-coco-prepare-38cb5e63` | `…011247202485Z-x1-supervisor-377575b5` | 15 s | 67% | 296 MB | 0.08% |
+| coco-infer | `20261110T011305915094Z-coco-infer-fefb26ad` | `…011305111666Z-x1-supervisor-621d404f` | 690 s | 65% | 763 MB | 7.82% |
+| coco-evaluate | `20261110T012451872800Z-coco-evaluate-f9b6660b` | `…012450177319Z-x1-supervisor-ba07d2a2` | 144 s | 52% | 2,549 MB | 1.44% |
+| x1-gate | `20261110T012722481598Z-x1-gate-f5b1cf6d` | not supervised (no data or model loaded) | <1 s | — | — | — |
+| x1-verify | `20261110T012733557768Z-x1-verify-2e0b25c0` | `…012732253846Z-x1-supervisor-1851a4a9` | 894 s | 57% | 1,662 MB | 0.93% |
+
+- **Provenance.** The image aggregate SHA-256 (`6f2a8142…dc5d`) and the
+  annotation SHA-256 (`e8c7f790…`) equal Phase 1's.
+- **Resources.** There were no OOM kills, no strikes and no aborts.
+- **Near miss.** PSI "full" reached 7.8% during inference, close to the 10%
+  strike threshold. Memory was 65% free at the time, so this is most likely
+  I/O stall while reading images, not memory shortage [hypothesis].
+
+## Stage A: PASS
+
+- **mAP:** 38.68 on Linux against 38.68 on the Mac.
+- **Live setting:** the direct live-setting inference was bitwise identical to
+  the cache rule on 5,000 of 5,000 images.
+- **Household classes:** for all 13 requested household classes, the
+  live-setting TP and FP counts are **identical** to the Mac's.
+- **Latency:** median 62.6 ms per image at the cache settings, on 2 torch
+  threads. This is the Codespace CPU, not the M2.
+
+On this evidence, the Linux and Mac detector paths are equivalent for COCO
+val2017.
+
+## Stage B: NOT PROMISING
+
+**Claims.** 13,723 live-setting claims in all, 8,184 of them in the 27
+primary classes. The primary claims break down as:
+
+| Category | Claims |
+|---|---|
+| TP | 7,472 |
+| CONFUSION | 115 |
+| BACKGROUND | 271 |
+| LOCALISATION | 204 |
+| DUPLICATE | 30 |
+| IGNORED | 92 |
+
+The consistency guard passed: every category count equals the evaluate run's
+own.
+
+**Gates.**
+
+| Gate | Result | Measured |
+|---|---|---|
+| V1 | **FAIL** | REJECTED 34.8% of CONFUSION claims (40/115; Wilson 26.7–43.9%). The threshold was ≥ 40%, with a lower bound ≥ 30% |
+| V2 | **FAIL** | REJECTED 13.5% of TP claims (1,010/7,472; 12.8–14.3%). The threshold was ≤ 10% |
+| V3 | **FAIL** | AUROC 0.695 for the verifier and 0.757 for the detector score, a difference of −0.062. Bootstrap 95% CI [−0.122, +0.003] over 3,165 images. The verifier separates correct from confused claims **worse** than the detector's own confidence |
+| V4 | PASS | No abort in any supervised stage. Latency and memory are recorded above |
+
+**Observations (reported, not gated).**
+- **Confident regime.** At detector score ≥ 0.75, the verifier rejected 12.4% of TP claims
+  and 33.3% of CONFUSION claims (8/24). That is no better than at lower
+  scores.
+- **Naming the true object.** Among CONFUSION claims, the verifier's top 1 was
+  the true label in 46.1% of cases (53/115).
+- **Where correct claims were rejected.** False rejections concentrate in
+  person (15.7% of 5,049 TPs), dining table (43%) and remote (38%).
+  Single-crop zero-shot classification of people and tables is poor at this
+  crop rule [hypothesis: the crops are partial or contain several objects].
+- **S1-like pairs.** Each pair has only 2–6 cases, so these are not
+  interpretable. For example, cup claims that were really bowls were rejected
+  0 of 6 times.
+- **Cost.** 62 ms per crop on the Codespace CPU, 9.5 s to load the verifier,
+  1.7 GB peak RSS.
+
+## What this means (as fixed in section 8.5)
+
+- **The finding.** On public data with independent labels, OpenCLIP ViT-B/32
+  zero-shot, with this prompt and crop rule, is not a cheap module 2.
+- **Why.** Its errors are not usefully independent of YOLO11n's. It rejects
+  barely more confused claims than correct ones, at a ratio of 2.6 to 1, and
+  it separates them less well than the detector's score.
+- **What next.** As registered, the VLM verifier route (E3) or a detector
+  change comes first.
+- **Limits of this result.** It concerns this one model, prompt and crop rule
+  on COCO. It is not evidence about S1 or SS-D1. The CONFUSION set (n = 115) is
+  smaller than planned, so V1's interval is wide.
+
+## Not done
+
+- No other verifier, prompt or crop variant was tried. Any such variant would
+  be a new pre-registered experiment, not a rescue of X1.
+- No runtime change.
+- No private data used.
+- Nothing pushed.
