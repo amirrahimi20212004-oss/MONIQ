@@ -576,3 +576,167 @@ own.
 - No runtime change.
 - No private data used.
 - Nothing pushed.
+
+---
+
+## 9. X3 pre-registration: stronger closed-set detectors at the live operating point (frozen 2026-11-10, before any output)
+
+This section, `second_sight_lab/x3.py` and `tests/test_lab_x3.py` are
+committed before any X3 output.
+
+**Not yet run.** X3 is **not approved to run**: `x3.X3_RULE_APPROVED = False`,
+and both X3 stages refuse until you approve (section 9.6).
+
+**Before this commit:**
+- No candidate weight was downloaded.
+- No X3 inference or evaluation ran on any image.
+- The only executions were the unit tests. One of them is an end-to-end run
+  of `x3-evaluate` on a synthetic 20-image COCO-format dataset with fake
+  caches.
+
+### 9.1 Question and motivation
+
+> Does a stronger Ultralytics detector, at the same input size, find
+> materially more of the objects YOLO11n misses at the live operating point,
+> without more confident wrong labels and at an acceptable CPU cost?
+
+- **Why this question.** SS-003 measured YOLO11n's live-setting recall at
+  18–26% for chairs, cups, bottles and phones, and about 5% for small objects
+  (SS-003 Phase 1). X1 then showed that a CLIP verifier separates
+  correct claims from confused ones *worse* than YOLO's own score.
+- **Why it matters now.** A stronger proposer is therefore the next lever for
+  both missed objects and confidence quality.
+- **What it does not test.** X3 addresses missed objects within the 80 COCO
+  classes only. Non-COCO objects (keys, toilet roll) are X2 and X4.
+
+### 9.2 Arms (all `imgsz` 640, FP32, CPU, single-label NMS default path, unchanged `coco.infer`)
+
+| Arm | Weights (ultralytics/assets v8.4.0, published 2026-01-13) | Bytes | SHA-256 (GitHub release digest) | Published mAP@0.5:0.95 |
+|---|---|---|---|---|
+| A0 | `yolo11n.pt` (baseline, already local) | 5,613,764 | `0ebbc80d…44ee1` | 39.5 |
+| A1 | `yolo11s.pt` | 19,313,732 | `85a76fe8…502d5` | 47.0 |
+| A2 | `yolo26n.pt` | 5,544,453 | `9b09cc8b…d4fef` | 40.9 |
+| A3 | `yolo26s.pt` | 20,422,725 | `646f8bc3…84a1b` | 48.6 |
+
+**Facts behind the arms.**
+- **Support.** The installed ultralytics 8.4.192 includes the YOLO26
+  configurations and the asset names [observed].
+- **Published values.** These are the Ultralytics documentation tables,
+  fetched 2026-11-10 [published].
+- **YOLO26 head.** The documentation says prediction "defaults to the
+  one-to-many head", meaning NMS. The head actually used is recorded from the
+  loaded model in each infer run.
+- **Licence.** All four are AGPL-3.0 (the Ultralytics distribution), the same
+  as the current runtime.
+
+**Excluded, and why:**
+- **YOLO11m and YOLO26m:** about 3–5 times the CPU cost of the s models
+  [published CPU ONNX], beyond the cost gate on the M2.
+- **RT-DETR-L:** 66 MB, and transformer CPU latency [hypothesis].
+- **DEIM, D-FINE and RF-DETR:** each needs a new dependency. They become X3b
+  if no arm here is shortlisted.
+- **Larger input sizes:** COCO images are at most 640 px, so a larger
+  `imgsz` here would measure upsampling, not the extra resolution a camera
+  frame has.
+
+### 9.3 Procedure
+
+```bash
+cd /workspaces/Second-Sight && source .venv/bin/activate
+python -m second_sight_lab x1-run x3-infer A0 --reference-infer lab_results/20261110T011305915094Z-coco-infer-fefb26ad
+python -m second_sight_lab x1-run x3-infer A1
+python -m second_sight_lab x1-run x3-infer A2
+python -m second_sight_lab x1-run x3-infer A3
+python -m second_sight_lab x1-run x3-evaluate lab_results/<sup A0> lab_results/<sup A1> lab_results/<sup A2> lab_results/<sup A3>
+```
+
+**Supervision.**
+- Every stage runs under the X1 supervisor and rule: 20% free-memory floor,
+  OOM and lost-metric aborts, limit-hit and PSI strikes.
+- `x3-evaluate` accepts only supervised, authoritative `x3-infer` runs.
+
+**x3-infer, per arm.**
+- It first checks the weight SHA-256.
+- It then runs the unchanged Phase 1 detector path on all 5,000 val2017
+  images:
+  - a conf 0.001, `max_det` 300 cache;
+  - direct live-setting inference (conf > 0.55, `max_det` 10), checked
+    bitwise against the cache rule.
+- **Recorded:** latency (cache and live settings), peak RSS and the head type.
+- **A0 reproduction check:** A0 must reproduce the X1 Stage A cache and live
+  rows bitwise.
+
+**x3-evaluate.** The primary classes are the 27 X1 classes.
+1. **mAP sanity.** pycocotools on each cache.
+2. **Live setting, as shipped (all 5,000 images, direct live rows).**
+   - pooled precision and recall;
+   - recall by COCO size bin;
+   - CONFUSION claims per 1,000 images, and the CONFUSION share of claims.
+
+   These use the X1 claim categories.
+3. **Matched precision.**
+   - **Split.** The sorted image ids are split into halves A and B by a
+     seed-0 permutation (2,500 each).
+   - **Target.** A0's pooled precision at 0.55 on half A.
+   - **Threshold.** For each candidate, the **lowest** grid threshold
+     (0.05–0.95, step 0.01) whose half-A pooled precision reaches the target.
+     Live equivalence is emulated by `posthoc_filter`: score > t, then the
+     first 10.
+   - **Measurement.** Recall, size-bin recall and CONFUSION share on
+     **half B** at that threshold, against A0 at 0.55 on half B.
+   - **Check.** The half-A precision is computed by a prefix method, one match
+     per image. It is re-checked against direct scoring at the chosen
+     threshold, and any difference fails the run.
+4. **Paired image-level bootstrap on half B.** 2,000 resamples, seed 0, the
+   same images for both arms. It covers the recall gain and the CONFUSION-share
+   rise, in points.
+
+### 9.4 Gates (per candidate; shortlisted only if G0–G3 all pass)
+
+| ID | Criterion |
+|---|---|
+| G0 | Valid execution: the weight SHA-256 matches; live equivalence is EXACT; measured mAP lies within [published − 1.5, published + 0.5]; and A0 reproduces X1 Stage A bitwise. The window allows for the Second Sight path's known shortfall: YOLO11n measured 38.68 against a published 39.5, from single-label NMS and per-image letterbox |
+| G1 | **Missed objects.** Matched-precision pooled recall gain on half B ≥ **+3.0 points**, with the paired 95% CI lower bound above 0 |
+| G2 | **Confident wrong labels.** CONFUSION share at the matched threshold on half B: the paired 95% CI upper bound of the rise is ≤ **+0.5 points** (A0's share was 1.4% in X1) |
+| G3 | **Cost.** Live-setting median latency ≤ **3.0 ×** A0's in the same X3 run (Codespace CPU, a relative measure), and peak RSS ≤ 3,000 MB |
+
+**Reported, not gated:**
+- the live-setting results as shipped at 0.55, since a different detector
+  needs a different threshold for the same precision;
+- the per-size recall;
+- cache latency;
+- the head type;
+- `posthoc_filter` inexact counts.
+
+### 9.5 Interpretation fixed in advance
+
+- **Development evidence only.** COCO val2017 is already used. A shortlisted
+  arm means it is worth testing on SS-D1 development data and on the M2. It
+  does **not** mean "better for Second Sight".
+- **No winner chosen here.** No single winner is picked on COCO, and no
+  runtime change follows.
+- **If no candidate is shortlisted:** report that no stronger Ultralytics
+  detector of this size improves enough at acceptable cost. Then propose X3b
+  (non-Ultralytics detectors, which need new dependencies).
+- **Threshold choice.** Matching on half A and measuring on half B prevents
+  the threshold choice from inflating the recall gain.
+
+### 9.6 Approvals X3 needs (a yes or no for each)
+
+1. **Resource rule.** Apply the X1 rule (20% floor, the other clauses
+   unchanged) to X3. Recording this sets `x3.X3_RULE_APPROVED = True` in a
+   separate commit. E3's flag stays `False`.
+2. **Download three weights** from the ultralytics/assets v8.4.0 release:
+   `yolo11s.pt`, `yolo26n.pt` and `yolo26s.pt`, 45.3 MB in total. Each is
+   verified against the digest above. They are placed in the project root and
+   git-ignored.
+3. **Compute.** About 1.5–2 h on the existing 4-core Codespace:
+   - A0 about 12 min (measured in X1);
+   - A1 and A3 about 25–35 min each;
+   - A2 about 12 min;
+   - evaluation about 10 min.
+
+   About **$0.55–0.75** at about $0.36/hour, or $0 within the free allowance.
+   Peak RAM about 3 GB in evaluation; under 1 GB per inference arm (A0 used
+   0.76 GB). Disk under 0.2 GB. No new packages. [hypothesis, except where
+   measured]

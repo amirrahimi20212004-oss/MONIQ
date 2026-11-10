@@ -1,4 +1,4 @@
-"""CLI: python -m second_sight_lab {run,verify,cache-check,register,coco-*,ss004-cache,ss004-e1,ss004-e2,ss005-e3,x1-run,x1-gate,x1-verify}"""
+"""CLI: python -m second_sight_lab {run,verify,cache-check,register,coco-*,ss004-cache,ss004-e1,ss004-e2,ss005-e3,x1-run,x1-gate,x1-verify,x3-infer,x3-evaluate}"""
 
 from __future__ import annotations
 
@@ -53,7 +53,7 @@ def main(argv=None) -> int:
     s3 = sub.add_parser("ss005-e3", help="SS-005 E3: local Moondream verifier feasibility on S1 claims (loopback only)")
     s3.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
     xr = sub.add_parser("x1-run", help="SS-PERCEPTION-001 X1: run a lab stage under the X1 Linux memory rule")
-    xr.add_argument("stage", help="coco-prepare | coco-infer | coco-evaluate | x1-verify")
+    xr.add_argument("stage", help="coco-prepare | coco-infer | coco-evaluate | x1-verify | x3-infer | x3-evaluate")
     xr.add_argument("stage_args", nargs=argparse.REMAINDER)
     xr.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
     xg = sub.add_parser("x1-gate", help="SS-PERCEPTION-001 X1 Stage A: Linux reproduction of the Phase 1 detector path")
@@ -63,6 +63,13 @@ def main(argv=None) -> int:
     xv = sub.add_parser("x1-verify", help="SS-PERCEPTION-001 X1 Stage B: OpenCLIP crop verifier (supervised only)")
     xv.add_argument("gate_run", type=Path)
     xv.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
+    x3i = sub.add_parser("x3-infer", help="SS-PERCEPTION-001 X3: one detector arm on COCO val2017 (supervised only)")
+    x3i.add_argument("arm", choices=("A0", "A1", "A2", "A3"))
+    x3i.add_argument("--reference-infer", type=Path, default=None, help="A0 only: the X1 Stage A coco-infer run")
+    x3i.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
+    x3e = sub.add_parser("x3-evaluate", help="SS-PERCEPTION-001 X3: gates G0-G3 over four supervised x3-infer runs")
+    x3e.add_argument("supervisor_runs", type=Path, nargs=4, help="x1-supervisor runs of x3-infer A0, A1, A2, A3")
+    x3e.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
     args = parser.parse_args(argv)
 
     try:
@@ -92,9 +99,10 @@ def main(argv=None) -> int:
             print(f"Run complete: {path}")
             print(json.dumps(verify_run(path)))
         elif args.command == "x1-run":
-            from . import x1
-            if args.stage not in x1.SUPERVISED_STAGES:
-                raise ScoringError(f"x1-run supervises only {', '.join(x1.SUPERVISED_STAGES)}")
+            from . import x1, x3
+            allowed = x1.SUPERVISED_STAGES + x3.SUPERVISED_STAGES
+            if args.stage not in allowed:
+                raise ScoringError(f"x1-run supervises only {', '.join(allowed)}")
             command = [sys.executable, "-m", "second_sight_lab", args.stage, *args.stage_args]
             path, summary = x1.supervise(command, label=args.stage, results_dir=args.results_dir)
             print(f"Supervisor run: {path}")
@@ -110,6 +118,14 @@ def main(argv=None) -> int:
         elif args.command == "x1-verify":
             from . import x1
             path = x1.stage_verify(args.gate_run, results_dir=args.results_dir)
+            print(f"Run complete: {path}")
+            print(json.dumps(verify_run(path)))
+        elif args.command in ("x3-infer", "x3-evaluate"):
+            from . import x3
+            if args.command == "x3-infer":
+                path = x3.stage_infer(args.arm, results_dir=args.results_dir, reference_infer=args.reference_infer)
+            else:
+                path = x3.stage_evaluate(args.supervisor_runs, results_dir=args.results_dir)
             print(f"Run complete: {path}")
             print(json.dumps(verify_run(path)))
         elif args.command == "ss005-e3":
