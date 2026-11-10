@@ -787,3 +787,132 @@ python -m second_sight_lab x1-run x3-evaluate lab_results/<sup A0> lab_results/<
 **Head settings.** All four models load with the default `Detect` head and
 `end2end = False`. YOLO26 therefore runs its one-to-many NMS head, as the
 documentation states.
+
+---
+
+# X3 run log (added after the runs; section 9 is unchanged)
+
+**Outcome: two candidates are shortlisted for SS-D1 development testing.**
+YOLO11s (A1) and YOLO26s (A3) pass G0–G3. YOLO26n (A2) fails G1 and G2. The
+pre-registered procedure, thresholds and gates were not changed.
+
+## Runs (all authoritative, from commit `a346a2a`; every manifest verified)
+
+| Stage | Run | Supervisor | Wall time | Min free | Child peak RSS |
+|---|---|---|---|---|---|
+| x3-infer A0 | `20261110T152834835966Z-x3-infer-A0-51c63567` | `…152832637135Z-x1-supervisor-2c373182` | 704 s | 80% | 760 MB |
+| x3-infer A1 | `20261110T154021994518Z-x3-infer-A1-3aa48957` | `…154019704234Z-x1-supervisor-3e2836b3` | 1,599 s | 78% | 954 MB |
+| x3-infer A2 | `20261110T160703704524Z-x3-infer-A2-4185f86a` | `…160701449829Z-x1-supervisor-59c08470` | 616 s | 79% | 769 MB |
+| x3-infer A3 | `20261110T161722610067Z-x3-infer-A3-81ce68bd` | `…161720183938Z-x1-supervisor-a920dd44` | 1,589 s | 78% | 982 MB |
+| x3-evaluate | `20261110T164353115107Z-x3-evaluate-9786ab9f` | `…164351838647Z-x1-supervisor-b5e8add6` | 223 s | 74% | 1,593 MB |
+
+- **Compute.** 4,745 s (79 min) from the start of A0 to the end of the
+  evaluation, against the approved 120 min. One existing 4-core / 16 GB
+  Codespace; no other machine.
+- **Resources.** No strikes, no aborts and no OOM kills. PSI "full" stayed
+  at or below 0.4%.
+- **Baseline.** A0 reproduced the X1 Stage A cache and live rows **bitwise**
+  before any candidate ran.
+- **Heads.** All four models ran the default `Detect` head with
+  `end2end = False`, so YOLO26 used its one-to-many NMS head.
+- **Live check.** The direct live-setting inference was bitwise identical to
+  the cache rule on 5,000 of 5,000 images for every arm.
+
+## Pre-registered results (27 primary classes)
+
+**Validity (G0).** Measured mAP@0.5:0.95 against the published value:
+
+| Arm | Model | Measured | Published | Difference | In window (−1.5 to +0.5) |
+|---|---|---|---|---|---|
+| A0 | YOLO11n | 38.68 | 39.5 | −0.82 | yes |
+| A1 | YOLO11s | 45.66 | 47.0 | −1.34 | yes |
+| A2 | YOLO26n | 40.17 | 40.9 | −0.73 | yes |
+| A3 | YOLO26s | 47.47 | 48.6 | −1.13 | yes |
+
+**As shipped: conf > 0.55, all 5,000 images.**
+
+| Arm | Precision | Recall | Recall small / medium / large | CONFUSION claims | CONFUSION share | CONFUSION per 1,000 images |
+|---|---|---|---|---|---|---|
+| A0 | 92.3% | 35.1% | 9.1% / 42.1% / 69.4% | 115 | 1.42% | 23.0 |
+| A1 | 91.5% | 42.4% | 15.4% / 50.8% / 75.9% | 112 | 1.14% | 22.4 |
+| A2 | 93.6% | 34.3% | 7.6% / 40.1% / 71.2% | 103 | 1.32% | 20.6 |
+| A3 | 91.3% | 44.1% | 16.7% / 53.0% / 77.8% | 149 | 1.45% | 29.8 |
+
+**At matched precision.** The target is A0's half-A precision at 0.55, which
+is 92.2%. Each candidate's threshold was chosen on half A, and everything
+below is measured on half B (2,500 images, 10,387 objects).
+
+| Arm | Threshold | Precision | Recall | Recall gain, points (paired 95% CI) | CONFUSION share | Share rise, points (paired 95% CI) | Recall small / medium / large |
+|---|---|---|---|---|---|---|---|
+| A0 | 0.55 | 92.5% | 35.6% | baseline | 1.20% | baseline | 9.4% / 42.5% / 70.5% |
+| A1 | 0.59 | 93.1% | 40.7% | **+5.0** (+4.4, +5.7) | 0.90% | −0.30 (−0.66, +0.05) | 13.9% / 49.0% / 74.2% |
+| A2 | 0.53 | 94.0% | 35.8% | +0.1 (−0.4, +0.7) | 1.34% | +0.14 (−0.21, +0.52) | 8.3% / 42.2% / 73.3% |
+| A3 | 0.60 | 93.6% | 41.7% | **+6.0** (+5.3, +6.8) | 1.17% | −0.03 (−0.37, +0.31) | 15.0% / 49.7% / 75.6% |
+
+**Cost (Codespace CPU, 2 torch threads; not the M2).**
+
+| Arm | Live-setting median latency | Ratio to A0 | Peak RSS (inference) |
+|---|---|---|---|
+| A0 | 61.0 ms | 1.00 | 733 MB |
+| A1 | 155.0 ms | 2.54 | 944 MB |
+| A2 | 57.3 ms | 0.94 | 744 MB |
+| A3 | 154.2 ms | 2.53 | 961 MB |
+
+**Gates.**
+
+| Arm | G0 valid | G1 recall gain ≥ +3.0, CI above 0 | G2 CONFUSION-share rise, CI upper ≤ +0.5 | G3 latency ≤ 3.0×, RSS ≤ 3,000 MB | Shortlisted |
+|---|---|---|---|---|---|
+| A1 YOLO11s | PASS | PASS (+5.0) | PASS (upper +0.05) | PASS (2.54×) | **yes** |
+| A2 YOLO26n | PASS | **FAIL** (+0.1) | **FAIL** (upper +0.52) | PASS (0.94×) | no |
+| A3 YOLO26s | PASS | PASS (+6.0) | PASS (upper +0.31) | PASS (2.53×) | **yes** |
+
+## What this means (as fixed in section 9.5)
+
+- **Shortlisted, not chosen.** YOLO11s and YOLO26s are worth testing on
+  SS-D1 development data and on the M2. This is development evidence on an
+  already-used public benchmark. It does not show either is better for
+  Second Sight, and no runtime change follows.
+- **The gain is real but modest.** At equal precision, the s models find 5–6
+  more objects per 100. Recall moves from 35.6% to 40.7% (A1) and 41.7% (A3).
+  **About 58–59% of annotated objects are still missed.** Small-object recall
+  rises from 9.4% to 14–15% and stays low. A stronger detector of this size
+  reduces missed objects; it does not fix them.
+- **Wrong labels did not increase at matched precision.** The CONFUSION share
+  is unchanged within its interval for A3, and lower with an interval that
+  just includes zero for A1.
+- **The threshold must move with the model.** At the unchanged 0.55, A3 makes
+  more CONFUSION claims in absolute terms (149 against 115, or 29.8 against
+  23.0 per 1,000 images), at slightly lower precision. Swapping weights
+  without re-deriving the threshold would raise the number of wrong-label
+  claims.
+- **YOLO26n is not an improvement here.** Its matched-precision recall equals
+  YOLO11n's within the interval, and its CONFUSION-share interval just exceeds
+  the limit (+0.52 against +0.5). It is slightly faster.
+- **Cost.** The s models are about 2.5× slower on this CPU. Whether that fits
+  the M2's frame budget is unmeasured.
+
+## Observations (reported, not gated)
+
+- **Inverted boxes.** YOLO26 decodes box distances without the DFL step that
+  keeps YOLO11's distances non-negative [observed in the installed source].
+  - A read-only geometry check of the raw caches found 0 inverted boxes among
+    A2's 592,976 rows.
+  - It found **2** among A3's 522,470 rows.
+  - Neither A3 row is in the live rows or in any image's top 10, so the lab
+    scorer never handled them. They entered only the pycocotools mAP sanity
+    check.
+  - The check ran after each arm's inference and looked at geometry only.
+  - A runtime that consumed YOLO26 boxes would need to handle this case.
+- **`posthoc_filter`.** Inexact counts were 0 for every arm on both halves.
+- **Precision on half B.** Every candidate's half-B precision at its matched
+  threshold was at or above A0's, so the recall comparison is not helped by
+  lower precision.
+
+## Not done
+
+- No runtime change, no private data, no additional models and no dependency
+  changes.
+- No candidate was tuned, and no threshold, gate or procedure was changed
+  after the runs.
+- Latency on the M2 is not measured.
+- Non-COCO objects (keys, toilet roll) are untouched by X3.
