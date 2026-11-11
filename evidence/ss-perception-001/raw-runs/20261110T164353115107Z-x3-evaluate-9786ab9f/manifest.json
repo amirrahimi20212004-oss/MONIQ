@@ -1,0 +1,174 @@
+{
+  "authoritative": true,
+  "config": {
+    "arms": {
+      "A0": {
+        "bytes": 5613764,
+        "imgsz": 640,
+        "published_map": 39.5,
+        "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+        "weights": "yolo11n.pt"
+      },
+      "A1": {
+        "bytes": 19313732,
+        "imgsz": 640,
+        "published_map": 47.0,
+        "sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+        "weights": "yolo11s.pt"
+      },
+      "A2": {
+        "bytes": 5544453,
+        "imgsz": 640,
+        "published_map": 40.9,
+        "sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+        "weights": "yolo26n.pt"
+      },
+      "A3": {
+        "bytes": 20422725,
+        "imgsz": 640,
+        "published_map": 48.6,
+        "sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+        "weights": "yolo26s.pt"
+      }
+    },
+    "bootstrap": {
+      "resamples": 2000,
+      "seed": 0
+    },
+    "gates": {
+      "G0": "valid execution: weights SHA-256, live equivalence EXACT, mAP within [published-1.5, published+0.5], and A0 reproduces the X1 Stage A cache bitwise",
+      "G1": "missed objects: matched-precision pooled recall gain on half B >= +3.0 points, paired 95% CI lower > 0",
+      "G2": "confident wrong labels: CONFUSION share of claims at the matched threshold on half B, paired 95% CI upper of the difference <= +0.5 points",
+      "G3": "cost: live-setting median latency <= 3.0 x A0 in the same X3 run, and peak RSS <= 3,000 MB"
+    },
+    "half_a_sha256": "b4ed0a3ec10c450e075a8c59138b9d2bd2cb2a2cb5456da974439a6c77224f6a",
+    "half_b_sha256": "555bead655f765c79680afa4cde81f4910ccc0a3ca125661f32cab474540a4d8",
+    "infer_runs": {
+      "A0": "20261110T152834835966Z-x3-infer-A0-51c63567",
+      "A1": "20261110T154021994518Z-x3-infer-A1-3aa48957",
+      "A2": "20261110T160703704524Z-x3-infer-A2-4185f86a",
+      "A3": "20261110T161722610067Z-x3-infer-A3-81ce68bd"
+    },
+    "map_window": [
+      -1.5,
+      0.5
+    ],
+    "primary_classes": [
+      "person",
+      "chair",
+      "couch",
+      "bed",
+      "dining table",
+      "bottle",
+      "cup",
+      "cell phone",
+      "laptop",
+      "keyboard",
+      "mouse",
+      "book",
+      "backpack",
+      "remote",
+      "tv",
+      "toilet",
+      "sink",
+      "refrigerator",
+      "microwave",
+      "oven",
+      "bowl",
+      "handbag",
+      "potted plant",
+      "clock",
+      "scissors",
+      "toothbrush",
+      "vase"
+    ],
+    "split_seed": 0,
+    "stage": "x3-evaluate",
+    "supervisor_run": "20261110T164351838647Z-x1-supervisor-b5e8add6",
+    "threshold_grid": [
+      0.05,
+      0.95,
+      0.01
+    ]
+  },
+  "config_sha256": "9786ab9f9c95c7129f945923f48a2e08a1d469e435ce15df105e2a1b9fb829fb",
+  "datasets": [
+    {
+      "image_ids_sha256": "7e607ec455921747348bf7476fe4bf3a9c4129348b351c64014e755c1ac8c12e",
+      "name": "coco_val2017"
+    }
+  ],
+  "environment": {
+    "cv2": "5.0.0",
+    "lab_version": "0.1.0",
+    "lap": "0.5.13",
+    "numpy": "2.5.4",
+    "platform": "Linux-6.8.0-1064-azure-x86_64-with-glibc2.36",
+    "pycocotools": "2.0.11",
+    "python": "3.13.5",
+    "scipy": "1.18.1",
+    "torch": "2.15.0+cpu",
+    "trackeval": "1.3.0",
+    "ultralytics": "8.4.192"
+  },
+  "experiment": "x3-evaluate",
+  "finished_utc": "2026-11-10T16:47:32.675484+00:00",
+  "git": {
+    "commit": "a346a2af921d646884074115c334924c7db977c2",
+    "dirty": false,
+    "dirty_paths": []
+  },
+  "model": {
+    "A0": {
+      "bytes": 5613764,
+      "path": "yolo11n.pt",
+      "release": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo11n.pt",
+      "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1"
+    },
+    "A1": {
+      "bytes": 19313732,
+      "path": "yolo11s.pt",
+      "release": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo11s.pt",
+      "sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5"
+    },
+    "A2": {
+      "bytes": 5544453,
+      "path": "yolo26n.pt",
+      "release": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n.pt",
+      "sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef"
+    },
+    "A3": {
+      "bytes": 20422725,
+      "path": "yolo26s.pt",
+      "release": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26s.pt",
+      "sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b"
+    }
+  },
+  "outputs_sha256": {
+    "metrics.json": "6a6d91a6a6aa05fc3b31b294bbcafc080c2ff9fad2c76d0506a4d8aec527fe59",
+    "report.md": "905eb8d3c7b1b7d895686859c59ba58212c5dbfe2d163f1a9c982fca34cacd24"
+  },
+  "preprocessing": null,
+  "run_id": "20261110T164353115107Z-x3-evaluate-9786ab9f",
+  "seeds": [
+    0,
+    0
+  ],
+  "split_access": [
+    {
+      "dataset": "coco_val2017",
+      "decision_id": null,
+      "purpose": "development_report",
+      "reason": "SS-PERCEPTION-001 X3 evaluation of four detector arms",
+      "run_id": "20261110T164353115107Z-x3-evaluate-9786ab9f",
+      "split": "development",
+      "utc": "2026-11-10T16:43:53.115416+00:00"
+    }
+  ],
+  "started_utc": "2026-11-10T16:43:53.115088+00:00",
+  "thresholds": {
+    "iou_match": 0.5,
+    "live_conf": 0.55
+  },
+  "tracker": null
+}

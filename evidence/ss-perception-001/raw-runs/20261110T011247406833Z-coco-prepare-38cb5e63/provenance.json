@@ -1,0 +1,66 @@
+{
+  "annotations": {
+    "bytes": 19987840,
+    "categories": 80,
+    "crowd": 446,
+    "images": 5000,
+    "info": {
+      "contributor": "COCO Consortium",
+      "date_created": "2017/09/01",
+      "description": "COCO 2017 Dataset",
+      "url": "http://cocodataset.org",
+      "version": "1.0",
+      "year": 2017
+    },
+    "instances": 36781,
+    "sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f"
+  },
+  "archives": {
+    "annotations_trainval2017.zip": {
+      "bytes": 252907541,
+      "bytes_match": true,
+      "etag_match": true,
+      "fetched_from": "https://s3.amazonaws.com/images.cocodataset.org/annotations/annotations_trainval2017.zip",
+      "file": "annotations_trainval2017.zip",
+      "md5": "f4bbac642086de4f52a3fdda2de5fa2c",
+      "official_url": "http://images.cocodataset.org/annotations/annotations_trainval2017.zip",
+      "s3_etag": "f4bbac642086de4f52a3fdda2de5fa2c",
+      "sha256": "113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268",
+      "zip_crc_ok": true
+    },
+    "val2017.zip": {
+      "bytes": 815585330,
+      "bytes_match": true,
+      "etag_match": true,
+      "fetched_from": "https://s3.amazonaws.com/images.cocodataset.org/zips/val2017.zip",
+      "file": "val2017.zip",
+      "md5": "442b8da7639aecaf257c1dceb8ba8c80",
+      "official_url": "http://images.cocodataset.org/zips/val2017.zip",
+      "s3_etag": "d366be60d3dc737327160d62453e3973-98",
+      "sha256": "4f7e2ccb2866ec5041993c9cf2a952bbed69647b115d0f74da7ce8f4bef82f05",
+      "zip_crc_ok": true
+    }
+  },
+  "extraction": {
+    "annotations": "/home/vscode/Second-Sight-data/coco/raw/annotations/instances_val2017.json",
+    "images": "/home/vscode/Second-Sight-data/coco/raw/val2017"
+  },
+  "image_licence_counts": {
+    "Attribution License": 857,
+    "Attribution-NoDerivs License": 246,
+    "Attribution-NonCommercial License": 630,
+    "Attribution-NonCommercial-NoDerivs License": 1414,
+    "Attribution-NonCommercial-ShareAlike License": 1431,
+    "Attribution-ShareAlike License": 417,
+    "No known copyright restrictions": 5
+  },
+  "images": {
+    "aggregate_sha256": "6f2a8142e5934552924b3e4a0f9f3e6d89af188fa3cf030c119657535b35dc5d",
+    "bytes": 814705164,
+    "count": 5000
+  },
+  "licences": {
+    "annotations": "CC BY 4.0 (COCO Consortium)",
+    "images": "per-image Flickr licences listed in instances_val2017.json 'licenses'; not redistributed"
+  }
+}

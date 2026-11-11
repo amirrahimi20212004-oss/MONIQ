@@ -42,3 +42,6 @@ secrets/
 # SS-003 lab: run outputs, detection caches and the local evaluation access log
 lab_results/
 lab_cache/
+
+# SS-PERCEPTION-001 raw run evidence (public COCO-derived only; committed by decision 2026-11-11)
+!evidence/ss-perception-001/raw-runs/access_log.jsonl

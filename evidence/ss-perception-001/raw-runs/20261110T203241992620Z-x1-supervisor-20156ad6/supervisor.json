@@ -1,0 +1,37 @@
+{
+  "abort_reason": null,
+  "aborted": false,
+  "child_run": "/workspaces/Second-Sight/lab_results/20261110T203242780803Z-x3-per-class-27fbf4bb",
+  "command": [
+    "/workspaces/Second-Sight/.venv/bin/python",
+    "-m",
+    "second_sight_lab",
+    "x3-per-class",
+    "lab_results/20261110T164353115107Z-x3-evaluate-9786ab9f"
+  ],
+  "duration_s": 15.0,
+  "exit_code": 0,
+  "label": "x3-per-class",
+  "max_child_peak_rss_mb": 430.5,
+  "max_psi_full_avg10": 0.0,
+  "min_free_percent": 87,
+  "oom_kills_since_baseline": 0,
+  "output_tail": [
+    "  A0 counted",
+    "  A1 counted",
+    "  A2 counted",
+    "  A3 counted",
+    "Run complete: /workspaces/Second-Sight/lab_results/20261110T203242780803Z-x3-per-class-27fbf4bb",
+    "{\"run_id\": \"20261110T203242780803Z-x3-per-class-27fbf4bb\", \"verified_files\": 2, \"authoritative\": true}"
+  ],
+  "rule": {
+    "consecutive": 3,
+    "limit_hit_is_strike": true,
+    "min_free_percent": 20,
+    "missing_metric_aborts_immediately": true,
+    "oom_kill_aborts_immediately": true,
+    "psi_full_avg10_strike": 10.0,
+    "swap_rise_mb": 1024
+  },
+  "samples": 16
+}

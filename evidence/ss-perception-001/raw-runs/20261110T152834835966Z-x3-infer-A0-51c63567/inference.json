@@ -1,0 +1,169 @@
+{
+  "arm": "A0",
+  "cache": {
+    "detections": 653279,
+    "images_at_300_cap": 804,
+    "path": "/workspaces/Second-Sight/lab_cache/x3/20261110T152834835966Z-x3-infer-A0-51c63567.npz",
+    "sha256": "38a17ba449597aa92abd82b5b50381bb7a23c5f5ed04039b13b4ed7738c32951"
+  },
+  "class_map": {
+    "model_index_to_coco_id": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      27,
+      28,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      67,
+      70,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90
+    ],
+    "verified_by_name": true
+  },
+  "head": {
+    "end2end": false,
+    "type": "Detect"
+  },
+  "images": 5000,
+  "latency_cache_settings": {
+    "inference": {
+      "mean_ms": 61.491573272395364,
+      "median_ms": 59.93855699989581,
+      "p95_ms": 77.75617324959967
+    },
+    "postprocess": {
+      "mean_ms": 1.2892614173939365,
+      "median_ms": 0.9515404999547172,
+      "p95_ms": 2.9281136503414023
+    },
+    "preprocess": {
+      "mean_ms": 0.8600276680004754,
+      "median_ms": 0.6893709992255026,
+      "p95_ms": 1.5042769996853176
+    },
+    "total": {
+      "max_ms": 149.08916900003533,
+      "median_ms": 62.07041849984307,
+      "p95_ms": 80.45443050023096
+    },
+    "wall_per_call": {
+      "median_ms": 62.4318895002034,
+      "p95_ms": 80.8768076004526
+    }
+  },
+  "latency_live_settings": {
+    "inference": {
+      "mean_ms": 60.57766954140351,
+      "median_ms": 59.48790599950371,
+      "p95_ms": 75.95608275059931
+    },
+    "postprocess": {
+      "mean_ms": 0.7507020500026556,
+      "median_ms": 0.7811874993421952,
+      "p95_ms": 0.8820724500310462
+    },
+    "preprocess": {
+      "mean_ms": 0.8307741040003748,
+      "median_ms": 0.6989290000092296,
+      "p95_ms": 1.4645857007053569
+    },
+    "total": {
+      "max_ms": 123.95405099960044,
+      "median_ms": 61.02583099982439,
+      "p95_ms": 77.88258115019744
+    }
+  },
+  "live": {
+    "detections": 13723,
+    "path": "/workspaces/Second-Sight/lab_cache/x3/20261110T152834835966Z-x3-infer-A0-51c63567-live.npz",
+    "sha256": "59086673f938f7b1c77f9a0c70f1f5a73a7faa3524665792a66b3ba92e147bae"
+  },
+  "live_equivalence": {
+    "bitwise_mismatches": 0,
+    "mismatch_examples": [],
+    "posthoc_rule_not_provably_exact": 0,
+    "verdict": "EXACT"
+  },
+  "peak_rss_mb": 733.125,
+  "reproduction": {
+    "bitwise_identical": true,
+    "reference_run": "20261110T011305915094Z-coco-infer-fefb26ad"
+  },
+  "weights": {
+    "bytes": 5613764,
+    "path": "yolo11n.pt",
+    "release": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo11n.pt",
+    "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1"
+  }
+}

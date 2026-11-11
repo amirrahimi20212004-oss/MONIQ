@@ -1,0 +1,6672 @@
+[
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 4772.8,
+      "version": 2,
+      "working_set_mb": 4056.9
+    },
+    "child_rss_mb": 0.0,
+    "container_can_swap": false,
+    "effective_available_mb": 11017.9,
+    "effective_total_mb": 15993.6,
+    "free_percent": 68,
+    "host_available_mb": 11017.9,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 0.0,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1388813.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1541840.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273890.1772826
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 4811.6,
+      "version": 2,
+      "working_set_mb": 4095.7
+    },
+    "child_rss_mb": 54.2,
+    "container_can_swap": false,
+    "effective_available_mb": 10987.8,
+    "effective_total_mb": 15993.6,
+    "free_percent": 68,
+    "host_available_mb": 10987.8,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 54.2,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1388813.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1541840.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273891.1794877
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 4971.1,
+      "version": 2,
+      "working_set_mb": 4254.8
+    },
+    "child_rss_mb": 213.9,
+    "container_can_swap": false,
+    "effective_available_mb": 10828.4,
+    "effective_total_mb": 15993.6,
+    "free_percent": 67,
+    "host_available_mb": 10828.4,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 213.8,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1388813.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1541840.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273892.1804492
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5128.7,
+      "version": 2,
+      "working_set_mb": 4412.4
+    },
+    "child_rss_mb": 370.4,
+    "container_can_swap": false,
+    "effective_available_mb": 10673.0,
+    "effective_total_mb": 15993.6,
+    "free_percent": 66,
+    "host_available_mb": 10673.0,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 370.4,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1388813.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1541840.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273893.1815658
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5271.5,
+      "version": 2,
+      "working_set_mb": 4591.2
+    },
+    "child_rss_mb": 548.8,
+    "container_can_swap": false,
+    "effective_available_mb": 10518.1,
+    "effective_total_mb": 15993.6,
+    "free_percent": 65,
+    "host_available_mb": 10518.1,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 548.8,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273894.1826901
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5225.3,
+      "version": 2,
+      "working_set_mb": 3490.6
+    },
+    "child_rss_mb": 709.8,
+    "container_can_swap": false,
+    "effective_available_mb": 10339.7,
+    "effective_total_mb": 15993.6,
+    "free_percent": 64,
+    "host_available_mb": 10339.7,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 709.8,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273895.183736
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5260.7,
+      "version": 2,
+      "working_set_mb": 3525.9
+    },
+    "child_rss_mb": 757.5,
+    "container_can_swap": false,
+    "effective_available_mb": 10272.2,
+    "effective_total_mb": 15993.6,
+    "free_percent": 64,
+    "host_available_mb": 10272.2,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 757.5,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273896.184706
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5323.6,
+      "version": 2,
+      "working_set_mb": 3588.7
+    },
+    "child_rss_mb": 820.1,
+    "container_can_swap": false,
+    "effective_available_mb": 10248.8,
+    "effective_total_mb": 15993.6,
+    "free_percent": 64,
+    "host_available_mb": 10248.8,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 820.1,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273897.185696
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5378.1,
+      "version": 2,
+      "working_set_mb": 3643.2
+    },
+    "child_rss_mb": 874.4,
+    "container_can_swap": false,
+    "effective_available_mb": 10189.1,
+    "effective_total_mb": 15993.6,
+    "free_percent": 63,
+    "host_available_mb": 10189.1,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 874.4,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273898.186819
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5460.9,
+      "version": 2,
+      "working_set_mb": 3756.1
+    },
+    "child_rss_mb": 992.6,
+    "container_can_swap": false,
+    "effective_available_mb": 10069.5,
+    "effective_total_mb": 15993.6,
+    "free_percent": 62,
+    "host_available_mb": 10069.5,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 992.6,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273899.1879416
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5473.7,
+      "version": 2,
+      "working_set_mb": 3768.8
+    },
+    "child_rss_mb": 1004.0,
+    "container_can_swap": false,
+    "effective_available_mb": 10060.4,
+    "effective_total_mb": 15993.6,
+    "free_percent": 62,
+    "host_available_mb": 10060.4,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1004.0,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273900.1888711
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5478.6,
+      "version": 2,
+      "working_set_mb": 3771.8
+    },
+    "child_rss_mb": 1005.7,
+    "container_can_swap": false,
+    "effective_available_mb": 10056.0,
+    "effective_total_mb": 15993.6,
+    "free_percent": 62,
+    "host_available_mb": 10056.0,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1005.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273901.1899476
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5480.4,
+      "version": 2,
+      "working_set_mb": 3773.5
+    },
+    "child_rss_mb": 1007.6,
+    "container_can_swap": false,
+    "effective_available_mb": 10048.7,
+    "effective_total_mb": 15993.6,
+    "free_percent": 62,
+    "host_available_mb": 10048.7,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1007.6,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273902.1911795
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5482.9,
+      "version": 2,
+      "working_set_mb": 3775.1
+    },
+    "child_rss_mb": 1009.1,
+    "container_can_swap": false,
+    "effective_available_mb": 10054.4,
+    "effective_total_mb": 15993.6,
+    "free_percent": 62,
+    "host_available_mb": 10054.4,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1009.1,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273903.1923292
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5484.3,
+      "version": 2,
+      "working_set_mb": 3776.5
+    },
+    "child_rss_mb": 1010.8,
+    "container_can_swap": false,
+    "effective_available_mb": 10054.4,
+    "effective_total_mb": 15993.6,
+    "free_percent": 62,
+    "host_available_mb": 10054.4,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1010.8,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273904.1935894
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5486.3,
+      "version": 2,
+      "working_set_mb": 3778.5
+    },
+    "child_rss_mb": 1012.8,
+    "container_can_swap": false,
+    "effective_available_mb": 10051.4,
+    "effective_total_mb": 15993.6,
+    "free_percent": 62,
+    "host_available_mb": 10051.4,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1012.8,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273905.194841
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5491.3,
+      "version": 2,
+      "working_set_mb": 3783.1
+    },
+    "child_rss_mb": 1017.1,
+    "container_can_swap": false,
+    "effective_available_mb": 10031.2,
+    "effective_total_mb": 15993.6,
+    "free_percent": 62,
+    "host_available_mb": 10031.2,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1017.1,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273906.1959887
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5498.0,
+      "version": 2,
+      "working_set_mb": 3789.8
+    },
+    "child_rss_mb": 1023.5,
+    "container_can_swap": false,
+    "effective_available_mb": 10025.7,
+    "effective_total_mb": 15993.6,
+    "free_percent": 62,
+    "host_available_mb": 10025.7,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1023.5,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273907.1972036
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5504.4,
+      "version": 2,
+      "working_set_mb": 3796.2
+    },
+    "child_rss_mb": 1030.0,
+    "container_can_swap": false,
+    "effective_available_mb": 10020.2,
+    "effective_total_mb": 15993.6,
+    "free_percent": 62,
+    "host_available_mb": 10020.2,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1030.0,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273908.1985843
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5510.4,
+      "version": 2,
+      "working_set_mb": 3802.2
+    },
+    "child_rss_mb": 1035.9,
+    "container_can_swap": false,
+    "effective_available_mb": 10013.6,
+    "effective_total_mb": 15993.6,
+    "free_percent": 62,
+    "host_available_mb": 10013.6,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1035.9,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273909.1997612
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5516.9,
+      "version": 2,
+      "working_set_mb": 3808.7
+    },
+    "child_rss_mb": 1042.1,
+    "container_can_swap": false,
+    "effective_available_mb": 10006.3,
+    "effective_total_mb": 15993.6,
+    "free_percent": 62,
+    "host_available_mb": 10006.3,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1042.1,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273910.2008002
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5524.8,
+      "version": 2,
+      "working_set_mb": 3816.5
+    },
+    "child_rss_mb": 1048.4,
+    "container_can_swap": false,
+    "effective_available_mb": 9999.7,
+    "effective_total_mb": 15993.6,
+    "free_percent": 62,
+    "host_available_mb": 9999.7,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1048.4,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273911.2021415
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5537.1,
+      "version": 2,
+      "working_set_mb": 3828.9
+    },
+    "child_rss_mb": 1060.8,
+    "container_can_swap": false,
+    "effective_available_mb": 9983.2,
+    "effective_total_mb": 15993.6,
+    "free_percent": 62,
+    "host_available_mb": 9983.2,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1060.8,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273912.2034538
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5547.8,
+      "version": 2,
+      "working_set_mb": 3839.5
+    },
+    "child_rss_mb": 1071.6,
+    "container_can_swap": false,
+    "effective_available_mb": 9975.1,
+    "effective_total_mb": 15993.6,
+    "free_percent": 62,
+    "host_available_mb": 9975.1,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1071.6,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273913.2047787
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5558.4,
+      "version": 2,
+      "working_set_mb": 3850.1
+    },
+    "child_rss_mb": 1081.7,
+    "container_can_swap": false,
+    "effective_available_mb": 9985.3,
+    "effective_total_mb": 15993.6,
+    "free_percent": 62,
+    "host_available_mb": 9985.3,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1081.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273914.2063184
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5575.8,
+      "version": 2,
+      "working_set_mb": 3867.5
+    },
+    "child_rss_mb": 1099.3,
+    "container_can_swap": false,
+    "effective_available_mb": 9962.4,
+    "effective_total_mb": 15993.6,
+    "free_percent": 62,
+    "host_available_mb": 9962.4,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1099.3,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273915.2077458
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5589.2,
+      "version": 2,
+      "working_set_mb": 3880.9
+    },
+    "child_rss_mb": 1110.2,
+    "container_can_swap": false,
+    "effective_available_mb": 9941.2,
+    "effective_total_mb": 15993.6,
+    "free_percent": 62,
+    "host_available_mb": 9941.2,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1110.2,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273916.209105
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5606.8,
+      "version": 2,
+      "working_set_mb": 3898.5
+    },
+    "child_rss_mb": 1131.0,
+    "container_can_swap": false,
+    "effective_available_mb": 9918.9,
+    "effective_total_mb": 15993.6,
+    "free_percent": 62,
+    "host_available_mb": 9918.9,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1131.0,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273917.210463
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5629.8,
+      "version": 2,
+      "working_set_mb": 3921.5
+    },
+    "child_rss_mb": 1153.6,
+    "container_can_swap": false,
+    "effective_available_mb": 9896.7,
+    "effective_total_mb": 15993.6,
+    "free_percent": 61,
+    "host_available_mb": 9896.7,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1153.6,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273918.2118711
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5635.2,
+      "version": 2,
+      "working_set_mb": 3927.0
+    },
+    "child_rss_mb": 1159.5,
+    "container_can_swap": false,
+    "effective_available_mb": 9885.4,
+    "effective_total_mb": 15993.6,
+    "free_percent": 61,
+    "host_available_mb": 9885.4,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1159.5,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389667.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542694.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273919.213091
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5620.5,
+      "version": 2,
+      "working_set_mb": 3943.6
+    },
+    "child_rss_mb": 1176.9,
+    "container_can_swap": false,
+    "effective_available_mb": 9879.9,
+    "effective_total_mb": 15993.6,
+    "free_percent": 61,
+    "host_available_mb": 9879.9,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1176.9,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389741.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542768.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273920.214463
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5642.0,
+      "version": 2,
+      "working_set_mb": 3965.1
+    },
+    "child_rss_mb": 1196.5,
+    "container_can_swap": false,
+    "effective_available_mb": 9852.8,
+    "effective_total_mb": 15993.6,
+    "free_percent": 61,
+    "host_available_mb": 9852.8,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1196.5,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389741.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542768.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273921.2171967
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5662.3,
+      "version": 2,
+      "working_set_mb": 3985.4
+    },
+    "child_rss_mb": 1216.9,
+    "container_can_swap": false,
+    "effective_available_mb": 9835.8,
+    "effective_total_mb": 15993.6,
+    "free_percent": 61,
+    "host_available_mb": 9835.8,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1216.9,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389741.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542768.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273922.2183125
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5676.6,
+      "version": 2,
+      "working_set_mb": 3999.7
+    },
+    "child_rss_mb": 1231.6,
+    "container_can_swap": false,
+    "effective_available_mb": 9810.6,
+    "effective_total_mb": 15993.6,
+    "free_percent": 61,
+    "host_available_mb": 9810.6,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1231.6,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389741.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542768.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273923.2193575
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5689.8,
+      "version": 2,
+      "working_set_mb": 4012.9
+    },
+    "child_rss_mb": 1242.6,
+    "container_can_swap": false,
+    "effective_available_mb": 9788.2,
+    "effective_total_mb": 15993.6,
+    "free_percent": 61,
+    "host_available_mb": 9788.2,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1242.6,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389741.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542768.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273924.2204483
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5698.9,
+      "version": 2,
+      "working_set_mb": 4022.0
+    },
+    "child_rss_mb": 1254.0,
+    "container_can_swap": false,
+    "effective_available_mb": 9772.6,
+    "effective_total_mb": 15993.6,
+    "free_percent": 61,
+    "host_available_mb": 9772.6,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1254.0,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389741.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542768.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273925.2216606
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5716.0,
+      "version": 2,
+      "working_set_mb": 4039.1
+    },
+    "child_rss_mb": 1271.1,
+    "container_can_swap": false,
+    "effective_available_mb": 9760.1,
+    "effective_total_mb": 15993.6,
+    "free_percent": 61,
+    "host_available_mb": 9760.1,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1271.1,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389741.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542768.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273926.2228456
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5737.8,
+      "version": 2,
+      "working_set_mb": 4060.9
+    },
+    "child_rss_mb": 1293.0,
+    "container_can_swap": false,
+    "effective_available_mb": 9734.6,
+    "effective_total_mb": 15993.6,
+    "free_percent": 60,
+    "host_available_mb": 9734.6,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1293.0,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389741.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542768.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273927.2240283
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5756.1,
+      "version": 2,
+      "working_set_mb": 4079.2
+    },
+    "child_rss_mb": 1311.2,
+    "container_can_swap": false,
+    "effective_available_mb": 9709.8,
+    "effective_total_mb": 15993.6,
+    "free_percent": 60,
+    "host_available_mb": 9709.8,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1311.2,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389741.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542768.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273928.2252154
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5754.3,
+      "version": 2,
+      "working_set_mb": 4094.2
+    },
+    "child_rss_mb": 1326.1,
+    "container_can_swap": false,
+    "effective_available_mb": 9727.5,
+    "effective_total_mb": 15993.6,
+    "free_percent": 60,
+    "host_available_mb": 9727.5,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1326.1,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389741.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542768.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273929.2261548
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5772.1,
+      "version": 2,
+      "working_set_mb": 4111.9
+    },
+    "child_rss_mb": 1343.8,
+    "container_can_swap": false,
+    "effective_available_mb": 9699.7,
+    "effective_total_mb": 15993.6,
+    "free_percent": 60,
+    "host_available_mb": 9699.7,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1343.8,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389741.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542768.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273930.2270844
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5778.7,
+      "version": 2,
+      "working_set_mb": 4118.6
+    },
+    "child_rss_mb": 1349.3,
+    "container_can_swap": false,
+    "effective_available_mb": 9691.0,
+    "effective_total_mb": 15993.6,
+    "free_percent": 60,
+    "host_available_mb": 9691.0,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1349.3,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389741.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542768.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273931.227982
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5790.1,
+      "version": 2,
+      "working_set_mb": 4130.0
+    },
+    "child_rss_mb": 1360.5,
+    "container_can_swap": false,
+    "effective_available_mb": 9686.6,
+    "effective_total_mb": 15993.6,
+    "free_percent": 60,
+    "host_available_mb": 9686.6,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1360.5,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389741.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542768.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273932.2290192
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5803.5,
+      "version": 2,
+      "working_set_mb": 4143.4
+    },
+    "child_rss_mb": 1373.7,
+    "container_can_swap": false,
+    "effective_available_mb": 9673.1,
+    "effective_total_mb": 15993.6,
+    "free_percent": 60,
+    "host_available_mb": 9673.1,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1373.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389741.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542768.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273933.2300363
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5833.6,
+      "version": 2,
+      "working_set_mb": 4173.4
+    },
+    "child_rss_mb": 1403.9,
+    "container_can_swap": false,
+    "effective_available_mb": 9633.8,
+    "effective_total_mb": 15993.6,
+    "free_percent": 60,
+    "host_available_mb": 9633.8,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1403.9,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389741.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542768.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273934.2310448
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5846.2,
+      "version": 2,
+      "working_set_mb": 4191.8
+    },
+    "child_rss_mb": 1422.2,
+    "container_can_swap": false,
+    "effective_available_mb": 9646.2,
+    "effective_total_mb": 15993.6,
+    "free_percent": 60,
+    "host_available_mb": 9646.2,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1422.2,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389741.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542768.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273935.2322693
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5875.0,
+      "version": 2,
+      "working_set_mb": 4220.6
+    },
+    "child_rss_mb": 1451.1,
+    "container_can_swap": false,
+    "effective_available_mb": 9618.8,
+    "effective_total_mb": 15993.6,
+    "free_percent": 60,
+    "host_available_mb": 9618.8,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1451.1,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389741.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542768.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273936.233182
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5885.1,
+      "version": 2,
+      "working_set_mb": 4230.7
+    },
+    "child_rss_mb": 1461.5,
+    "container_can_swap": false,
+    "effective_available_mb": 9601.2,
+    "effective_total_mb": 15993.6,
+    "free_percent": 60,
+    "host_available_mb": 9601.2,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1461.5,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389741.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542768.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273937.2341132
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5896.6,
+      "version": 2,
+      "working_set_mb": 4242.2
+    },
+    "child_rss_mb": 1472.1,
+    "container_can_swap": false,
+    "effective_available_mb": 9585.7,
+    "effective_total_mb": 15993.6,
+    "free_percent": 59,
+    "host_available_mb": 9585.7,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1472.1,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389741.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542768.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273938.2350447
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5923.9,
+      "version": 2,
+      "working_set_mb": 4269.5
+    },
+    "child_rss_mb": 1499.9,
+    "container_can_swap": false,
+    "effective_available_mb": 9495.8,
+    "effective_total_mb": 15993.6,
+    "free_percent": 59,
+    "host_available_mb": 9495.8,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1499.9,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1389741.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1542768.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273939.2360966
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5954.0,
+      "version": 2,
+      "working_set_mb": 4302.0
+    },
+    "child_rss_mb": 1531.5,
+    "container_can_swap": false,
+    "effective_available_mb": 9532.2,
+    "effective_total_mb": 15993.6,
+    "free_percent": 59,
+    "host_available_mb": 9532.2,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1577.3,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1395785.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1548812.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273940.2373798
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5953.6,
+      "version": 2,
+      "working_set_mb": 4301.6
+    },
+    "child_rss_mb": 1531.1,
+    "container_can_swap": false,
+    "effective_available_mb": 9515.1,
+    "effective_total_mb": 15993.6,
+    "free_percent": 59,
+    "host_available_mb": 9515.1,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1577.3,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1395785.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1548812.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273941.238646
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5954.2,
+      "version": 2,
+      "working_set_mb": 4302.1
+    },
+    "child_rss_mb": 1531.5,
+    "container_can_swap": false,
+    "effective_available_mb": 9524.4,
+    "effective_total_mb": 15993.6,
+    "free_percent": 59,
+    "host_available_mb": 9524.4,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1577.3,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1395785.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1548812.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273942.2401817
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5954.3,
+      "version": 2,
+      "working_set_mb": 4302.3
+    },
+    "child_rss_mb": 1531.5,
+    "container_can_swap": false,
+    "effective_available_mb": 9524.9,
+    "effective_total_mb": 15993.6,
+    "free_percent": 59,
+    "host_available_mb": 9524.9,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1577.3,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1395785.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1548812.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273943.2413335
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5953.8,
+      "version": 2,
+      "working_set_mb": 4301.8
+    },
+    "child_rss_mb": 1531.5,
+    "container_can_swap": false,
+    "effective_available_mb": 9524.2,
+    "effective_total_mb": 15993.6,
+    "free_percent": 59,
+    "host_available_mb": 9524.2,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1577.3,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1395785.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1548812.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273944.2424822
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5960.8,
+      "version": 2,
+      "working_set_mb": 4308.8
+    },
+    "child_rss_mb": 1538.4,
+    "container_can_swap": false,
+    "effective_available_mb": 9522.3,
+    "effective_total_mb": 15993.6,
+    "free_percent": 59,
+    "host_available_mb": 9522.3,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1577.3,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1395785.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1548812.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273945.243548
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5959.7,
+      "version": 2,
+      "working_set_mb": 4307.7
+    },
+    "child_rss_mb": 1537.4,
+    "container_can_swap": false,
+    "effective_available_mb": 9516.4,
+    "effective_total_mb": 15993.6,
+    "free_percent": 59,
+    "host_available_mb": 9516.4,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1577.3,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1395785.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1548812.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273946.2447624
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5986.8,
+      "version": 2,
+      "working_set_mb": 4334.8
+    },
+    "child_rss_mb": 1565.4,
+    "container_can_swap": false,
+    "effective_available_mb": 9485.2,
+    "effective_total_mb": 15993.6,
+    "free_percent": 59,
+    "host_available_mb": 9485.2,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1577.3,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1395785.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1548812.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273947.246063
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6015.8,
+      "version": 2,
+      "working_set_mb": 4394.6
+    },
+    "child_rss_mb": 1625.6,
+    "container_can_swap": false,
+    "effective_available_mb": 9401.7,
+    "effective_total_mb": 15993.6,
+    "free_percent": 58,
+    "host_available_mb": 9401.7,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1625.6,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1396515.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1549542.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273948.2469807
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6074.9,
+      "version": 2,
+      "working_set_mb": 4455.1
+    },
+    "child_rss_mb": 1685.7,
+    "container_can_swap": false,
+    "effective_available_mb": 9356.2,
+    "effective_total_mb": 15993.6,
+    "free_percent": 58,
+    "host_available_mb": 9356.2,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1685.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1396515.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1549542.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273949.2480395
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6136.8,
+      "version": 2,
+      "working_set_mb": 4517.0
+    },
+    "child_rss_mb": 1747.6,
+    "container_can_swap": false,
+    "effective_available_mb": 9297.0,
+    "effective_total_mb": 15993.6,
+    "free_percent": 58,
+    "host_available_mb": 9297.0,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1747.6,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1396515.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1549542.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273950.2492661
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6140.1,
+      "version": 2,
+      "working_set_mb": 4520.3
+    },
+    "child_rss_mb": 1751.1,
+    "container_can_swap": false,
+    "effective_available_mb": 9287.9,
+    "effective_total_mb": 15993.6,
+    "free_percent": 58,
+    "host_available_mb": 9287.9,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1751.1,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1396515.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1549542.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273951.2503839
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6159.1,
+      "version": 2,
+      "working_set_mb": 4539.4
+    },
+    "child_rss_mb": 1769.6,
+    "container_can_swap": false,
+    "effective_available_mb": 9266.2,
+    "effective_total_mb": 15993.6,
+    "free_percent": 57,
+    "host_available_mb": 9266.2,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1769.6,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1396515.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1549542.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273952.251518
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6174.9,
+      "version": 2,
+      "working_set_mb": 4575.9
+    },
+    "child_rss_mb": 1806.0,
+    "container_can_swap": false,
+    "effective_available_mb": 9233.9,
+    "effective_total_mb": 15993.6,
+    "free_percent": 57,
+    "host_available_mb": 9233.9,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1806.0,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1396515.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1549542.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273953.2524726
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6212.4,
+      "version": 2,
+      "working_set_mb": 4613.4
+    },
+    "child_rss_mb": 1843.3,
+    "container_can_swap": false,
+    "effective_available_mb": 9191.9,
+    "effective_total_mb": 15993.6,
+    "free_percent": 57,
+    "host_available_mb": 9191.9,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1843.3,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1396515.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1549542.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273954.2535057
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6220.7,
+      "version": 2,
+      "working_set_mb": 4648.9
+    },
+    "child_rss_mb": 1879.4,
+    "container_can_swap": false,
+    "effective_available_mb": 9161.9,
+    "effective_total_mb": 15993.6,
+    "free_percent": 57,
+    "host_available_mb": 9161.9,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1879.4,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1396515.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1549542.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273955.2545102
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6259.0,
+      "version": 2,
+      "working_set_mb": 4687.2
+    },
+    "child_rss_mb": 1917.4,
+    "container_can_swap": false,
+    "effective_available_mb": 9123.4,
+    "effective_total_mb": 15993.6,
+    "free_percent": 57,
+    "host_available_mb": 9123.4,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1917.4,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1396515.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1549542.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273956.2556589
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6234.7,
+      "version": 2,
+      "working_set_mb": 4692.1
+    },
+    "child_rss_mb": 1922.6,
+    "container_can_swap": false,
+    "effective_available_mb": 9116.0,
+    "effective_total_mb": 15993.6,
+    "free_percent": 56,
+    "host_available_mb": 9116.0,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1922.6,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1396515.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1549542.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273957.2569602
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6234.7,
+      "version": 2,
+      "working_set_mb": 4692.1
+    },
+    "child_rss_mb": 1922.6,
+    "container_can_swap": false,
+    "effective_available_mb": 9116.0,
+    "effective_total_mb": 15993.6,
+    "free_percent": 56,
+    "host_available_mb": 9116.0,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1922.6,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1396515.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1549542.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273958.2580345
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6267.2,
+      "version": 2,
+      "working_set_mb": 4724.6
+    },
+    "child_rss_mb": 1954.8,
+    "container_can_swap": false,
+    "effective_available_mb": 9085.7,
+    "effective_total_mb": 15993.6,
+    "free_percent": 56,
+    "host_available_mb": 9085.7,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1954.8,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1396515.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1549542.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273959.2590091
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6305.2,
+      "version": 2,
+      "working_set_mb": 4761.8
+    },
+    "child_rss_mb": 1991.8,
+    "container_can_swap": false,
+    "effective_available_mb": 9054.4,
+    "effective_total_mb": 15993.6,
+    "free_percent": 56,
+    "host_available_mb": 9054.4,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 1991.8,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1396520.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1549547.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273960.2602706
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6310.8,
+      "version": 2,
+      "working_set_mb": 4796.9
+    },
+    "child_rss_mb": 2027.0,
+    "container_can_swap": false,
+    "effective_available_mb": 8963.8,
+    "effective_total_mb": 15993.6,
+    "free_percent": 56,
+    "host_available_mb": 8963.8,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2027.0,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273961.2632697
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6345.8,
+      "version": 2,
+      "working_set_mb": 4831.9
+    },
+    "child_rss_mb": 2061.8,
+    "container_can_swap": false,
+    "effective_available_mb": 8986.9,
+    "effective_total_mb": 15993.6,
+    "free_percent": 56,
+    "host_available_mb": 8986.9,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2061.8,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273962.264392
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6353.0,
+      "version": 2,
+      "working_set_mb": 4867.9
+    },
+    "child_rss_mb": 2097.6,
+    "container_can_swap": false,
+    "effective_available_mb": 8936.8,
+    "effective_total_mb": 15993.6,
+    "free_percent": 55,
+    "host_available_mb": 8936.8,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2097.6,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273963.2654321
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6389.6,
+      "version": 2,
+      "working_set_mb": 4904.4
+    },
+    "child_rss_mb": 2134.0,
+    "container_can_swap": false,
+    "effective_available_mb": 8906.6,
+    "effective_total_mb": 15993.6,
+    "free_percent": 55,
+    "host_available_mb": 8906.6,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2134.0,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273964.2664604
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6395.8,
+      "version": 2,
+      "working_set_mb": 4910.6
+    },
+    "child_rss_mb": 2140.4,
+    "container_can_swap": false,
+    "effective_available_mb": 8889.7,
+    "effective_total_mb": 15993.6,
+    "free_percent": 55,
+    "host_available_mb": 8889.7,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2140.4,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273965.267626
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6395.6,
+      "version": 2,
+      "working_set_mb": 4910.4
+    },
+    "child_rss_mb": 2140.4,
+    "container_can_swap": false,
+    "effective_available_mb": 8890.3,
+    "effective_total_mb": 15993.6,
+    "free_percent": 55,
+    "host_available_mb": 8890.3,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2140.4,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273966.2687724
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6387.0,
+      "version": 2,
+      "working_set_mb": 4929.9
+    },
+    "child_rss_mb": 2158.7,
+    "container_can_swap": false,
+    "effective_available_mb": 8898.6,
+    "effective_total_mb": 15993.6,
+    "free_percent": 55,
+    "host_available_mb": 8898.6,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2158.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273967.2706327
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6420.0,
+      "version": 2,
+      "working_set_mb": 4962.9
+    },
+    "child_rss_mb": 2192.7,
+    "container_can_swap": false,
+    "effective_available_mb": 8849.8,
+    "effective_total_mb": 15993.6,
+    "free_percent": 55,
+    "host_available_mb": 8849.8,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2192.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273968.271718
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6452.1,
+      "version": 2,
+      "working_set_mb": 4994.9
+    },
+    "child_rss_mb": 2225.0,
+    "container_can_swap": false,
+    "effective_available_mb": 8798.3,
+    "effective_total_mb": 15993.6,
+    "free_percent": 55,
+    "host_available_mb": 8798.3,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2225.0,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273969.2729754
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6458.6,
+      "version": 2,
+      "working_set_mb": 5028.7
+    },
+    "child_rss_mb": 2259.2,
+    "container_can_swap": false,
+    "effective_available_mb": 8789.3,
+    "effective_total_mb": 15993.6,
+    "free_percent": 54,
+    "host_available_mb": 8789.3,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2259.2,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273970.2742715
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6490.6,
+      "version": 2,
+      "working_set_mb": 5060.7
+    },
+    "child_rss_mb": 2291.7,
+    "container_can_swap": false,
+    "effective_available_mb": 8756.3,
+    "effective_total_mb": 15993.6,
+    "free_percent": 54,
+    "host_available_mb": 8756.3,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2291.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273971.2755532
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6521.8,
+      "version": 2,
+      "working_set_mb": 5091.9
+    },
+    "child_rss_mb": 2322.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8725.4,
+    "effective_total_mb": 15993.6,
+    "free_percent": 54,
+    "host_available_mb": 8725.4,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2322.3,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273972.2768385
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6554.9,
+      "version": 2,
+      "working_set_mb": 5124.9
+    },
+    "child_rss_mb": 2353.2,
+    "container_can_swap": false,
+    "effective_available_mb": 8685.5,
+    "effective_total_mb": 15993.6,
+    "free_percent": 54,
+    "host_available_mb": 8685.5,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2353.2,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273973.2781248
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6552.8,
+      "version": 2,
+      "working_set_mb": 5149.9
+    },
+    "child_rss_mb": 2381.1,
+    "container_can_swap": false,
+    "effective_available_mb": 8660.2,
+    "effective_total_mb": 15993.6,
+    "free_percent": 54,
+    "host_available_mb": 8660.2,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2381.1,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273974.2794526
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6583.5,
+      "version": 2,
+      "working_set_mb": 5180.6
+    },
+    "child_rss_mb": 2411.7,
+    "container_can_swap": false,
+    "effective_available_mb": 8626.2,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8626.2,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2411.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273975.2807376
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6596.0,
+      "version": 2,
+      "working_set_mb": 5193.1
+    },
+    "child_rss_mb": 2424.0,
+    "container_can_swap": false,
+    "effective_available_mb": 8616.1,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8616.1,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2424.0,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273976.282018
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6595.9,
+      "version": 2,
+      "working_set_mb": 5193.0
+    },
+    "child_rss_mb": 2424.0,
+    "container_can_swap": false,
+    "effective_available_mb": 8617.0,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8617.0,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2424.0,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273977.2832127
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6595.8,
+      "version": 2,
+      "working_set_mb": 5192.9
+    },
+    "child_rss_mb": 2424.0,
+    "container_can_swap": false,
+    "effective_available_mb": 8616.8,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8616.8,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2424.0,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273978.284437
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6592.9,
+      "version": 2,
+      "working_set_mb": 5217.2
+    },
+    "child_rss_mb": 2446.2,
+    "container_can_swap": false,
+    "effective_available_mb": 8609.7,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8609.7,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2446.2,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273979.2856836
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6616.7,
+      "version": 2,
+      "working_set_mb": 5241.0
+    },
+    "child_rss_mb": 2472.9,
+    "container_can_swap": false,
+    "effective_available_mb": 8580.0,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8580.0,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2472.9,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273980.2869813
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6644.9,
+      "version": 2,
+      "working_set_mb": 5269.3
+    },
+    "child_rss_mb": 2500.4,
+    "container_can_swap": false,
+    "effective_available_mb": 8549.0,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8549.0,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2500.4,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273981.288292
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6662.1,
+      "version": 2,
+      "working_set_mb": 5286.5
+    },
+    "child_rss_mb": 2517.5,
+    "container_can_swap": false,
+    "effective_available_mb": 8531.8,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8531.8,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2517.5,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273982.2895262
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6663.9,
+      "version": 2,
+      "working_set_mb": 5288.2
+    },
+    "child_rss_mb": 2519.5,
+    "container_can_swap": false,
+    "effective_available_mb": 8531.0,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8531.0,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2519.5,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273983.2907426
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6663.9,
+      "version": 2,
+      "working_set_mb": 5288.2
+    },
+    "child_rss_mb": 2519.5,
+    "container_can_swap": false,
+    "effective_available_mb": 8517.8,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8517.8,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2519.5,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273984.291922
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6665.9,
+      "version": 2,
+      "working_set_mb": 5290.2
+    },
+    "child_rss_mb": 2521.4,
+    "container_can_swap": false,
+    "effective_available_mb": 8516.6,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8516.6,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2521.4,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273985.2931142
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6665.9,
+      "version": 2,
+      "working_set_mb": 5290.3
+    },
+    "child_rss_mb": 2521.4,
+    "container_can_swap": false,
+    "effective_available_mb": 8522.4,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8522.4,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2521.4,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273986.294353
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6667.9,
+      "version": 2,
+      "working_set_mb": 5292.2
+    },
+    "child_rss_mb": 2523.4,
+    "container_can_swap": false,
+    "effective_available_mb": 8523.5,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8523.5,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2523.4,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273987.2955472
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6668.0,
+      "version": 2,
+      "working_set_mb": 5292.4
+    },
+    "child_rss_mb": 2523.4,
+    "container_can_swap": false,
+    "effective_available_mb": 8517.0,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8517.0,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2523.4,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273988.2967825
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6670.8,
+      "version": 2,
+      "working_set_mb": 5295.1
+    },
+    "child_rss_mb": 2525.9,
+    "container_can_swap": false,
+    "effective_available_mb": 8515.4,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8515.4,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2525.9,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273989.297974
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6644.0,
+      "version": 2,
+      "working_set_mb": 5294.6
+    },
+    "child_rss_mb": 2526.2,
+    "container_can_swap": false,
+    "effective_available_mb": 8525.6,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8525.6,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2526.2,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273990.299149
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6647.0,
+      "version": 2,
+      "working_set_mb": 5297.6
+    },
+    "child_rss_mb": 2529.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8517.2,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8517.2,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2529.3,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273991.3004146
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6647.0,
+      "version": 2,
+      "working_set_mb": 5297.6
+    },
+    "child_rss_mb": 2529.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8517.9,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8517.9,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2529.3,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273992.3021245
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6646.4,
+      "version": 2,
+      "working_set_mb": 5297.0
+    },
+    "child_rss_mb": 2528.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8518.7,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8518.7,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2528.8,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273993.3033
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6645.9,
+      "version": 2,
+      "working_set_mb": 5296.5
+    },
+    "child_rss_mb": 2528.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8500.3,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8500.3,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2528.8,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273994.3044548
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6646.1,
+      "version": 2,
+      "working_set_mb": 5296.7
+    },
+    "child_rss_mb": 2528.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8503.3,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8503.3,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2528.8,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273995.3054426
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6645.8,
+      "version": 2,
+      "working_set_mb": 5296.4
+    },
+    "child_rss_mb": 2528.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8503.5,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8503.5,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2528.8,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273996.306644
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6646.3,
+      "version": 2,
+      "working_set_mb": 5296.9
+    },
+    "child_rss_mb": 2528.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8509.1,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8509.1,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2528.8,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273997.3078754
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6646.2,
+      "version": 2,
+      "working_set_mb": 5296.7
+    },
+    "child_rss_mb": 2528.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8514.3,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8514.3,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2528.8,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273998.3090715
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6646.3,
+      "version": 2,
+      "working_set_mb": 5296.8
+    },
+    "child_rss_mb": 2528.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8515.2,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8515.2,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2528.8,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794273999.3102653
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6646.3,
+      "version": 2,
+      "working_set_mb": 5296.9
+    },
+    "child_rss_mb": 2528.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8517.2,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8517.2,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2528.8,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274000.3114765
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6645.3,
+      "version": 2,
+      "working_set_mb": 5295.9
+    },
+    "child_rss_mb": 2527.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8518.5,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8518.5,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2528.8,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274001.3127089
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6666.8,
+      "version": 2,
+      "working_set_mb": 5317.4
+    },
+    "child_rss_mb": 2549.1,
+    "container_can_swap": false,
+    "effective_available_mb": 8496.4,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8496.4,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2549.1,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274002.3139133
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6667.0,
+      "version": 2,
+      "working_set_mb": 5317.6
+    },
+    "child_rss_mb": 2549.1,
+    "container_can_swap": false,
+    "effective_available_mb": 8498.2,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8498.2,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2549.1,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274003.315141
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6662.9,
+      "version": 2,
+      "working_set_mb": 5313.5
+    },
+    "child_rss_mb": 2545.2,
+    "container_can_swap": false,
+    "effective_available_mb": 8494.3,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8494.3,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274004.3163538
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6656.5,
+      "version": 2,
+      "working_set_mb": 5307.0
+    },
+    "child_rss_mb": 2538.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8494.8,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8494.8,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274005.3175616
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6656.3,
+      "version": 2,
+      "working_set_mb": 5306.9
+    },
+    "child_rss_mb": 2538.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8492.2,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8492.2,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274006.318809
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6656.2,
+      "version": 2,
+      "working_set_mb": 5306.8
+    },
+    "child_rss_mb": 2538.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8493.2,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8493.2,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274007.320037
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6656.7,
+      "version": 2,
+      "working_set_mb": 5307.3
+    },
+    "child_rss_mb": 2538.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8475.6,
+    "effective_total_mb": 15993.6,
+    "free_percent": 52,
+    "host_available_mb": 8475.6,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274008.3222208
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6656.3,
+      "version": 2,
+      "working_set_mb": 5306.8
+    },
+    "child_rss_mb": 2538.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8478.3,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8478.3,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274009.3234785
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6656.0,
+      "version": 2,
+      "working_set_mb": 5306.6
+    },
+    "child_rss_mb": 2538.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8479.2,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8479.2,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274010.324681
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6658.2,
+      "version": 2,
+      "working_set_mb": 5308.7
+    },
+    "child_rss_mb": 2538.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8476.4,
+    "effective_total_mb": 15993.6,
+    "free_percent": 52,
+    "host_available_mb": 8476.4,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274011.3258777
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6655.8,
+      "version": 2,
+      "working_set_mb": 5306.4
+    },
+    "child_rss_mb": 2538.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8479.4,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8479.4,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274012.3270683
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6656.1,
+      "version": 2,
+      "working_set_mb": 5306.6
+    },
+    "child_rss_mb": 2538.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8482.1,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8482.1,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274013.328286
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6656.8,
+      "version": 2,
+      "working_set_mb": 5307.4
+    },
+    "child_rss_mb": 2538.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8483.1,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8483.1,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274014.3294864
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6660.1,
+      "version": 2,
+      "working_set_mb": 5310.7
+    },
+    "child_rss_mb": 2541.8,
+    "container_can_swap": false,
+    "effective_available_mb": 8476.9,
+    "effective_total_mb": 15993.6,
+    "free_percent": 53,
+    "host_available_mb": 8476.9,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274015.330734
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5940.8,
+      "version": 2,
+      "working_set_mb": 4591.3
+    },
+    "child_rss_mb": 1825.0,
+    "container_can_swap": false,
+    "effective_available_mb": 9188.9,
+    "effective_total_mb": 15993.6,
+    "free_percent": 57,
+    "host_available_mb": 9188.9,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274016.3319752
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5870.0,
+      "version": 2,
+      "working_set_mb": 4520.6
+    },
+    "child_rss_mb": 1754.2,
+    "container_can_swap": false,
+    "effective_available_mb": 9258.8,
+    "effective_total_mb": 15993.6,
+    "free_percent": 57,
+    "host_available_mb": 9258.8,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274017.3333309
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5871.6,
+      "version": 2,
+      "working_set_mb": 4522.2
+    },
+    "child_rss_mb": 1754.2,
+    "container_can_swap": false,
+    "effective_available_mb": 9257.3,
+    "effective_total_mb": 15993.6,
+    "free_percent": 57,
+    "host_available_mb": 9257.3,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274018.334611
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5869.8,
+      "version": 2,
+      "working_set_mb": 4520.3
+    },
+    "child_rss_mb": 1754.2,
+    "container_can_swap": false,
+    "effective_available_mb": 9257.9,
+    "effective_total_mb": 15993.6,
+    "free_percent": 57,
+    "host_available_mb": 9257.9,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1397289.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1550316.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274019.3359199
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6175.6,
+      "version": 2,
+      "working_set_mb": 4826.1
+    },
+    "child_rss_mb": 2061.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8970.4,
+    "effective_total_mb": 15993.6,
+    "free_percent": 56,
+    "host_available_mb": 8970.4,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1556399.0
+      },
+      "some": {
+        "avg10": 0.0,
+        "avg300": 0.0,
+        "avg60": 0.0,
+        "total": 1709426.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274020.337145
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6162.2,
+      "version": 2,
+      "working_set_mb": 4812.8
+    },
+    "child_rss_mb": 2047.8,
+    "container_can_swap": false,
+    "effective_available_mb": 8980.3,
+    "effective_total_mb": 15993.6,
+    "free_percent": 56,
+    "host_available_mb": 8980.3,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 1.44,
+        "avg300": 0.05,
+        "avg60": 0.26,
+        "total": 1557438.0
+      },
+      "some": {
+        "avg10": 1.44,
+        "avg300": 0.05,
+        "avg60": 0.26,
+        "total": 1710465.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274021.3384824
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5878.4,
+      "version": 2,
+      "working_set_mb": 4529.0
+    },
+    "child_rss_mb": 1762.6,
+    "container_can_swap": false,
+    "effective_available_mb": 9250.2,
+    "effective_total_mb": 15993.6,
+    "free_percent": 57,
+    "host_available_mb": 9250.2,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 1.44,
+        "avg300": 0.05,
+        "avg60": 0.26,
+        "total": 1557438.0
+      },
+      "some": {
+        "avg10": 1.44,
+        "avg300": 0.05,
+        "avg60": 0.26,
+        "total": 1710465.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274022.3397586
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6124.3,
+      "version": 2,
+      "working_set_mb": 4774.9
+    },
+    "child_rss_mb": 2009.8,
+    "container_can_swap": false,
+    "effective_available_mb": 9044.3,
+    "effective_total_mb": 15993.6,
+    "free_percent": 56,
+    "host_available_mb": 9044.3,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 1.18,
+        "avg300": 0.05,
+        "avg60": 0.25,
+        "total": 1557438.0
+      },
+      "some": {
+        "avg10": 1.18,
+        "avg300": 0.05,
+        "avg60": 0.25,
+        "total": 1710465.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274023.3408983
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5870.0,
+      "version": 2,
+      "working_set_mb": 4520.6
+    },
+    "child_rss_mb": 1756.1,
+    "container_can_swap": false,
+    "effective_available_mb": 9268.3,
+    "effective_total_mb": 15993.6,
+    "free_percent": 57,
+    "host_available_mb": 9268.3,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 1.18,
+        "avg300": 0.05,
+        "avg60": 0.25,
+        "total": 1557438.0
+      },
+      "some": {
+        "avg10": 1.18,
+        "avg300": 0.05,
+        "avg60": 0.25,
+        "total": 1710465.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274024.3419323
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6175.7,
+      "version": 2,
+      "working_set_mb": 4826.3
+    },
+    "child_rss_mb": 2061.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8989.1,
+    "effective_total_mb": 15993.6,
+    "free_percent": 56,
+    "host_available_mb": 8989.1,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.97,
+        "avg300": 0.05,
+        "avg60": 0.24,
+        "total": 1557438.0
+      },
+      "some": {
+        "avg10": 0.97,
+        "avg300": 0.05,
+        "avg60": 0.24,
+        "total": 1710465.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274025.3429632
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5916.3,
+      "version": 2,
+      "working_set_mb": 4566.8
+    },
+    "child_rss_mb": 1802.6,
+    "container_can_swap": false,
+    "effective_available_mb": 9213.1,
+    "effective_total_mb": 15993.6,
+    "free_percent": 57,
+    "host_available_mb": 9213.1,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.97,
+        "avg300": 0.05,
+        "avg60": 0.24,
+        "total": 1557438.0
+      },
+      "some": {
+        "avg10": 0.97,
+        "avg300": 0.05,
+        "avg60": 0.24,
+        "total": 1710465.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274026.3441377
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6175.5,
+      "version": 2,
+      "working_set_mb": 4826.1
+    },
+    "child_rss_mb": 2061.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8990.6,
+    "effective_total_mb": 15993.6,
+    "free_percent": 56,
+    "host_available_mb": 8990.6,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.79,
+        "avg300": 0.05,
+        "avg60": 0.23,
+        "total": 1557438.0
+      },
+      "some": {
+        "avg10": 0.79,
+        "avg300": 0.05,
+        "avg60": 0.23,
+        "total": 1710465.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274027.3452864
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5894.2,
+      "version": 2,
+      "working_set_mb": 4544.8
+    },
+    "child_rss_mb": 1780.6,
+    "container_can_swap": false,
+    "effective_available_mb": 9222.7,
+    "effective_total_mb": 15993.6,
+    "free_percent": 57,
+    "host_available_mb": 9222.7,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.79,
+        "avg300": 0.05,
+        "avg60": 0.23,
+        "total": 1557438.0
+      },
+      "some": {
+        "avg10": 0.79,
+        "avg300": 0.05,
+        "avg60": 0.23,
+        "total": 1710465.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274028.3465962
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6113.4,
+      "version": 2,
+      "working_set_mb": 4763.9
+    },
+    "child_rss_mb": 1997.8,
+    "container_can_swap": false,
+    "effective_available_mb": 9023.7,
+    "effective_total_mb": 15993.6,
+    "free_percent": 56,
+    "host_available_mb": 9023.7,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.65,
+        "avg300": 0.05,
+        "avg60": 0.22,
+        "total": 1557438.0
+      },
+      "some": {
+        "avg10": 0.65,
+        "avg300": 0.05,
+        "avg60": 0.22,
+        "total": 1710465.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274029.3476357
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 6175.9,
+      "version": 2,
+      "working_set_mb": 4826.5
+    },
+    "child_rss_mb": 2061.3,
+    "container_can_swap": false,
+    "effective_available_mb": 8984.8,
+    "effective_total_mb": 15993.6,
+    "free_percent": 56,
+    "host_available_mb": 8984.8,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.65,
+        "avg300": 0.05,
+        "avg60": 0.22,
+        "total": 1557438.0
+      },
+      "some": {
+        "avg10": 0.65,
+        "avg300": 0.05,
+        "avg60": 0.22,
+        "total": 1710465.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274030.3486295
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5945.1,
+      "version": 2,
+      "working_set_mb": 4594.5
+    },
+    "child_rss_mb": 1907.2,
+    "container_can_swap": false,
+    "effective_available_mb": 9118.9,
+    "effective_total_mb": 15993.6,
+    "free_percent": 57,
+    "host_available_mb": 9118.9,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.53,
+        "avg300": 0.05,
+        "avg60": 0.22,
+        "total": 1557438.0
+      },
+      "some": {
+        "avg10": 0.53,
+        "avg300": 0.05,
+        "avg60": 0.22,
+        "total": 1710465.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274031.3497262
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 5796.1,
+      "version": 2,
+      "working_set_mb": 4445.5
+    },
+    "child_rss_mb": 1773.9,
+    "container_can_swap": false,
+    "effective_available_mb": 9202.0,
+    "effective_total_mb": 15993.6,
+    "free_percent": 57,
+    "host_available_mb": 9202.0,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.53,
+        "avg300": 0.05,
+        "avg60": 0.22,
+        "total": 1557438.0
+      },
+      "some": {
+        "avg10": 0.53,
+        "avg300": 0.05,
+        "avg60": 0.22,
+        "total": 1710465.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274032.3508418
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 4849.5,
+      "version": 2,
+      "working_set_mb": 3498.9
+    },
+    "child_rss_mb": 830.7,
+    "container_can_swap": false,
+    "effective_available_mb": 10157.5,
+    "effective_total_mb": 15993.6,
+    "free_percent": 63,
+    "host_available_mb": 10157.5,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 2548.7,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.43,
+        "avg300": 0.05,
+        "avg60": 0.21,
+        "total": 1557438.0
+      },
+      "some": {
+        "avg10": 0.43,
+        "avg300": 0.05,
+        "avg60": 0.21,
+        "total": 1710465.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274033.3518171
+  },
+  {
+    "cgroup": {
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "limit_mb": null,
+      "path": "/sys/fs/cgroup",
+      "swap_limit_mb": null,
+      "swap_mb": 0.0,
+      "usage_mb": 4132.2,
+      "version": 2,
+      "working_set_mb": 2781.1
+    },
+    "child_rss_mb": 0.0,
+    "container_can_swap": false,
+    "effective_available_mb": 10879.0,
+    "effective_total_mb": 15993.6,
+    "free_percent": 68,
+    "host_available_mb": 10879.0,
+    "host_total_mb": 15993.6,
+    "lab_peak_rss_mb": 0.0,
+    "ollama_rss_mb": 0.0,
+    "platform": "linux",
+    "psi": {
+      "full": {
+        "avg10": 0.43,
+        "avg300": 0.05,
+        "avg60": 0.21,
+        "total": 1557438.0
+      },
+      "some": {
+        "avg10": 0.43,
+        "avg300": 0.05,
+        "avg60": 0.21,
+        "total": 1710465.0
+      }
+    },
+    "swap_total_mb": 0.0,
+    "swap_used_mb": 0.0,
+    "time": 1794274034.3534472
+  }
+]
