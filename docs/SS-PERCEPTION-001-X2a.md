@@ -455,3 +455,212 @@ python3 -m second_sight_lab x2a-run x2a-score
   are missing (section 9).
 - **No decision about thresholds, verifiers, "unknown" outputs or the
   production detector follows from X2a.**
+
+---
+
+# X2a run log (added after the run; sections 1–11 are unchanged)
+
+**Outcome: INCONCLUSIVE.**
+- **Passed:** validity and mapping (Q0, Q1a, Q1b) and the household sample
+  (Q4).
+- **Inconclusive:** resolvability (Q2: 42.8% < 50%) and bound width (Q3:
+  1.49 points > 1.0).
+- **Nothing was changed after seeing results:** no rule, threshold, taxonomy
+  entry or gate.
+
+## Runs (commit `a472cc6`, clean tree, every manifest verified)
+
+| Attempt | Run | Result |
+|---|---|---|
+| 1 | supervisor `20261111T174124863169Z-x2a-supervisor-6ca084b8` | **Failed before scoring** (exit 1, 1.0 s) |
+| 2 | supervisor `20261111T174137554260Z-x2a-supervisor-6ca084b8` → `20261111T174142277970Z-x2a-score-5f38dd02` | **Completed** (exit 0), authoritative |
+
+**Attempt 1.** In this container `~` is `/root`, so the stage looked for LVIS
+at `/root/Second-Sight-data/lvis/` and raised `FileNotFoundError`.
+- It had verified the archive and claim counts.
+- It had matched nothing.
+
+**The fix.** A symlink `/root/Second-Sight-data → /home/user/Second-Sight-data`,
+the same arrangement as the Codespace's `~/Second-Sight-data`. Code, rules and
+command were unchanged, and the identical command was re-run once.
+
+**Resources (attempt 2).**
+
+| Item | Value |
+|---|---|
+| Supervised wall time | 8.0 s (scoring 2.2 s) |
+| Child peak RSS | 1,411 MB |
+| Minimum free memory | 88% (floor 20%), 13.7 GB cgroup limit, no swap |
+| Strikes, aborts, OOM kills | none |
+| Download | 64.0 MB, once |
+| Disk | 253 MB of data outside Git, plus 5.8 MB of run outputs |
+
+The whole session stayed far inside the 60 min, 250 MB, 2 GB and 20% limits.
+
+**Evidence archive.** `research_evidence/ss-perception-001-x2a/v1/`: both
+supervisor runs and the score run, 11 files, tar.xz 328,172 B, SHA-256
+`17c8c206…a5b1a4`.
+
+## Coverage
+
+- **Images:** 4,809 of 5,000 val2017 images are covered by LVIS v1 val (191
+  are not).
+- **Claims:** 13,410 of 13,723 claims are on covered images; 313 are excluded.
+- **By class:** 8,034 of the covered claims are in the 27 primary classes.
+
+## Gates
+
+| Gate | Measured | Result |
+|---|---|---|
+| Q0 validity | all hashes, 13,723 claims, X1 category counts, coverage 4,809 / 4,649 / 4,493 | PASS |
+| Q1a TP claims that LVIS calls confirmed OOV | 1 of 12,097 (Wilson upper 0.047%). The case: COCO "bowl" TP, LVIS "pot" | PASS |
+| Q1b TP claims LVIS-correct where the exact category is annotated | 96.1% (4,375 of 4,553) | PASS |
+| Q2 resolved share of X1 non-TP, non-ignored claims | **42.8%** (509 of 1,189; Wilson 40.0–45.6%). Primary classes only: 26.5% (161 of 607) | **INCONCLUSIVE** |
+| Q3 upper minus confirmed OOV share | **1.49 points** (1.55% − 0.06%) | **INCONCLUSIVE** |
+| Q4 household objects | 1,955 | PASS |
+
+## Claims: confident COCO names on unfamiliar (OOV) objects
+
+Intervals are image-level bootstrap 95%.
+
+| Scope | Confirmed OOV mislabels | Upper bound (all claims on an LVIS-identified OOV object) | X1 in-vocabulary CONFUSION, same images |
+|---|---|---|---|
+| All 80 classes, all claims (13,410) | **8 (0.06%; 0.02–0.10%)**, 1.66 per 1,000 images (0.62–2.91) | **208 (1.55%; 1.29–1.83%)** | 284 (2.12%) |
+| 27 primary classes (8,034) | 5 (0.06%; 0.01–0.12%) | 124 (1.54%; 1.25–1.85%) | — |
+| Score ≥ 0.75, all classes (8,205) | 1 (0.01%; 0.00–0.04%) | 82 (1.00%; 0.76–1.27%) | 73 |
+| Score ≥ 0.75, primary (4,918) | 1 (0.02%; 0.00–0.06%) | 41 (0.83%; 0.58–1.09%) | 23 |
+
+**The 8 confirmed cases.** Strict confirmation also holds for 5 of them.
+
+| Claimed | LVIS object | Score |
+|---|---|---|
+| car | trash can | 0.65 |
+| bowl | cooking pot | 0.71 |
+| vase | saltshaker | 0.57 |
+| spoon | spatula | 0.63 |
+| cell phone | camera | 0.70 |
+| cell phone | iPod | 0.57 |
+| skateboard | camera | 0.64 |
+| vase | sculpture | 0.75 |
+
+**Most frequent unconfirmed or near cases (200).** These are not counted as
+mislabels:
+- bottle on soap (12);
+- horse on donkey (8);
+- sheep on goat (7);
+- person on statue (5);
+- dining table on tray (5);
+- sports ball on lemon (5);
+- cup on candle (4).
+
+**Status counts, all classes.**
+
+| Status | Claims | Resolved? |
+|---|---|---|
+| lvis_correct | 4,984 | resolved |
+| in_vocab_confusion | 207 | resolved |
+| in_vocab_related | 55 | resolved |
+| oov_mislabel_confirmed | 8 | resolved |
+| localisation | 222 | resolved |
+| class_absent_no_lvis_object | 73 | resolved |
+| no_lvis_evidence | **6,924** | unresolvable |
+| ambiguous_relation | 698 | unresolvable |
+| oov_mislabel_unconfirmed | 194 | unresolvable |
+| oov_near_claimed_class | 6 | unresolvable |
+| unmapped_class (hot dog) | 39 | unresolvable |
+
+- **No LVIS evidence:** 4,531 of the 6,924 are "person" claims.
+- **Ambiguous relation:** 397 of the 698 are "person" claims, mostly on
+  garments.
+
+**Score separation** (descriptive). The AUROC of the detector score,
+LVIS-correct against confirmed OOV, is 0.835 (0.753–0.910). It rests on only
+8 positives, so it does not support any statement about how well confidence
+flags unfamiliar objects.
+
+## Objects: missed and wrongly named
+
+**Household unfamiliar objects (1,955 annotated; 76% small).**
+
+| Status | Objects | Share (95% interval) |
+|---|---|---|
+| Silent: no live claim on the object | 1,884 | **96.4% (95.1–97.6%)** |
+| Named wrong (confirmed) | 0 | 0 |
+| Covered by a correct claim on another object (e.g. a person) | 16 | 0.8% |
+| Unresolved | 55 | 2.8% |
+
+Silent by item:
+
+| Item | Silent / annotated |
+|---|---|
+| toilet roll | 72 / 72 |
+| keys | 33 / 33 |
+| wallet | 7 / 8 |
+| glasses | 507 / 507 |
+| medicine | 20 / 21 |
+| shoes | 743 / 745 |
+| coat | 131 / 175 |
+| pen | 51 / 51 |
+| plate | 320 / 343 |
+
+**In-vocabulary objects (22,376 LVIS annotations ACCEPTed by a COCO class).**
+
+| Status | Share |
+|---|---|
+| Detected | 22.8% (21.1–24.6%) |
+| Silent | 76.2% |
+| Named as another COCO class | 0.8% |
+| Unresolved | 0.3% |
+
+- **By size:** detected 5.3% of small, 32.3% of medium and 69.1% of large
+  objects.
+- **Primary classes:** 22.2% detected.
+
+| Class | Detected / annotated |
+|---|---|
+| book | 10 / 1,295 |
+| backpack | 10 / 215 |
+| chair | 99 / 740 |
+| bottle | 120 / 561 |
+| cup | 100 / 440 |
+| cell phone | 37 / 131 |
+| remote | 20 / 123 |
+| tv | 76 / 103 |
+
+These rates are lower than COCO's (35.1% recall) mainly because LVIS annotates
+more small instances. They are not comparable with the X3 recall numbers.
+
+## What this means (as fixed in section 11)
+
+- **What could be measured.**
+  - **Mapping and inputs are valid.** The taxonomy almost never contradicts
+    COCO, and LVIS agrees with 96% of COCO-correct claims where it annotates
+    the class.
+  - **Household unfamiliar objects are measurable.** On COCO photographs,
+    YOLO11n at the live setting says **nothing** about 96% of them, and in no
+    case could LVIS confirm a wrong name. Most of them are small.
+  - **This does not reproduce the S1 failures.** On COCO, toilet rolls were
+    silent 72 of 72 times. That says nothing about S1, where a close-up roll
+    was called "toilet".
+- **What could not be measured with useful precision: the confident-mislabel
+  rate.**
+  - The confirmed rate (0.06%) is a strict lower bound.
+  - The upper bound (1.55%) is about three-quarters of the in-vocabulary
+    confusion rate on the same images (2.12%).
+  - LVIS's federated design rarely verifies that the claimed class is absent,
+    so 194 of the 208 candidates stay unconfirmed. Many of them look like
+    genuine mislabels (soap called "bottle", a goat called "sheep", a statue
+    called "person"), but the frozen rule does not allow counting them.
+  - **So it is unsettled** whether YOLO11n's confident names on unfamiliar
+    objects are negligible or comparable to its in-vocabulary confusions.
+- **What it is not.** Not evidence about Second Sight's camera, homes, speech
+  output or spoken safety, and not evidence about YOLO11s or YOLO26s (their
+  claims are missing, section 9). No runtime, threshold or detector decision
+  follows.
+
+## Not done
+
+- No rule, threshold, taxonomy entry or gate was changed after the run.
+- No second scoring run, no images, no model, no inference, no private data.
+- The 208 candidates were not visually adjudicated. That would need COCO
+  images and an independent reviewer, as a new pre-registered step.
