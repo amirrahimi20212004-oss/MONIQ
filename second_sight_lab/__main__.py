@@ -1,4 +1,4 @@
-"""CLI: python -m second_sight_lab {run,verify,cache-check,register,coco-*,ss004-cache,ss004-e1,ss004-e2,ss005-e3,x1-run,x1-gate,x1-verify,x3-infer,x3-evaluate,x3-per-class}"""
+"""CLI: python -m second_sight_lab {run,verify,cache-check,register,coco-*,ss004-cache,ss004-e1,ss004-e2,ss005-e3,x1-run,x1-gate,x1-verify,x3-infer,x3-evaluate,x3-per-class,x2a-run,x2a-score}"""
 
 from __future__ import annotations
 
@@ -73,6 +73,12 @@ def main(argv=None) -> int:
     x3p = sub.add_parser("x3-per-class", help="SS-PERCEPTION-001 X3 post hoc (not pre-registered): per-class breakdown")
     x3p.add_argument("evaluate_run", type=Path)
     x3p.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
+    x2r = sub.add_parser("x2a-run", help="SS-PERCEPTION-001 X2a: run x2a-score under the X2a memory rule and 60 min limit")
+    x2r.add_argument("stage", help="x2a-score")
+    x2r.add_argument("stage_args", nargs=argparse.REMAINDER)
+    x2r.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
+    x2s = sub.add_parser("x2a-score", help="SS-PERCEPTION-001 X2a: archived YOLO11n claims against LVIS v1 (supervised only)")
+    x2s.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
     args = parser.parse_args(argv)
 
     try:
@@ -134,6 +140,22 @@ def main(argv=None) -> int:
                 path = x3.stage_infer(args.arm, results_dir=args.results_dir, reference_infer=args.reference_infer)
             else:
                 path = x3.stage_evaluate(args.supervisor_runs, results_dir=args.results_dir)
+            print(f"Run complete: {path}")
+            print(json.dumps(verify_run(path)))
+        elif args.command == "x2a-run":
+            from . import x2a
+            if args.stage not in x2a.SUPERVISED_STAGES:
+                raise ScoringError(f"x2a-run supervises only {', '.join(x2a.SUPERVISED_STAGES)}")
+            command = [sys.executable, "-m", "second_sight_lab", args.stage, *args.stage_args]
+            path, summary = x2a.supervise(command, label=args.stage, results_dir=args.results_dir)
+            print(f"Supervisor run: {path}")
+            print(json.dumps({k: summary[k] for k in ("exit_code", "aborted", "abort_reason", "child_run",
+                                                      "duration_s", "min_free_percent", "max_child_peak_rss_mb")}))
+            if summary["aborted"] or summary["exit_code"] != 0:
+                return 1
+        elif args.command == "x2a-score":
+            from . import x2a
+            path = x2a.stage_score(results_dir=args.results_dir)
             print(f"Run complete: {path}")
             print(json.dumps(verify_run(path)))
         elif args.command == "ss005-e3":
