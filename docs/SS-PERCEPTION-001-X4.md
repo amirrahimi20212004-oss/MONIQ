@@ -1026,3 +1026,53 @@ to download the 815.6 MB val2017 zip.
   - all 1,245 DEV images present;
   - cumulative X4 downloads 889,840,676 B;
   - 58.1 s counted in the time ledger.
+
+## A4 run log, part 2: STOPPED at the embedding integrity check (before any DEV inference)
+
+**The run.** `x4-embed` (supervisor
+`20261112T131240316211Z-x4-supervisor-83737f88`, 21.0 s, peak RSS 815 MB,
+minimum free memory 91%) recomputed the 96 prompt embeddings offline. It
+stopped with:
+
+> recomputed prompt embeddings differ from the frozen preflight NPZ
+
+This is the pre-registered A4.1 (2) stop. **No DEV inference ran.** No
+detector output exists for DEV or HOLDOUT, the HOLDOUT is untouched, and the
+frozen NPZ was not installed.
+
+**Read-only diagnosis.** It compares the two embedding files only; they
+contain no detector output.
+
+| Field | Frozen (A3 preflight) | Recomputed | Result |
+|---|---|---|---|
+| `names` | the 96 prompts | the 96 prompts | identical |
+| `model` | `yoloe-26s` | `yoloe-26s` | identical |
+| `embeddings` | float32 (1, 96, 512) | float32 (1, 96, 512) | not bitwise equal: all 96 rows differ, max \|diff\| **8.94 × 10⁻⁸**, minimum cosine 0.99999994 |
+
+**Interpretation.**
+- The differences are at float32 rounding level: ordinary CPU floating-point
+  non-determinism between processes (thread scheduling, math-kernel paths).
+- They are not a change in prompts, encoder or model, and the encoder file
+  hash was verified.
+- Under the frozen rule this is nevertheless a stop. The tolerance is not
+  relaxed after the result.
+
+**Resources so far** (full-run ledgers):
+
+| Item | Value |
+|---|---|
+| Time | 79.1 s of the 7,200 s cap |
+| Downloads | 889,840,676 B of the 2.0 GB cap |
+| Disk | about 2.3 GB |
+
+**An owner decision is needed before X4 continues.** No option changes the
+detector, prompts, thresholds or gates.
+1. **Pre-specified tolerance.** Accept a recomputation that matches names and
+   model exactly, with max \|diff\| ≤ 1 × 10⁻⁶. Inference would still use
+   the frozen preflight NPZ (`86b9364b…`) as planned, so no output depends on
+   the recomputed copy.
+2. **Deterministic recomputation.** Retry once with a fixed thread count
+   (`torch.set_num_threads(3)`, as in the preflight) and the deterministic
+   flag, requiring bitwise identity. If it differs again, fall back to 1 or 3.
+3. **Drop the recomputation.** Use the frozen NPZ, verified by its SHA-256
+   alone.
