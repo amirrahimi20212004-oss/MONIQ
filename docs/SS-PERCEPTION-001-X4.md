@@ -850,3 +850,49 @@ no threshold tuning, no vocabulary or gate change, no full run.
 - **Fix:** the refusal tests now force both approval flags off and make any
   real download or subprocess fail the test.
 - **Holdout:** untouched.
+
+## A3 preflight run log (engineering feasibility only; not evidence about accuracy)
+
+**Outcome: TECHNICAL PREFLIGHT PASSED.** Every check passed, and no stop
+condition triggered.
+- No output was matched against LVIS.
+- No label count, score distribution, precision, recall or threshold was
+  computed or looked at.
+- The detection cache (SHA-256 `21b63c0e…`) was deleted unopened, per A1.8.
+
+| Stage | Run | Result |
+|---|---|---|
+| `x4-setup preflight` (04:58:22–04:58:35 UTC) | (no run directory; output in this log) | Reused the verified files; fetched 17 more DEV images; `pip check` reports only the two deliberately excluded packages; environment audit clean; disk 2,109,327,014 B (cap 2.5 GB) |
+| `x4-run preflight x4-preflight` | supervisor `20261112T045849634339Z-x4-supervisor-c8aa3150` → `20261112T045853690733Z-x4-preflight-d4ec4d6f` | exit 0, no abort, authoritative (commit `69c611b`, clean tree) |
+
+**Measured** (this container: Intel Xeon 2.1 GHz, 4 vCPU, 13.7 GB cgroup
+limit, no swap; not the target device).
+
+| Item | Value |
+|---|---|
+| torch | 2.15.0+cpu, `torch.version.cuda = None`, 3 threads |
+| Text encoder | `mobileclip2_b.ts` loaded offline (network blocked in-process); **96 prompts embedded**, NPZ SHA-256 `86b9364b716d77a6b0cf63fd0cc61d7828f5749a07185b2a160e9001ac4f415f` |
+| Model | `yoloe-26s-seg.pt` loaded from the verified local file; prompt NPZ loaded; class names equal the frozen 96; head `YOLOESegment26` (default NMS path) |
+| Inference latency (20 DEV images, conf 0.001, `max_det` 300, `imgsz` 640) | first image 0.403 s; then median **0.172 s**, p95 0.333 s, max 0.335 s |
+| Output schema | 0 problems; 0 inverted or non-finite boxes |
+| Peak RSS (child) | **2,268 MB**; minimum free memory 78% (floor 20%) |
+| Wall time | setup 13 s; preflight 15 s supervised (cap 30 min) |
+| Projected full-run inference | 4,809 × 0.172 s ≈ **827 s (13.8 min)**, under the 90 min stop rule |
+| Network downloads (total, including the A3 incident) | about **0.685 GB**: wheels 396,776,982 B, weights 31,072,171 B, encoder 253,794,476 B, images 3,225,061 B, CLIP git fetch < 5.5 MB (cap 0.75 GB) |
+| Disk | `.venv-x4` 1.51–1.60 GB, models 0.285 GB, lab cache 0.221 GB (mostly the wheelhouse), images 3.2 MB; about 2.1 GB at peak (cap 2.5 GB) |
+| Network attempts during embedding or inference | none (any attempt would have raised `NetworkBlocked`) |
+| Warnings | `torch.jit.load` FutureWarning (deprecation only) |
+
+**Not measured:** CPU time separately from wall time; M2 or wearable
+latency; anything about accuracy.
+
+**Deviation from the A1 estimates.** Peak RSS of 2.27 GB is above the A1
+preflight estimate of 1–1.5 GB. It is still within the ≤ 3 GB full-run
+estimate and far from the memory floor.
+
+**Evidence.** `research_evidence/ss-perception-001-x4/preflight-v1/`
+(tar.xz SHA-256 `387d2d15…c53f`): both run directories and the
+`.venv-x4` package list.
+
+**Holdout:** untouched. **Full run:** not started; `FULL_RUN_APPROVED`
+stays `False`.

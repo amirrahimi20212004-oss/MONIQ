@@ -1,0 +1,7 @@
+path	bytes	sha256
+ss-perception-001-x4-preflight-v1/20261112T045849634339Z-x4-supervisor-c8aa3150/manifest.json	1673	bb5898a1ad2c86a260cfaa2d186d148d140b665032c4bcd01fa4729a017bd3bf
+ss-perception-001-x4-preflight-v1/20261112T045849634339Z-x4-supervisor-c8aa3150/samples.json	15210	ca6c83721351e3fe82f08dda73adadd271837df222ab5a1f21b671aee98e260b
+ss-perception-001-x4-preflight-v1/20261112T045849634339Z-x4-supervisor-c8aa3150/supervisor.json	970	3417ee7b6a90bf315426ee29c4cb654b65ffef4c0b73a47433ab40010a31d05f
+ss-perception-001-x4-preflight-v1/20261112T045853690733Z-x4-preflight-d4ec4d6f/manifest.json	1526	93d0af33cc4f2ceeb6710a3cd7611d0002ff67c60fe5d38315d966be7209e9ac
+ss-perception-001-x4-preflight-v1/20261112T045853690733Z-x4-preflight-d4ec4d6f/preflight.json	937	ab6e141ac924f42645d7287879bc103d07e7e5b3a832921d84e93e81822aa127
+ss-perception-001-x4-preflight-v1/venv-x4-pip-freeze.txt	696	fd834e47b1419c6670ae75acea325de46fb06f38775b2f363b051536550a560b
