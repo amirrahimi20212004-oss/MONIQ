@@ -36,7 +36,8 @@ TEXT_ENCODER = {
     "url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/mobileclip2_b.ts",
     "bytes": 253794476,
     "last_modified": "2026-01-13T18:13:38Z",
-    "sha256": None,                    # to be pinned at approval
+    "sha256": "35d7f213e4d75f38514e4656ad3cb91158bd33e3805d8ac349f23b186f66982f",
+    "sha256_source": "official ultralytics/assets v8.4.0 release digest, supplied by the owner 2026-11-12; not independently re-read (release metadata is refused to this session)",
     "use": "once, in the embed stage, to compute and freeze prompt embeddings; never at inference",
 }
 TOKENIZER = {

@@ -735,3 +735,53 @@ full run recomputes it and must match it.
 
 The full evaluation is **not** requested. It needs a separate approval after
 the preflight report, together with the remaining stage wrappers.
+
+---
+
+# A2 (2026-11-12): limited preflight approval — halted at digest verification
+
+**Approval received** (conditional): verify both model digests from read-only
+public release metadata, with no additional repository access, and stop if
+`yoloe-26s-seg.pt` cannot be independently verified. Then downloads ≤ 0.75 GB
+from approved hosts only, and one 20-image DEV preflight (30 min, CPU, 20%
+floor). The previously declined CDN host is not to be requested again.
+
+**Outcome: STOPPED before any download.** Nothing was installed, downloaded,
+loaded or inferred, and no holdout or DEV image was touched.
+`PREFLIGHT_APPROVED` stays `False`.
+
+**Digest checks:**
+
+| Asset | Result |
+|---|---|
+| `mobileclip2_b.ts` | SHA-256 `35d7f213e4d75f38514e4656ad3cb91158bd33e3805d8ac349f23b186f66982f`, the official digest **as supplied by the owner**, pinned in `x4_design.TEXT_ENCODER`. Not re-read independently (same access limit as below). It will be checked against the file on download |
+| `yoloe-26s-seg.pt` | **Could not be independently verified.** The SHA-256 stays unpinned, so every load and download still refuses |
+
+**Official read-only channels tried for `yoloe-26s-seg.pt`:**
+
+| Channel | Result |
+|---|---|
+| github.com release page `ultralytics/assets/releases/tag/v8.4.0` | HTTP 403 (session gateway: repository not attached) |
+| `expanded_assets/v8.4.0` | HTTP 403 (as above) |
+| `releases.atom` | HTTP 403 (as above) |
+| api.github.com `releases/tags/v8.4.0` | HTTP 403 (as above) |
+| Public git tree of `ultralytics/assets` (anonymous, `b64813c`; tag v8.4.0 → `dcececeb`) | 700 files, no checksum or manifest file; release digests are not stored in git |
+| Ultralytics source and docs (`ultralytics/ultralytics` `c0d37da`): `utils/downloads.py`, `utils/checks.py`, `nn/text_model.py`, `docs/en/models/yoloe.md`, `docs/en/models/yolo26.md` | no published digest (no 64-hex values) |
+| CDN headers (HEAD) | ETag `0x8DE9B8C79D1133D` and Last-Modified 2026-04-16 only; no Content-MD5 for this multi-block blob |
+| docs.ultralytics.com | not reachable from this session |
+
+Additional repository access was not requested, per the approval.
+
+**Dependency host check (HEAD only).**
+- `download.pytorch.org` serves the pinned CPU torch wheel directly
+  (209,528,982 B).
+- The preflight therefore needs no other PyTorch host; the declined CDN host
+  was not requested.
+
+**To resume the preflight** (owner's choice), either:
+1. supply the official SHA-256 shown for `yoloe-26s-seg.pt` on the v8.4.0
+   release page, as was done for the encoder; or
+2. allow this session read access to `ultralytics/assets` release metadata.
+
+The file's SHA-256 is then checked on download, and any mismatch stops the
+run.
