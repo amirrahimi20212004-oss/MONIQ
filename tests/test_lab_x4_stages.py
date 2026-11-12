@@ -319,3 +319,141 @@ class DispatchTests(unittest.TestCase):
             self.assertEqual(cli.main(["ss005-e3"]), 1)
             e3.assert_called_once()
         self.assertFalse(ss005_e3.LINUX_AMENDMENT_APPROVED)      # E3's gate is untouched
+
+
+def _npz(path, emb=None, names=None, model="yoloe-26s"):
+    emb = np.linspace(-1, 1, 96 * 512, dtype=np.float32).reshape(1, 96, 512) if emb is None else emb
+    names = list(d.PROMPTS) if names is None else names
+    np.savez_compressed(path, embeddings=emb, names=np.asarray(names, dtype=np.str_), model=np.asarray(model, dtype=np.str_))
+    return emb
+
+
+class EmbeddingGateA5Tests(unittest.TestCase):
+    """Amendment A5: the embedding integrity gate, every pass and fail branch, synthetic only."""
+
+    def check(self, fresh_kwargs, assets_ok=True, tamper_frozen=False):
+        with tempfile.TemporaryDirectory() as tmp:
+            frozen, fresh = Path(tmp) / "frozen.npz", Path(tmp) / "fresh.npz"
+            base = _npz(frozen)
+            kw = dict(fresh_kwargs)
+            if "delta" in kw:
+                kw["emb"] = (base.astype(np.float64) + kw.pop("delta")).astype(np.float32)
+            _npz(fresh, **kw)
+            if tamper_frozen:
+                frozen.write_bytes(frozen.read_bytes() + b"x")
+            assets = (lambda: None) if assets_ok else mock.Mock(side_effect=ScoringError("weights: SHA-256 mismatch"))
+            with mock.patch.object(xs, "EMBED_SHA256", sha256_file(frozen) if not tamper_frozen else "0" * 64), Forbidden():
+                return xs.embedding_check(fresh, frozen, verify_assets=assets)
+
+    def test_identical_passes_and_records_diagnostics(self):
+        r = self.check({})
+        self.assertTrue(r["pass"], r)
+        self.assertEqual((r["max_abs_diff"], r["bitwise_identical"], r["rtol"]), (0.0, True, 0.0))
+        self.assertAlmostEqual(r["min_cosine"], 1.0, places=6)
+
+    def test_rounding_differences_within_tolerance_pass(self):
+        r = self.check({"delta": 9e-8})          # the observed magnitude
+        self.assertTrue(r["pass"], r)
+        self.assertFalse(r["bitwise_identical"])
+        self.assertGreater(r["max_abs_diff"], 0.0)
+        self.assertLessEqual(r["max_abs_diff"], 1e-6)
+
+    def test_difference_above_tolerance_fails(self):
+        r = self.check({"delta": 5e-6})
+        self.assertFalse(r["pass"])
+        self.assertTrue(any("exceeds" in p for p in r["problems"]))
+
+    def test_tolerance_is_absolute_not_relative(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            frozen, fresh = Path(tmp) / "a.npz", Path(tmp) / "b.npz"
+            big = np.full((1, 96, 512), 1000.0, np.float32)
+            _npz(frozen, emb=big); _npz(fresh, emb=(big + np.float32(0.0625)))   # rel 6e-5, abs 0.0625
+            with mock.patch.object(xs, "EMBED_SHA256", sha256_file(frozen)):
+                self.assertFalse(xs.embedding_check(fresh, frozen, verify_assets=lambda: None)["pass"])
+
+    def test_altered_prompt_order_fails(self):
+        names = list(d.PROMPTS); names[0], names[1] = names[1], names[0]
+        self.assertFalse(self.check({"names": names})["pass"])
+
+    def test_altered_prompt_text_or_model_tag_fails(self):
+        names = list(d.PROMPTS); names[-1] = "salad plates"
+        self.assertFalse(self.check({"names": names})["pass"])
+        self.assertFalse(self.check({"model": "yoloe-11s"})["pass"])
+
+    def test_altered_asset_hash_fails(self):
+        r = self.check({}, assets_ok=False)
+        self.assertFalse(r["pass"])
+        self.assertTrue(any("asset hash" in p for p in r["problems"]))
+
+    def test_tampered_frozen_npz_fails(self):
+        self.assertFalse(self.check({}, tamper_frozen=True)["pass"])
+
+    def test_nonfinite_values_fail(self):
+        emb = np.zeros((1, 96, 512), np.float32); emb[0, 3, 7] = np.nan
+        self.assertFalse(self.check({"emb": emb})["pass"])
+        emb[0, 3, 7] = np.inf
+        self.assertFalse(self.check({"emb": emb})["pass"])
+
+    def test_shape_and_dtype_mismatch_fail(self):
+        self.assertFalse(self.check({"emb": np.zeros((1, 95, 512), np.float32), "names": list(d.PROMPTS)[:95]})["pass"])
+        self.assertFalse(self.check({"emb": np.zeros((1, 96, 256), np.float32)})["pass"])
+        self.assertFalse(self.check({"emb": np.zeros((1, 96, 512), np.float64)})["pass"])
+
+    def test_stage_installs_the_original_frozen_npz_not_the_recomputed_one(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {x4.SUPERVISOR_ENV: "sup"}):
+            cache = Path(tmp) / "cache"; cache.mkdir()
+            frozen = cache / "preflight-prompts.npz"
+            base = _npz(frozen)
+
+            def fake_embed(out):
+                _npz(out, emb=(base.astype(np.float64) + 8.9e-8).astype(np.float32))
+                return {"npz": str(out), "sha256": sha256_file(out), "prompts": 96}
+
+            with Forbidden(), mock.patch.object(x4, "embed", side_effect=fake_embed), \
+                    mock.patch.object(x4, "CACHE_DIR", cache), mock.patch.object(xs, "PREFLIGHT_NPZ", frozen), \
+                    mock.patch.object(xs, "FROZEN_NPZ", cache / "prompts-frozen.npz"), \
+                    mock.patch.object(xs, "EMBED_SHA256", sha256_file(frozen)), \
+                    mock.patch.object(x4, "verify_file", return_value="ok"), \
+                    mock.patch("second_sight_lab.manifest.git_state",
+                               return_value={"commit": "x", "dirty": False, "dirty_paths": []}):
+                run = xs.stage_embed(results_dir=Path(tmp))
+                rec = json.loads((run / "embed.json").read_text())
+                self.assertTrue(rec["check"]["pass"])
+                self.assertFalse(rec["byte_identical_file"])
+                self.assertFalse(rec["check"]["bitwise_identical"])          # never reported as bitwise reproducible
+                self.assertEqual(sha256_file(cache / "prompts-frozen.npz"), sha256_file(frozen))
+
+
+class RoutingEndToEndTests(unittest.TestCase):
+    """x4-run must build a child command for the named X4 stage only, and that command routes to that stage only."""
+
+    def test_x4_run_child_command_routes_to_exactly_that_stage(self):
+        from second_sight_lab import __main__ as cli, ss005_e3, x2a
+        stages = {"x4-fetch": ("stage_fetch", ["dev"]), "x4-embed": ("stage_embed", []),
+                  "x4-infer": ("stage_infer", ["dev"]), "x4-calibrate": ("stage_calibrate", ["r"]),
+                  "x4-score": ("stage_score", ["r"])}
+        with tempfile.TemporaryDirectory() as tmp, Forbidden(), \
+                mock.patch.object(ss005_e3, "stage_e3", side_effect=AssertionError("E3 reached")), \
+                mock.patch.object(x2a, "stage_score", side_effect=AssertionError("X2a reached")), \
+                mock.patch.object(cli, "verify_run", return_value={}), \
+                mock.patch.object(xs, "remaining_time_s", return_value=7000.0):
+            for stage, (fn, extra) in stages.items():
+                captured = {}
+
+                def fake_supervise(command, **kw):
+                    captured["command"], captured["kw"] = command, kw
+                    return Path(tmp), {"exit_code": 0, "aborted": False, "abort_reason": None, "child_run": None,
+                                       "duration_s": 0.0, "min_free_percent": 90, "max_child_peak_rss_mb": 1.0}
+
+                with mock.patch.object(x4, "supervise", side_effect=fake_supervise):
+                    self.assertEqual(cli.main(["x4-run", "full", stage, *extra, "--results-dir", tmp]), 0)
+                cmd = captured["command"]
+                self.assertTrue(cmd[0].endswith(".venv-x4/bin/python"), cmd)
+                self.assertEqual(cmd[1:], ["-m", "second_sight_lab", stage, *extra])
+                self.assertEqual(captured["kw"]["kind"], "full")
+                self.assertEqual(captured["kw"]["time_limit_s"], 7000.0)
+                mocks = {name: mock.MagicMock(return_value=Path(tmp)) for name, _ in stages.values()}
+                with mock.patch.multiple(xs, **mocks):
+                    self.assertEqual(cli.main(cmd[3:] + ["--results-dir", tmp]), 0)   # what the child would run
+                for name, m in mocks.items():
+                    self.assertEqual(m.call_count, 1 if name == fn else 0, f"{stage} -> {name}")

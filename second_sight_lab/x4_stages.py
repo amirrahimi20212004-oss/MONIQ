@@ -197,6 +197,55 @@ def stage_fetch(split: str, results_dir: Path = RESULTS_DIR) -> Path:
 
 
 # ================================================================== embed
+EMBED_SHAPE = (1, len(d.PROMPTS), 512)
+EMBED_DTYPE = "float32"
+EMBED_ATOL = 1e-6        # amendment A5: absolute tolerance only (rtol = 0)
+EMBED_MODEL_TAG = "yoloe-26s"
+
+
+def embedding_check(fresh: Path, frozen: Path, verify_assets=None) -> dict:
+    """Amendment A5 integrity gate for recomputed prompt embeddings (technical gate only).
+
+    Passes only if: the frozen NPZ keeps its pinned SHA-256; the model and text-encoder files match their
+    pinned SHA-256; both files hold exactly the 96 frozen prompt names in order and the same model tag;
+    both embedding arrays have the expected shape and dtype and are finite; and every element differs by
+    at most EMBED_ATOL (rtol 0). The maximum difference and minimum cosine are always recorded.
+    """
+    problems = []
+    if sha256_file(frozen) != EMBED_SHA256:
+        problems.append("frozen NPZ SHA-256 differs from the pinned preflight value")
+    try:
+        (verify_assets or (lambda: [x4.verify_file(x4.MODEL_DIR / x4.FILES[k]["name"], x4.FILES[k])
+                                    for k in ("weights", "encoder")]))()
+    except ScoringError as e:
+        problems.append(f"asset hash: {e}")
+    out = {"atol": EMBED_ATOL, "rtol": 0.0, "max_abs_diff": None, "min_cosine": None}
+    with np.load(fresh, allow_pickle=False) as a, np.load(frozen, allow_pickle=False) as b:
+        for tag, z in (("recomputed", a), ("frozen", b)):
+            if set(z.files) != {"embeddings", "names", "model"}:
+                problems.append(f"{tag}: unexpected fields {sorted(z.files)}")
+                continue
+            if [str(n) for n in z["names"].tolist()] != list(d.PROMPTS):
+                problems.append(f"{tag}: prompt names or order differ from the frozen 96")
+            if str(z["model"]) != EMBED_MODEL_TAG:
+                problems.append(f"{tag}: model tag {str(z['model'])!r}")
+            e = z["embeddings"]
+            if tuple(e.shape) != EMBED_SHAPE or str(e.dtype) != EMBED_DTYPE:
+                problems.append(f"{tag}: embeddings {tuple(e.shape)} {e.dtype}, expected {EMBED_SHAPE} {EMBED_DTYPE}")
+            elif not np.all(np.isfinite(e)):
+                problems.append(f"{tag}: non-finite embedding values")
+        if not problems:
+            x, y = a["embeddings"].astype(np.float64), b["embeddings"].astype(np.float64)
+            diff = float(np.max(np.abs(x - y)))
+            cos = float(np.min((x * y).sum(-1) / (np.linalg.norm(x, axis=-1) * np.linalg.norm(y, axis=-1))))
+            out.update(max_abs_diff=diff, min_cosine=cos, bitwise_identical=bool(np.array_equal(a["embeddings"], b["embeddings"])))
+            if not diff <= EMBED_ATOL:
+                problems.append(f"max |diff| {diff:.3e} exceeds {EMBED_ATOL:.0e}")
+    out["problems"] = problems
+    out["pass"] = not problems
+    return out
+
+
 def compare_npz(a: Path, b: Path) -> bool:
     with np.load(a, allow_pickle=False) as x, np.load(b, allow_pickle=False) as y:
         return set(x.files) == set(y.files) and all(np.array_equal(x[k], y[k]) for k in x.files)
@@ -212,13 +261,16 @@ def stage_embed(results_dir: Path = RESULTS_DIR) -> Path:
     run = RunDirectory("x4-embed", config, results_dir)
     fresh = x4.CACHE_DIR / f"{run.run_id}-prompts.npz"
     emb = x4.embed(fresh)
-    identical = emb["sha256"] == EMBED_SHA256 or compare_npz(fresh, PREFLIGHT_NPZ)
-    if not identical:
-        raise ScoringError("recomputed prompt embeddings differ from the frozen preflight NPZ")
-    shutil.copyfile(PREFLIGHT_NPZ, FROZEN_NPZ)
-    run.write_json("embed.json", {"recomputed": emb, "frozen_sha256": EMBED_SHA256,
-                                  "byte_identical": emb["sha256"] == EMBED_SHA256, "array_identical": True,
+    check = embedding_check(fresh, PREFLIGHT_NPZ)               # amendment A5
+    run.write_json("embed.json", {"recomputed": emb, "frozen_sha256": EMBED_SHA256, "check": check,
+                                  "byte_identical_file": emb["sha256"] == EMBED_SHA256,
+                                  "inference_uses": "the original frozen preflight NPZ (not the recomputed one)",
                                   "frozen_npz": str(FROZEN_NPZ)})
+    if not check["pass"]:
+        raise ScoringError("prompt-embedding integrity gate (A5) failed: " + "; ".join(check["problems"]))
+    shutil.copyfile(PREFLIGHT_NPZ, FROZEN_NPZ)
+    if sha256_file(FROZEN_NPZ) != EMBED_SHA256:
+        raise ScoringError("installed frozen NPZ differs from the preflight NPZ")
     run.finalise(build_manifest(experiment="x4-embed", config=config, datasets=[], seeds=[],
                                 started=started, finished=_now()))
     return run.path

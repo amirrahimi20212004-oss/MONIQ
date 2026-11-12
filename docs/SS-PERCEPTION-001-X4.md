@@ -1076,3 +1076,46 @@ detector, prompts, thresholds or gates.
    flag, requiring bitwise identity. If it differs again, fall back to 1 or 3.
 3. **Drop the recomputation.** Use the frozen NPZ, verified by its SHA-256
    alone.
+
+---
+
+# A5 (2026-11-12): embedding integrity gate tolerance (post-registration change to a technical gate)
+
+**Status.** A **post-registration** change to one technical integrity gate.
+- **When it was made:** after observing the A4 embedding difference
+  (max |diff| 8.94 × 10⁻⁸), and **before any DEV inference or detection
+  outcome existed**.
+- **Who approved it:** the owner, choosing option 1 of the A4 stop.
+- **What it does not change:** detection thresholds, prompts, datasets,
+  taxonomy, split, scoring rules, H0–H5, DEV stopping rules and production
+  behaviour are all untouched. It is not evidence about recognition accuracy.
+
+**Old rule (A4.1 (2)).** The recomputed embeddings had to be byte- or
+array-identical to the frozen preflight NPZ.
+
+**New rule (`x4_stages.embedding_check`).** All of:
+1. **Frozen NPZ:** it keeps its pinned SHA-256 `86b9364b…`.
+2. **Assets:** the model (`48f24206…`) and text-encoder (`35d7f213…`)
+   files match their pinned SHA-256.
+3. **Prompts:** both files hold exactly the 96 frozen prompt names, in order,
+   with model tag `yoloe-26s`.
+4. **Arrays:** both are float32 with shape (1, 96, 512), and all values are
+   finite.
+5. **Tolerance:** elementwise max |diff| ≤ **1 × 10⁻⁶** absolute, rtol = 0.
+6. **Record:** the actual max |diff| and minimum cosine are always recorded.
+
+**Inference uses only the ORIGINAL frozen preflight NPZ.** It is copied to
+`prompts-frozen.npz` and re-hashed. The recomputed embeddings are never
+substituted. The recomputation is **not** described as bitwise reproducible;
+`embed.json` records `bitwise_identical` and `byte_identical_file`
+explicitly.
+
+**Safety verification.**
+
+| Check | Status |
+|---|---|
+| Synthetic tests | Accepted rounding difference; difference above tolerance; absolute rather than relative tolerance; altered prompt order; altered prompt text and model tag; altered asset hash; tampered frozen NPZ; NaN and Inf; shape and dtype mismatches; the stage installing the original NPZ |
+| Routing test (end to end) | `x4-run full <stage>` builds a child command for exactly that X4 stage in `.venv-x4` with the remaining-time limit, and the child routes to exactly that stage. E3 and X2a are mocked to fail if reached |
+| Tests in the pinned `.venv-x4` | X4 and X2a 100 tests pass; also under the system Python |
+| Full repository suite | only the usual 49 missing-module errors |
+| D1 record | preserved unchanged |
