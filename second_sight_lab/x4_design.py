@@ -25,7 +25,8 @@ CANDIDATE = {
     "url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yoloe-26s-seg.pt",
     "bytes": 31072171,                 # Content-Length, HEAD 2026-11-11
     "last_modified": "2026-04-16T07:47:57Z",  # replaced in place after the v8.4.0 release date
-    "sha256": None,                    # to be pinned from the GitHub release digest at approval
+    "sha256": "48f24206bc8680d60cbbfa296b0140da849669b9515058b72f5a945142df0654",
+    "sha256_source": "official ultralytics/assets v8.4.0 release metadata (api.github.com/repos/ultralytics/assets/releases/tags/v8.4.0), verified by the owner 2026-11-12; size 31,072,171 B matches the HEAD observation",
     "licence": "AGPL-3.0 (Ultralytics distribution; same as the runtime)",
     "mode": "text prompts (set_classes); prompt-free and visual prompts not used",
     "imgsz": 640, "precision": "FP32", "device": "cpu",
@@ -37,7 +38,7 @@ TEXT_ENCODER = {
     "bytes": 253794476,
     "last_modified": "2026-01-13T18:13:38Z",
     "sha256": "35d7f213e4d75f38514e4656ad3cb91158bd33e3805d8ac349f23b186f66982f",
-    "sha256_source": "official ultralytics/assets v8.4.0 release digest, supplied by the owner 2026-11-12; not independently re-read (release metadata is refused to this session)",
+    "sha256_source": "official ultralytics/assets v8.4.0 release metadata, verified by the owner 2026-11-12 (twice); not independently re-read (release metadata is refused to this session)",
     "use": "once, in the embed stage, to compute and freeze prompt embeddings; never at inference",
 }
 TOKENIZER = {

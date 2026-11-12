@@ -48,7 +48,9 @@ class DesignTests(unittest.TestCase):
         self.assertEqual(d.THRESHOLD_GRID[-1], 0.95)
         self.assertEqual(len(d.THRESHOLD_GRID), 91)
         self.assertLess(d.ABSTAIN_MIN_SCORE, d.B0_NAME_THRESHOLD)
-        self.assertIsNone(d.CANDIDATE["sha256"])     # pinned only at approval
+        self.assertEqual(d.CANDIDATE["sha256"], "48f24206bc8680d60cbbfa296b0140da849669b9515058b72f5a945142df0654")
+        self.assertEqual(d.TEXT_ENCODER["sha256"], "35d7f213e4d75f38514e4656ad3cb91158bd33e3805d8ac349f23b186f66982f")
+        self.assertEqual((d.CANDIDATE["bytes"], d.TEXT_ENCODER["bytes"]), (31072171, 253794476))
         self.assertEqual(d.LIVE_MAX_DET, 10)
 
 

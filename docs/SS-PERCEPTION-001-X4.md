@@ -785,3 +785,68 @@ Additional repository access was not requested, per the approval.
 
 The file's SHA-256 is then checked on download, and any mismatch stops the
 run.
+
+---
+
+# A3 (2026-11-12): preflight unblocked; pins, retrieval change and an incident
+
+**Approval.** The owner verified both model digests from the official release
+metadata (`api.github.com/repos/ultralytics/assets/releases/tags/v8.4.0`) and
+re-approved the preflight. Its terms are unchanged: 20 predetermined DEV
+images, CPU only, 30 min, 20% memory floor, ≤ 0.75 GB downloaded. No holdout,
+no threshold tuning, no vocabulary or gate change, no full run.
+
+**Pins (from the owner-verified release metadata).**
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+| `yoloe-26s-seg.pt` | 31,072,171 | `48f24206bc8680d60cbbfa296b0140da849669b9515058b72f5a945142df0654` |
+| `mobileclip2_b.ts` | 253,794,476 | `35d7f213e4d75f38514e4656ad3cb91158bd33e3805d8ac349f23b186f66982f` |
+
+- The sizes equal the 2026-11-11 HEAD observations.
+- The release endpoint is still refused to this session, so the digests rest
+  on the owner's verification, and every file is re-hashed before use.
+- Recorded in `x4_design.py` and in the `requirements-x4.txt` header.
+
+**Retrieval change (no dependency change).**
+- The CPU index links its wheels on `download-r2.pytorch.org`, which is not an
+  approved host.
+- `x4-setup` therefore fetches the two pinned wheels **directly** from
+  `download.pytorch.org`: torch 209,528,982 B, torchvision 1,715,515 B; same
+  files, same pinned SHA-256.
+- It installs from a local wheelhouse with PyPI as the only index.
+- The 39 pins and hashes are unchanged; a test checks that the derived
+  requirements equal them.
+
+**Incident: setup started unintentionally from the test suite.**
+- `test_setup_refuses_without_approval` called the real `x4.stage_setup`, and
+  relied on `PREFLIGHT_APPROVED = False`.
+- After the flag was set in the working tree, the routine test run executed
+  the real setup for about 2 minutes (04:54:30–04:56:30 UTC), before the run
+  was stopped by hand. It:
+  - downloaded both torch wheels from `download.pytorch.org`;
+  - installed the pinned set into `.venv-x4`;
+  - fetched and built the CLIP tar;
+  - downloaded the weights and the encoder;
+  - downloaded 3 of the 20 preflight DEV images.
+- It used only approved hosts, through the hash-checking downloader.
+  **Nothing was loaded or inferred.**
+
+**Independent re-check** (system `sha256sum`, not the project code):
+
+| Fetched | Result |
+|---|---|
+| weights | `48f24206…0654` (matches) |
+| encoder | `35d7f213…982f` (matches) |
+| torch | matches the pin |
+| torchvision | matches the pin |
+| CLIP tar | `1cde5412…8ba2` (matches) |
+| 3 images | each equal to the archived Phase 1 hash |
+| `.venv-x4` | exactly the 39 pinned distributions plus `clip` 1.0 and pip; no unpinned or CUDA package |
+
+- **Network bytes:** about 682 MB, within the 0.75 GB cap. The preflight's
+  remaining downloads are the 17 other DEV images (about 3 MB); verified files
+  are reused, not re-fetched.
+- **Fix:** the refusal tests now force both approval flags off and make any
+  real download or subprocess fail the test.
+- **Holdout:** untouched.

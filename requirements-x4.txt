@@ -21,6 +21,17 @@
 #   1cde5412833e72227f3d6cc672e1b10388feba206b32050c2990dd2739818ba2 (5,488,640 B), AGPL-3.0.
 #
 # Total: 39 wheels, 396776982 B.
+#
+# Retrieval (A3, 2026-11-12): torch and torchvision are fetched directly from download.pytorch.org
+# (same files and SHA-256 as below) into a local wheelhouse; pip then installs with PyPI as its only
+# index. download-r2.pytorch.org is not used.
+#
+# Model files (not pip packages; downloaded and checked by x4-setup, pinned in second_sight_lab/x4_design.py):
+#   yoloe-26s-seg.pt   31,072,171 B   SHA-256 48f24206bc8680d60cbbfa296b0140da849669b9515058b72f5a945142df0654
+#   mobileclip2_b.ts  253,794,476 B   SHA-256 35d7f213e4d75f38514e4656ad3cb91158bd33e3805d8ac349f23b186f66982f
+#   Source: official ultralytics/assets v8.4.0 release metadata
+#   (https://api.github.com/repos/ultralytics/assets/releases/tags/v8.4.0), verified by the owner 2026-11-12;
+#   that endpoint is refused to this session, so the digests are owner-verified and re-checked on every file.
 --index-url https://download.pytorch.org/whl/cpu
 --extra-index-url https://pypi.org/simple
 

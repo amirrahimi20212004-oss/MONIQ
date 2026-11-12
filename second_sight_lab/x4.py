@@ -41,7 +41,7 @@ from .x2a import iou, percentile_ci, rate, resample_weights, xywh_to_xyxy
 from .x2a_taxonomy import EXACT_SYNSET, UNMAPPED, Taxonomy
 
 # ------------------------------------------------------------------ approvals (separate commits)
-PREFLIGHT_APPROVED = False
+PREFLIGHT_APPROVED = True   # 2026-11-12 limited preflight approval (A2/A3): 20 DEV images, 30 min, 0.75 GB, CPU
 FULL_RUN_APPROVED = False
 X4_RULE = {**resources_linux.LINUX_RULE, "min_free_percent": 20}
 LIMITS = {
@@ -70,6 +70,23 @@ FILES = {
                          "sha256": "4f7e2ccb2866ec5041993c9cf2a952bbed69647b115d0f74da7ce8f4bef82f05"},
 }
 COCO_IMAGE_URL = "https://s3.amazonaws.com/images.cocodataset.org/val2017/{name}"
+# The CPU index links its wheels on download-r2.pytorch.org, a host not approved for X4. The two pinned
+# +cpu wheels are fetched directly from download.pytorch.org (same bytes, same pinned SHA-256) and installed
+# from a local wheelhouse; pip's only index is then PyPI.
+DIRECT_WHEELS = {
+    "torch": {"name": "torch-2.15.0+cpu-cp313-cp313-manylinux_2_28_x86_64.whl",
+              "url": "https://download.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl",
+              "bytes": 209528982, "sha256": "0f6f69701b2d38ddc412364dfb92e2e13e74960d33fa3573b4930ced626e81c7"},
+    "torchvision": {"name": "torchvision-0.29.2+cpu-py3-none-manylinux_2_28_x86_64.whl",
+                    "url": "https://download.pytorch.org/whl/cpu/torchvision-0.29.2%2Bcpu-py3-none-manylinux_2_28_x86_64.whl",
+                    "bytes": 1715515, "sha256": "87631236a47be98ab21301e8cb4fc1cbb9325fe0aa7a022e18d2f894087b68c3"},
+}
+PYPI_INDEX = "https://pypi.org/simple"
+
+
+def pypi_only_requirements(text: str) -> str:
+    """The pinned requirements with every index option removed (the index is given on the command line)."""
+    return "\n".join(l for l in text.splitlines() if not l.strip().startswith(("--index-url", "--extra-index-url"))) + "\n"
 BANNED_DISTRIBUTIONS = re.compile(r"nvidia|cuda|cudnn|nccl|triton|cupy", re.I)
 PREFLIGHT_IMAGES = 20
 PREFLIGHT_SALT = "ss-perception-001-x4-preflight-v1"
@@ -704,8 +721,20 @@ def stage_setup(kind: str, budget_bytes: Optional[int] = None) -> dict:
     if not py.exists():
         subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True)
     pip = [str(py), "-m", "pip", "install", "--no-cache-dir", "--no-input", "--disable-pip-version-check"]
-    subprocess.run(pip + ["--require-hashes", "--no-deps", "--only-binary=:all:", "-r", str(REQUIREMENTS)], check=True)
-    budget.take(sum(int(x) for x in re.findall(r"# (\d+) B, uploaded", REQUIREMENTS.read_text())))
+    pins = parse_requirements()
+    house = CACHE_DIR / "wheelhouse"
+    for key, spec in DIRECT_WHEELS.items():
+        if pins[key] != (spec["name"].split("-")[1], spec["sha256"]):
+            raise ScoringError(f"{key}: direct wheel differs from requirements-x4.txt")
+        log[f"wheel_{key}"] = download(spec["url"], house / spec["name"], spec, budget)
+    reqs = CACHE_DIR / "requirements-x4-pypi-only.txt"
+    reqs.write_text(pypi_only_requirements(REQUIREMENTS.read_text()))
+    if parse_requirements(reqs) != pins:
+        raise ScoringError("derived requirements differ from requirements-x4.txt")
+    subprocess.run(pip + ["--require-hashes", "--no-deps", "--only-binary=:all:", "--index-url", PYPI_INDEX,
+                          "--find-links", str(house), "-r", str(reqs)], check=True)
+    direct = sum(s["bytes"] for s in DIRECT_WHEELS.values())
+    budget.take(sum(int(x) for x in re.findall(r"# (\d+) B, uploaded", REQUIREMENTS.read_text())) - direct)
     src = CACHE_DIR / "clip-src"
     tar = CACHE_DIR / FILES["clip_source"]["name"]
     if not tar.is_file():

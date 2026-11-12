@@ -6,8 +6,10 @@ import json
 import socket
 import sys
 import tempfile
+import re
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 
@@ -284,7 +286,8 @@ class GuardTests(unittest.TestCase):
         self.assertEqual((len(kept), n), (1, 2))
 
     def test_stages_refuse_without_approval(self):
-        with self.assertRaises(ScoringError):
+        with mock.patch.object(x4, "PREFLIGHT_APPROVED", False), mock.patch.object(x4, "FULL_RUN_APPROVED", False), \
+                self.assertRaises(ScoringError):
             x4.require_approval("preflight")
         with self.assertRaises(ScoringError):
             x4.require_approval("full")
@@ -329,12 +332,42 @@ class SetupTests(unittest.TestCase):
                 x4.download(src.as_uri(), Path(tmp) / "d.bin", {**spec, "sha256": None}, x4.DownloadBudget(10_000))
 
     def test_setup_refuses_without_approval(self):
-        with self.assertRaises(ScoringError):
-            x4.stage_setup("preflight")
-        with self.assertRaises(ScoringError):
-            x4.stage_setup("full")
+        # The flags are forced off: this test must never reach a real install or download (A3 incident).
+        with mock.patch.object(x4, "PREFLIGHT_APPROVED", False), mock.patch.object(x4, "FULL_RUN_APPROVED", False), \
+                mock.patch.object(x4, "download", side_effect=AssertionError("real download reached")), \
+                mock.patch.object(x4.subprocess, "run", side_effect=AssertionError("real subprocess reached")):
+            with self.assertRaises(ScoringError):
+                x4.stage_setup("preflight")
+            with self.assertRaises(ScoringError):
+                x4.stage_setup("full")
 
     def test_archived_image_hashes(self):
         h = x4.archived_image_hashes()
         self.assertEqual(len(h), 5000)
         self.assertEqual(h["000000000139.jpg"], "ffe0f0cec3b2e27aab1967229cdf0a0d7751dcdd5800322f0b8ac0dffb3b8a8d")
+
+
+class DirectWheelTests(unittest.TestCase):
+    def test_direct_wheels_match_the_pins_and_host(self):
+        pins = x4.parse_requirements()
+        for key, spec in x4.DIRECT_WHEELS.items():
+            self.assertEqual(pins[key], (spec["name"].split("-")[1], spec["sha256"]))
+            self.assertTrue(spec["url"].startswith("https://download.pytorch.org/"))
+            self.assertNotIn("download-r2", spec["url"])
+
+    def test_pypi_only_requirements_keep_every_pin(self):
+        text = x4.REQUIREMENTS.read_text()
+        derived = x4.pypi_only_requirements(text)
+        self.assertNotIn("--index-url", derived)
+        self.assertNotIn("--extra-index-url", derived)
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "r.txt"
+            p.write_text(derived)
+            self.assertEqual(x4.parse_requirements(p), x4.parse_requirements())
+            self.assertEqual(len(x4.parse_requirements(p)), 39)
+
+    def test_preflight_budget_fits(self):
+        wheels = sum(int(x) for x in re.findall(r"# (\d+) B, uploaded", x4.REQUIREMENTS.read_text()))
+        total = wheels + x4.FILES["clip_source"]["bytes"] + x4.FILES["weights"]["bytes"] + x4.FILES["encoder"]["bytes"] \
+            + 20 * 400_000      # 20 COCO images, generous upper bound per image
+        self.assertLess(total, x4.LIMITS["preflight"]["download_bytes"])
