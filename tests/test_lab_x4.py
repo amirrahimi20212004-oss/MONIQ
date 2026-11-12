@@ -287,12 +287,14 @@ class GuardTests(unittest.TestCase):
 
     def test_stages_refuse_without_approval(self):
         with mock.patch.object(x4, "PREFLIGHT_APPROVED", False), mock.patch.object(x4, "FULL_RUN_APPROVED", False), \
-                self.assertRaises(ScoringError):
-            x4.require_approval("preflight")
-        with self.assertRaises(ScoringError):
-            x4.require_approval("full")
-        with self.assertRaises(ScoringError):
-            x4.require_supervised()
+                mock.patch.dict(x4.os.environ, {}, clear=False):
+            x4.os.environ.pop(x4.SUPERVISOR_ENV, None)
+            with self.assertRaises(ScoringError):
+                x4.require_approval("preflight")
+            with self.assertRaises(ScoringError):
+                x4.require_approval("full")
+            with self.assertRaises(ScoringError):
+                x4.require_supervised()
 
     def test_supervisor_time_limit(self):
         sample = {"platform": "linux", "swap_used_mb": 0.0, "free_percent": 60, "ollama_rss_mb": 0.0,

@@ -42,7 +42,8 @@ from .x2a_taxonomy import EXACT_SYNSET, UNMAPPED, Taxonomy
 
 # ------------------------------------------------------------------ approvals (separate commits)
 PREFLIGHT_APPROVED = True   # 2026-11-12 limited preflight approval (A2/A3): 20 DEV images, 30 min, 0.75 GB, CPU
-FULL_RUN_APPROVED = False
+FULL_RUN_APPROVED = True   # 2026-11-12 full-evaluation conditional approval (A4): one DEV-then-HOLDOUT run
+SETUP_CONFIRM_ENV = "SS_X4_SETUP_CONFIRM"   # set only by the x4-setup CLI command (A3 regression guard)
 X4_RULE = {**resources_linux.LINUX_RULE, "min_free_percent": 20}
 LIMITS = {
     "preflight": {"time_s": 1800, "download_bytes": 750_000_000, "disk_bytes": 2_500_000_000},
@@ -589,9 +590,11 @@ def supervise(command: list[str], *, label: str, kind: str, results_dir: Path = 
               interval: float = SAMPLE_INTERVAL_S, sample: Optional[Callable] = None,
               ready: Optional[Callable] = None, time_limit_s: Optional[float] = None) -> tuple[Path, dict]:
     """Run a stage as a child under X4_RULE with a hard wall-time limit (the X2a supervisor pattern)."""
-    from .x1 import memory_sample
-    sample = sample or memory_sample
-    state = (ready or (lambda: resources_linux.readiness(lambda: memory_sample(None))))()
+    if sample is None or ready is None:
+        from .x1 import memory_sample      # x1 pulls in the tracker stack (ultralytics, torch): real runs only
+        sample = sample or memory_sample
+        ready = ready or (lambda: resources_linux.readiness(lambda: memory_sample(None)))
+    state = ready()
     if not state["ready"]:
         raise ScoringError("cannot establish X4 resource monitoring: " + "; ".join(state["problems"]))
     limit = time_limit_s if time_limit_s is not None else LIMITS[kind]["time_s"]
@@ -714,6 +717,8 @@ def stage_setup(kind: str, budget_bytes: Optional[int] = None) -> dict:
     kind="full": also the COCO val2017 zip (Phase 1 source), extracted and per-image verified.
     """
     require_approval(kind)
+    if os.environ.get(SETUP_CONFIRM_ENV) != "1":
+        raise ScoringError("x4 setup runs only from the x4-setup command (A3 regression guard)")
     budget = DownloadBudget(budget_bytes or LIMITS[kind]["download_bytes"])
     venv = PROJECT_DIR / ".venv-x4"
     py = venv / "bin" / "python"

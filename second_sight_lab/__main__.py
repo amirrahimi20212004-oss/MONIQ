@@ -83,10 +83,15 @@ def main(argv=None) -> int:
     x4s.add_argument("kind", choices=("preflight", "full"))
     x4r = sub.add_parser("x4-run", help="SS-PERCEPTION-001 X4: run an X4 stage under the X4 rule (runs .venv-x4)")
     x4r.add_argument("kind", choices=("preflight", "full"))
-    x4r.add_argument("stage", choices=("x4-preflight",))
+    x4r.add_argument("stage", choices=("x4-preflight", "x4-fetch", "x4-embed", "x4-infer", "x4-calibrate", "x4-score"))
+    x4r.add_argument("stage_args", nargs="*", help="dev | holdout (fetch, infer); an infer run (calibrate, score)")
     x4r.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
     x4p = sub.add_parser("x4-preflight", help="SS-PERCEPTION-001 X4: technical preflight on 20 DEV images (supervised only)")
     x4p.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
+    for name in ("x4-fetch", "x4-embed", "x4-infer", "x4-calibrate", "x4-score"):
+        xp = sub.add_parser(name, help=f"SS-PERCEPTION-001 X4 full evaluation: {name} (supervised only)")
+        xp.add_argument("stage_args", nargs="*")
+        xp.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
     args = parser.parse_args(argv)
 
     try:
@@ -167,12 +172,20 @@ def main(argv=None) -> int:
             print(f"Run complete: {path}")
             print(json.dumps(verify_run(path)))
         elif args.command == "x4-setup":
+            import os
             from . import x4
+            os.environ[x4.SETUP_CONFIRM_ENV] = "1"
             print(json.dumps(x4.stage_setup(args.kind), indent=1, default=str))
         elif args.command == "x4-run":
             from . import x4
-            command = [str(x4.PROJECT_DIR / ".venv-x4" / "bin" / "python"), "-m", "second_sight_lab", args.stage]
-            path, summary = x4.supervise(command, label=args.stage, kind=args.kind, results_dir=args.results_dir)
+            command = [str(x4.PROJECT_DIR / ".venv-x4" / "bin" / "python"), "-m", "second_sight_lab", args.stage,
+                       *args.stage_args]
+            limit = None
+            if args.kind == "full":
+                from . import x4_stages
+                limit = x4_stages.remaining_time_s(args.results_dir)
+            path, summary = x4.supervise(command, label=args.stage, kind=args.kind, results_dir=args.results_dir,
+                                         time_limit_s=limit)
             print(f"Supervisor run: {path}")
             print(json.dumps({k: summary[k] for k in ("exit_code", "aborted", "abort_reason", "child_run",
                                                       "duration_s", "min_free_percent", "max_child_peak_rss_mb")}))
@@ -183,7 +196,21 @@ def main(argv=None) -> int:
             path = x4.stage_preflight(results_dir=args.results_dir)
             print(f"Run complete: {path}")
             print(json.dumps(verify_run(path)))
-        elif args.command == "ss005-e3":
+        elif args.command in ("x4-fetch", "x4-embed", "x4-infer", "x4-calibrate", "x4-score"):
+            from . import x4_stages as xs
+            a = args.stage_args
+            if args.command == "x4-fetch":
+                path = xs.stage_fetch(a[0], results_dir=args.results_dir)
+            elif args.command == "x4-embed":
+                path = xs.stage_embed(results_dir=args.results_dir)
+            elif args.command == "x4-infer":
+                path = xs.stage_infer(a[0], results_dir=args.results_dir)
+            elif args.command == "x4-calibrate":
+                path = xs.stage_calibrate(Path(a[0]), results_dir=args.results_dir)
+            else:
+                path = xs.stage_score(Path(a[0]), results_dir=args.results_dir)
+            print(f"Run complete: {path}")
+            print(json.dumps(verify_run(path)))
             from . import ss005_e3
             path = ss005_e3.stage_e3(results_dir=args.results_dir)
             print(f"Run complete: {path}")

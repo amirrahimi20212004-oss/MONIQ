@@ -896,3 +896,107 @@ estimate and far from the memory floor.
 
 **Holdout:** untouched. **Full run:** not started; `FULL_RUN_APPROVED`
 stays `False`.
+
+---
+
+# A4 (2026-11-12): full-evaluation procedure (written before any DEV or HOLDOUT output)
+
+**Approval.** The owner approved finishing the lab and one controlled full
+evaluation, with these limits:
+- DEV first, then a single HOLDOUT evaluation, only if DEV qualifies;
+- cumulative X4 downloads ≤ 2.0 GB, including what was already fetched;
+- ≤ 120 min of execution;
+- CPU only, 20% memory floor;
+- no tuning on HOLDOUT, and no change to the model, prompts, thresholds,
+  taxonomy, split or gates.
+
+**Unchanged.**
+- The rule code in `x4.py` (statuses through `gates`) is byte-identical to
+  `dc55f8f`.
+- The 96 prompts, the X2a taxonomy, the split (DEV `e104ad64…`, HOLDOUT
+  `8847130f…`) and gates H0–H5 (A1.5, A1.6, A1.9) are unchanged.
+- `x4_design.py` differs from `b94dc11` only by the two model digest pins
+  (A3).
+
+## A4.1 Procedural changes (no rule change)
+
+**1. Images are fetched individually, DEV first.** This replaces the A1 plan
+to download the 815.6 MB val2017 zip.
+- Each image comes from the Phase 1 S3 source and is checked against the
+  archived per-image SHA-256.
+- Only the 4,809 covered images are needed. That is the minimum download, and
+  it means HOLDOUT images are not even downloaded unless DEV qualifies.
+
+**2. The prompt embeddings are reused, not regenerated.**
+- `x4-embed` recomputes the 96 embeddings offline.
+- They must equal the frozen A3 preflight NPZ (`86b9364b…`): byte-identical,
+  or array-identical. Otherwise the run stops.
+- The frozen NPZ is then the only one used.
+
+**3. Inference is resumable and chunked.**
+- Chunks of 100 images, each with its SHA-256 in a progress ledger.
+- A rerun reuses only chunks whose image list and hash still match.
+- Every scoring stage re-hashes every chunk, and checks that every image
+  belongs to the stated split.
+
+**4. Ledgers.**
+- **Time:** the cumulative wall time of all full-kind supervised stages
+  (fetch, embed, infer, calibrate, score) is capped at 7,200 s. Each stage's
+  hard limit is the remaining time.
+- **Downloads:** the cumulative cap of 2.0 GB counts everything X4 fetched
+  before, at 690,357,330 B: wheels, model files, 20 images, and an upper bound
+  for the CLIP git fetch.
+- **Disk:** free disk is checked before each fetch.
+
+**5. Holdout seal.**
+- **The calibration record.** `x4-calibrate` writes its results, and the
+  calibration record `research_evidence/ss-perception-001-x4/calibration-v1.json`
+  (thresholds, target, futility, qualifies, run hash) must be **committed**
+  before any HOLDOUT stage.
+- **Refusals.** `x4-fetch holdout`, `x4-infer holdout` and `x4-score` refuse
+  unless that file is tracked and unmodified in Git, matches its calibration
+  run, and records `qualifies: true`.
+- **Access log.** Every HOLDOUT read is logged (`AccessLog`, purpose
+  `holdout_final`). The scoring access uses the fixed decision id
+  `SS-PERCEPTION-001-X4-holdout-v1`, so scoring can happen **once**.
+- **H0 additionally fails if** the HOLDOUT inference started before the
+  calibration commit, or any HOLDOUT access predates it.
+
+**6. A3 regression guard.**
+- `x4-setup` runs only when the `x4-setup` command itself sets a confirmation
+  variable.
+- No test sets it. Tests replace every download, subprocess (other than
+  read-only git), model load, embedding and inference call with a failing
+  mock.
+- A test shows the supervisor imports no model code.
+
+**7. Calibration fast path.**
+- The 91-threshold DEV sweep uses an exact equivalent of summing the frozen
+  `x4.image_counts` over images at each threshold.
+- A randomised synthetic test shows equality at every threshold tested.
+- The thresholds, the DEV results and every HOLDOUT figure use the frozen
+  functions directly.
+
+## A4.2 Known limitations (restated before outputs)
+
+- **The benchmark is not independent.** LVIS minival is a public benchmark on
+  which YOLOE's authors published zero-shot results. Checkpoint selection on
+  it is possible, so E1's results may be optimistic. The holdout is protected
+  inside this study, not externally unseen (A1.4).
+- **LVIS is incomplete.** Unannotated objects are never counted as errors.
+  Unresolved detections are reported separately, count against the
+  verified-correct share, and bound the "possible wrong" rate (A1.5).
+- **Unknown objects are reported, not penalised.** Abstentions ("an object",
+  no name) are not named and are never scored as wrong labels.
+- **Scope.** COCO photographs, not the Second Sight camera. Per-frame, with no
+  tracker or speech. No navigation or safety claim.
+
+## A4.3 Lab and tests
+
+- `second_sight_lab/x4_stages.py`: fetch, embed, infer, calibrate, score, the
+  ledgers and the seal.
+- CLI: `x4-run full <stage> [args]`.
+- `tests/test_lab_x4_stages.py`: 14 synthetic tests.
+- **X4 and X2a tests:** 86 pass under the system Python and under `.venv-x4`.
+- **Full suite:** the same 49 missing-module errors as before, and no
+  failures.
