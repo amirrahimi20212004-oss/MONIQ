@@ -1119,3 +1119,96 @@ explicitly.
 | Tests in the pinned `.venv-x4` | X4 and X2a 100 tests pass; also under the system Python |
 | Full repository suite | only the usual 49 missing-module errors |
 | D1 record | preserved unchanged |
+
+## A5 run log: DEV evaluation — STOPPED by the pre-registered DEV futility rule (HOLDOUT sealed)
+
+**Outcome: NOT PROMISING at DEV.**
+- Pre-registered futility rule 3 (section 9 and A1) applied: **no `t_U`**.
+- The calibration record is committed with `qualifies: false`.
+- Every HOLDOUT stage now refuses. No HOLDOUT image was downloaded, read or
+  inferred, and the access log holds only the DEV tuning access.
+- This is a DEV development result on public COCO photographs. It is not
+  evidence about recognition in real use, and it is not a HOLDOUT result.
+
+| Stage | Run | Time | Peak RSS | Min free | Result |
+|---|---|---|---|---|---|
+| x4-fetch dev | `…131020866810Z-x4-fetch-a066580a` | 58.1 s | 1,273 MB | 89% | 1,225 images, 199,483,346 B, hashes match (D1: exit 1 from the E3 fall-through after completion) |
+| x4-embed (A4 rule) | `…131240436014Z-x4-embed-0db7d8e8` | 21.0 s | 815 MB | 91% | stopped: not bitwise equal (A4 run log part 2) |
+| x4-embed (A5 rule) | `…133451763840Z-x4-embed-59662e6b` | 13.0 s | 815 MB | 91% | **pass**: max \|diff\| 8.94 × 10⁻⁸ ≤ 1 × 10⁻⁶; min cosine 0.99999999999997; not bitwise identical; original frozen NPZ `86b9364b…` installed |
+| x4-infer dev | `…133526150774Z-x4-infer-31ea7eba` | 328.4 s | **2,524 MB** | **78%** | 1,245 images in 13 hash-ledgered chunks, head `YOLOESegment26`, median 0.223 s per image, 6 inverted or non-finite boxes dropped and counted |
+| x4-calibrate | `…134057038376Z-x4-calibrate-a9b05134` | 8.0 s | 1,417 MB | 83% | `t_F` 0.79, **`t_U` none**, futility NOT PROMISING |
+
+All runs are verified and authoritative, from commit `76b2386`.
+
+**Totals.**
+
+| Item | Used | Cap |
+|---|---|---|
+| Time (full-run ledger) | 428.5 s | 7,200 s |
+| Downloads (cumulative X4) | 889,840,676 B | 2.0 GB |
+| Disk | about 2.23 GB | — |
+| Memory floor | never approached | 20% |
+
+**Calibration** (DEV, the A1 verified-correct share).
+
+- **Target P\*** = YOLO11n's DEV verified-correct share: **38.62%** (1,281
+  verified correct of 3,317 non-ambiguous named claims).
+- **`t_F` = 0.79**, the lowest threshold where E1's familiar-prompt verified
+  share reaches P\* (38.88%).
+- **`t_U`: none.** At no grid threshold with ≥ 30 resolved
+  unfamiliar-prompt detections did E1's unfamiliar verified share reach
+  38.62%.
+  - Best eligible value: 26.5% at 0.67 (31 resolved).
+  - At 0.79 it was 27/70 = 38.57% with only 27 resolved (below the 30
+    minimum).
+  - `u_calibratable` was true, so this is NOT PROMISING, not INCONCLUSIVE.
+
+**DEV results** (descriptive; no HOLDOUT gate is evaluated).
+
+| DEV, 1,245 images | YOLO11n (B0) | YOLOE-26S (E1) at `t_F` 0.79, `t_U` none |
+|---|---|---|
+| Named claims | 3,473 | 2,141 |
+| Familiar-object recall (5,337 objects) | **24.5%** | **15.1%** |
+| Unfamiliar-object recall (482 objects) | 0% (cannot name them) | **0%** (unfamiliar prompts never named: no `t_U`) |
+| Verified-correct share | 38.6% | 38.9% |
+| Resolved precision C ÷ (C + W + F + L) | 93.9% | 96.5% |
+| Resolved share of named claims | 39.3% | 38.5% |
+| Confirmed wrong (W + F) | 24 | 9 |
+| Possible wrong (+ unresolved) | 1,976 | 1,230 |
+| Unresolved (annotation incompleteness) | 1,952 | 1,221 |
+| Ambiguous | 156 | 96 |
+
+**E1 unfamiliar-prompt behaviour on DEV** (unscored descriptive curve; the
+naming threshold applied to both kinds).
+
+| Threshold | Unfamiliar verified share | Resolved | Unfamiliar recall |
+|---|---|---|---|
+| 0.25 | 20.1% | 65 | 13.1% |
+| 0.45 | 22.5% | 45 | 9.3% |
+| 0.55 | 23.0% | 37 | 7.7% |
+| 0.79 | 38.6% | 27 | 5.6% |
+
+**Reading** (development evidence only).
+- **Unfamiliar items.** E1 does locate and name some of them (13% recall at
+  0.25), but its unfamiliar names are verified correct far less often than
+  YOLO11n's names. At YOLO11n's reliability level, they cannot be announced.
+- **Familiar objects.** Matching YOLO11n's verified share needed a 0.79
+  threshold, which lowered familiar recall from 24.5% to 15.1%. H2 was not
+  evaluated, because DEV stopped first.
+- **More correctly recognised objects, at equal reliability: not
+  demonstrated on DEV.**
+- **Annotation incompleteness dominates.** About 61% of named claims in both
+  arms are unresolved, as X2a found.
+
+**Seal check.**
+- `calibration-v1.json` records the run hash
+  `2bda18ce1de7974bb25e65bf9f2be7a901dea721c3312f5477ab640b1470323a`.
+- After commit, `x4_stages.calibration_record()` refuses with "DEV did not
+  qualify", so `x4-fetch holdout`, `x4-infer holdout` and `x4-score` cannot
+  run.
+
+**Evidence.** `research_evidence/ss-perception-001-x4/dev-v1/` (tar.xz
+4,538,468 B, SHA-256 `470c6fe2ecad5568d30c3ed9cd9c4b14b6a657f2f42dc17089249cdb724b7b0f`,
+41 files). It holds every full-run directory (including the failed embed and
+the D1 fetch), the access log, the 13 DEV cache chunks, and the frozen and
+recomputed embedding NPZ files.

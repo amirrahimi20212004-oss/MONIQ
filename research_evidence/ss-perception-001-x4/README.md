@@ -15,3 +15,12 @@ cd research_evidence/ss-perception-001-x4/preflight-v1 && sha256sum -c --ignore-
 ```
 
 The uncompressed `.tar` is not committed.
+
+`dev-v1/`: the A4/A5 DEV evaluation. It holds the fetch, both embed attempts,
+DEV inference and calibration run directories, the access log (DEV only), the
+13 hash-ledgered DEV cache chunks (public COCO images only; no imagery), and
+the frozen and recomputed prompt NPZ files. tar.xz SHA-256
+`470c6fe2ecad5568d30c3ed9cd9c4b14b6a657f2f42dc17089249cdb724b7b0f`.
+
+`calibration-v1.json`: the committed DEV calibration record (`qualifies:
+false`; the HOLDOUT stays sealed).

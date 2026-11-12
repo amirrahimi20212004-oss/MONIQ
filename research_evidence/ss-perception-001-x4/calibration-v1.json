@@ -1,0 +1,14 @@
+{
+ "calibration_run": "20261112T134057038376Z-x4-calibrate-a9b05134",
+ "calibration_sha256": "2bda18ce1de7974bb25e65bf9f2be7a901dea721c3312f5477ab640b1470323a",
+ "futility": "NOT PROMISING: DEV unfamiliar recall at t_U < 5% (or no t_U)",
+ "prompt_npz_sha256": "86b9364b716d77a6b0cf63fd0cc61d7828f5749a07185b2a160e9001ac4f415f",
+ "qualifies": false,
+ "split_digests": {
+  "dev": "e104ad644ae478f2a65f26d762d264668f5f22f87208896d4c877450ab96a5d3",
+  "holdout": "8847130fcb7cc86bc2001d5713d2d0197a2581e4193356eb4f95b6142ce09624"
+ },
+ "t_F": 0.79,
+ "t_U": null,
+ "target": 0.3861923424781429
+}
