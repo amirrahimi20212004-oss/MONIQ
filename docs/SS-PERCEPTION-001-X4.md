@@ -1000,3 +1000,29 @@ to download the 815.6 MB val2017 zip.
 - **X4 and X2a tests:** 86 pass under the system Python and under `.venv-x4`.
 - **Full suite:** the same 49 missing-module errors as before, and no
   failures.
+
+## A4 run log, part 1: deviation D1 (CLI fall-through into E3; E3 did not run)
+
+**What happened.**
+- The A4 CLI edit replaced, instead of preceding, the
+  `elif args.command == "ss005-e3":` line. E3's stage call therefore became
+  the tail of the X4 stage branch.
+- The first full-run stage, `x4-fetch dev` (supervisor
+  `20261112T131014799262Z-x4-supervisor-bb99df5d`, 58.1 s), completed and
+  finalised its run (`20261112T131020866810Z-x4-fetch-a066580a`, verified,
+  authoritative). The CLI then called `ss005_e3.stage_e3`.
+- **E3's own gate refused immediately** ("has not been approved, so E3 will
+  not run"), and the stage exited with code 1.
+
+**E3 did not run.** It created no run directory, access-log entry or cache.
+`LINUX_AMENDMENT_APPROVED` stays `False` and was not modified.
+
+**Fix** (commit after this note).
+- The `elif` line is restored.
+- A new dispatch test checks that every X4 command calls exactly one stage
+  and never E3, and that `ss005-e3` still reaches only its own gate.
+- The fetch run is kept. It is complete and verified:
+  - 1,225 images fetched, 199,483,346 B, each matching the archived hash;
+  - all 1,245 DEV images present;
+  - cumulative X4 downloads 889,840,676 B;
+  - 58.1 s counted in the time ledger.

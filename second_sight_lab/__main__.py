@@ -1,4 +1,4 @@
-"""CLI: python -m second_sight_lab {run,verify,cache-check,register,coco-*,ss004-cache,ss004-e1,ss004-e2,ss005-e3,x1-run,x1-gate,x1-verify,x3-infer,x3-evaluate,x3-per-class,x2a-run,x2a-score,x4-setup,x4-run,x4-preflight}"""
+"""CLI: python -m second_sight_lab {run,verify,cache-check,register,coco-*,ss004-cache,ss004-e1,ss004-e2,ss005-e3,x1-run,x1-gate,x1-verify,x3-infer,x3-evaluate,x3-per-class,x2a-run,x2a-score,x4-setup,x4-run,x4-preflight,x4-fetch,x4-embed,x4-infer,x4-calibrate,x4-score}"""
 
 from __future__ import annotations
 
@@ -211,6 +211,7 @@ def main(argv=None) -> int:
                 path = xs.stage_score(Path(a[0]), results_dir=args.results_dir)
             print(f"Run complete: {path}")
             print(json.dumps(verify_run(path)))
+        elif args.command == "ss005-e3":
             from . import ss005_e3
             path = ss005_e3.stage_e3(results_dir=args.results_dir)
             print(f"Run complete: {path}")

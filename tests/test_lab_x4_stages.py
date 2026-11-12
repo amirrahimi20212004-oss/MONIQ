@@ -292,3 +292,30 @@ class MiscTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DispatchTests(unittest.TestCase):
+    """A4 deviation: a lost `elif` made every X4 stage fall through into E3's stage (E3's gate refused)."""
+
+    def test_each_x4_command_calls_exactly_one_stage_and_never_e3(self):
+        from second_sight_lab import __main__ as cli, ss005_e3
+        stages = {"x4-fetch": "stage_fetch", "x4-embed": "stage_embed", "x4-infer": "stage_infer",
+                  "x4-calibrate": "stage_calibrate", "x4-score": "stage_score"}
+        with tempfile.TemporaryDirectory() as tmp, Forbidden(), \
+                mock.patch.object(ss005_e3, "stage_e3", side_effect=AssertionError("E3 reached")) as e3, \
+                mock.patch.object(cli, "verify_run", return_value={}):
+            for cmd, fn in stages.items():
+                mocks = {name: mock.MagicMock(return_value=Path(tmp)) for name in stages.values()}
+                with mock.patch.multiple(xs, **mocks):
+                    args = [cmd] + (["dev"] if cmd in ("x4-fetch", "x4-infer") else [] if cmd == "x4-embed" else ["r"])
+                    self.assertEqual(cli.main(args + ["--results-dir", tmp]), 0, cmd)
+                    for name, m in mocks.items():
+                        self.assertEqual(m.call_count, 1 if name == fn else 0, f"{cmd} -> {name}")
+            e3.assert_not_called()
+
+    def test_e3_command_still_reaches_only_its_own_gate(self):
+        from second_sight_lab import __main__ as cli, ss005_e3
+        with mock.patch.object(ss005_e3, "stage_e3", side_effect=ScoringError("gate")) as e3:
+            self.assertEqual(cli.main(["ss005-e3"]), 1)
+            e3.assert_called_once()
+        self.assertFalse(ss005_e3.LINUX_AMENDMENT_APPROVED)      # E3's gate is untouched
