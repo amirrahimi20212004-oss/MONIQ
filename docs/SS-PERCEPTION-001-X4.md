@@ -418,3 +418,320 @@ aborts, PSI and limit strikes.
 
 Until all eight are approved, X4 is a draft. Nothing in it has been
 downloaded or run.
+
+---
+
+# Amendment A1 (2026-11-12): checks before execution (sections 1–11 above are unchanged)
+
+Conditional approval of 2026-11-12 covered:
+- **approved:** preparation, controlled dependency verification, lab
+  implementation and synthetic tests;
+- **not approved:** model or data downloads, the preflight, and the full run.
+
+Nothing was downloaded except package metadata and the small public source
+files listed below. No model weight, text encoder or COCO image was fetched,
+and no inference ran. **Where A1 differs from sections 5–9, A1 governs.**
+
+## A1.1 Prompts and taxonomy (check 1)
+
+- **Audit file.** The full 96-row table is generated from code and the real
+  LVIS category list: `docs/SS-PERCEPTION-001-X4-taxonomy-audit.md`. For
+  every prompt it gives the kind, scoring group, exact LVIS category,
+  ACCEPT set and AMBIGUOUS set.
+- **The 16 unfamiliar prompts.**
+  - SS-003's `coco.NOT_IN_COCO` lists 13 household objects; 9 are
+    measurable.
+  - X2a resolved those 9 to 16 LVIS categories.
+  - X4 makes one prompt per category by a fixed rule.
+  - Scoring is at the item level: "boot" on an annotated shoe is correct.
+- **Item names are not used as prompts**, because "glasses" also means
+  drinking glasses, and COCO already prompts "wine glass" and "cup".
+- **Computed cross-checks:**
+  - no unfamiliar category is ACCEPTed by a COCO class;
+  - 8 unfamiliar-prompt ambiguities are COCO objects (coat→person,
+    medicine→bottle, three plate prompts→bowl, wallet→handbag, clutch bag and
+    wristlet). These are excluded, never counted as wrong;
+  - X2a already makes coat AMBIGUOUS for person.
+
+## A1.2 Integrity and pinning (check 2)
+
+| Item | Pin | Status |
+|---|---|---|
+| ultralytics 8.4.192 and 38 other wheels | SHA-256 in `requirements-x4.txt`, from PyPI and the CPU index, cross-checked against PyPI's JSON API | **pinned** |
+| CLIP tokenizer (ultralytics/CLIP) | commit `7ffa84b3bfa40c42ecc1c77147a855e69cb2dd40`; deterministic `git archive` tar, 5,488,640 B, SHA-256 `1cde5412…8ba2` (reproduced twice); AGPL-3.0; deps ftfy, regex, tqdm, wcwidth (pinned) | **pinned** |
+| COCO val2017 zip | 815,585,330 B, SHA-256 `4f7e2ccb…2f05` (Phase 1 provenance); per-image SHA-256 from the v1 archive | **pinned** |
+| LVIS v1 val | `2bf946b9…63f9` (X2a) | **pinned**, already local |
+| `yoloe-26s-seg.pt` | 31,072,171 B, ETag `0x8DE9B8C79D1133D`, Last-Modified 2026-04-16 | **SHA-256 NOT PINNED** |
+| `mobileclip2_b.ts` | 253,794,476 B, ETag `0x8DE52CF79D4424A`, Last-Modified 2026-01-13 | **SHA-256 NOT PINNED** |
+
+**Why the two model digests are missing.**
+- GitHub publishes release-asset SHA-256 digests on the release page and the
+  API.
+- In this session both return HTTP 403 for repositories not attached to the
+  session.
+- Attaching `ultralytics/assets` with credentials, only to read release
+  metadata, was refused by the session's permission system. I did not work
+  around that.
+- The CDN gives no MD5 for these multi-block files, so nothing official
+  verifies them yet.
+
+**What the code does meanwhile.** `x4.require_approval`, `verify_file` and
+`download` refuse to download or load either file while its SHA-256 is `None`.
+
+**Hidden installs and downloads are prevented:**
+- packages install only with `--require-hashes --no-deps --only-binary=:all:`;
+- the child environment sets `YOLO_AUTOINSTALL=False`, `YOLO_OFFLINE=1` and
+  `HF_HUB_OFFLINE=1`;
+- after import, `ultralytics.utils.checks.check_requirements` and
+  `downloads.safe_download` raise, and `downloads.attempt_download_asset`
+  resolves only to the two verified local files;
+- embedding and inference run inside `x4.no_network()`, which refuses every
+  IP connection and DNS lookup in the process. This is tested.
+
+## A1.3 Exact resource inventory (check 3)
+
+**Python packages (`requirements-x4.txt`):**
+- 39 wheels, **396,776,982 B**;
+- torch 2.15.0+cpu (209,528,982 B) and torchvision 0.29.2+cpu
+  (1,715,515 B) come from `download.pytorch.org`, with wheels served by
+  `download-r2.pytorch.org`;
+- every wheel was uploaded on or before 2026-10-29;
+- no `nvidia-*`, `cuda-*`, `cudnn`, `nccl` or `triton` package.
+
+**Packages deliberately excluded:**
+- `nvidia-ml-py` (pure-Python NVML bindings, imported only inside try/except);
+- `ultralytics-platform` (imported lazily), with its anyio, httpx, httpcore
+  and h11.
+
+Four transitive packages were pinned to older releases to keep the
+two-week rule: filelock 4.2.4, python-dateutil 3.0.0, regex 2026.9.29,
+ultralytics-thop 2.2.3.
+
+| Item | Preflight | Full run (cumulative) |
+|---|---|---|
+| Wheels | 396,776,982 B | same (installed once) |
+| CLIP source tar (git) | 5,488,640 B | same |
+| `yoloe-26s-seg.pt` | 31,072,171 B | same |
+| `mobileclip2_b.ts` | 253,794,476 B | same |
+| COCO images | 20 DEV images, about 3.2 MB, fetched individually and checked against the archived hashes | + val2017 zip 815,585,330 B |
+| LVIS | 0 (local) | 0 |
+| **Total download** | **about 0.69 GB (cap 0.75 GB)** | **about 1.51 GB (cap 2.0 GB)** |
+| **Disk, peak** | about 1.8 GB: venv about 1.4 GB [estimate, measured in preflight], models 0.29 GB, images and caches < 0.05 GB | about 3.7 GB: + zip and extracted images 1.6 GB, then 0.8 GB after the zip is deleted (cap 5 GB; 30 GB free) |
+| **Peak RAM** | about 1–1.5 GB (TorchScript encoder 254 MB + model) | ≤ 3 GB (scoring loads the 1.2 GB LVIS JSON) |
+| **Memory rule** | `X4_RULE`: ≥ 20% free of the 13.7 GB cgroup limit; OOM, lost metric, PSI and limit strikes abort | same |
+| **Wall time** | ≤ 15 min expected; **cap 30 min** | 30–45 min expected; **cap 120 min** |
+| **Money** | $0 | $0 |
+
+**Network hosts:**
+- setup only: `pypi.org`, `files.pythonhosted.org`, `download.pytorch.org`,
+  `download-r2.pytorch.org` (both added to the "Second-Sight" environment
+  2026-11-12), `github.com` (git and release assets) with
+  `release-assets.githubusercontent.com`, and `s3.amazonaws.com` (COCO);
+- **during embedding and inference: none** (blocked in-process).
+
+## A1.4 Benchmark status (check 4)
+
+- **What the benchmark is.** The 4,809 images are **LVIS minival**, a public,
+  published benchmark: YOLOE's own documented zero-shot evaluation set, with
+  results reported on it by the YOLOE and YOLO26 papers.
+- **What "holdout" means here.** The X4 holdout (3,564 of those images) is
+  **internally protected**: no X4 prompt, threshold or rule will have been
+  chosen with access to candidate outputs on it.
+- **What it is not.** It is not an independently unseen external benchmark.
+- **Contamination possibilities, none of which can be ruled out from here:**
+  1. **Model selection.** The authors chose checkpoints, architectures and
+     training schedules while reporting minival results. Results may be
+     optimistic.
+  2. **Training overlap.** The training data is documented as Objects365v1 +
+     GQA `no_coco` + Flickr30k; not independently verified. Flickr30k and
+     COCO are both Flickr-sourced, so near-duplicate photographs are
+     possible. The Ultralytics-trained YOLOE-26 recipe is documented in the
+     Ultralytics docs and the YOLO26 paper; not independently verified.
+  3. **The asset changed.** `yoloe-26s-seg.pt` was replaced on 2026-04-16.
+     What changed, and on which data, is not documented in sources reachable
+     here.
+  4. **Baseline.** YOLO11n was trained on COCO train2017, and these are
+     val2017 images. Its claims were already analysed on these images in
+     X2a, as frozen output.
+- Any PROMISING result is therefore development evidence on a familiar public
+  benchmark, and needs SS-D1 before any wider claim.
+
+## A1.5 Revised H3, H4 and H5 for incomplete annotations (check 5)
+
+X2a showed that LVIS cannot confirm most wrong labels: only 42.8% of COCO
+false positives were resolvable, and the confirmed-mislabel rate had a
+1.49-point bound gap. A1 therefore brackets every reliability gate between
+what is **verified** and what is merely **possible**. It never counts an
+unverified detection as correct.
+
+| Gate | A1 rule |
+|---|---|
+| **Calibration** (replaces section 5) | P* and the `t_F` / `t_U` search use the **verified-correct share** C ÷ (named − ambiguous). Unresolved detections count against the share, so thresholds cannot be bought with unverifiable outputs |
+| **H3** (replaces) | Two paired differences against B0, both needing a lower bound ≥ −2.0 points: (a) the verified-correct share; (b) resolved precision C ÷ (C + W + F + L). Plus H3u: E1's unfamiliar-prompt verified-correct share ≥ B0's verified share − 5 points. **PASS** if (a), (b) and H3u hold; **FAIL** if (a) and (b) both fail; otherwise **INCONCLUSIVE** |
+| **H4** (replaces) | Ratios E1 ÷ B0 per image: (a) **confirmed** wrong (W + F); (b) **possible** wrong (W + F + unresolved). **PASS** if both upper bounds ≤ 1.10; **FAIL** if (a) > 1.10; **INCONCLUSIVE** if (a) passes and (b) fails, meaning more wrong names cannot be ruled out |
+| **H5** (replaces) | All of: resolved share of named detections ≥ 50% in each arm; resolved shares within **10 points** of each other (no differential verifiability); ≥ 100 resolved unfamiliar-prompt detections; ≥ **50** confirmed-wrong B0 events on the holdout. Otherwise the result is **INCONCLUSIVE** |
+
+**Decision (replaces section 7):**
+
+| Outcome | Condition |
+|---|---|
+| **INVALID** | H0 fails |
+| **NOT PROMISING** | H1 or H2 fails. These recall gates need no negative evidence, so incompleteness cannot rescue them |
+| **INCONCLUSIVE** | otherwise, H5 fails, or H3 or H4 is INCONCLUSIVE |
+| **NOT PROMISING** | otherwise, H3 or H4 is FAIL |
+| **PROMISING** | all pass |
+
+Implemented in `x4.gates` and tested for every branch.
+
+## A1.6 Sample size and intervals for clustered objects (check 6)
+
+**Data** (LVIS ground truth only, `tools/x4_cluster_power.py`). The holdout
+holds 1,473 unfamiliar objects in only 422 images:
+- mean 3.5 objects per image, maximum **82** in one image;
+- the top 10 images hold 280 objects (19%);
+- the size-weighted mean cluster is 12.5, so the design effect is about 3.3
+  at intra-image correlation 0.2, and 6.7 at 0.5. The original section 7
+  assumed 2–3.
+
+**Simulation** (Beta-binomial detectability per image, 300–400 simulations,
+Monte Carlo SE about 1.1–1.3 points):
+- **Two-sided coverage** of the pre-registered image-level percentile
+  bootstrap was 91–96%. Two alternatives were tested: a cluster-robust
+  linearised ratio interval with t(421) gave 91–97%, and BCa gave 91–95%.
+  Neither is uniformly better.
+- **The under-coverage is in the upper tail** (right skew from the large
+  clusters). For the **one-sided lower bound** that H1 uses, the
+  false-pass rate P(lower bound > true recall) was **≤ 1.5%** in every
+  scenario (nominal 2.5%). The method is retained.
+- **Robustness rule added to H1:** the point estimate must also be ≥ 10% with
+  the 10 images holding the most unfamiliar objects removed.
+
+**False-pass rate and power of H1** (lower bound ≥ 10% **and** the robustness
+rule):
+
+| True recall | ICC 0.2 | ICC 0.5 |
+|---|---|---|
+| 0.08 or 0.10 | 0–0.3% pass | 0–0.3% pass |
+| 0.15 | 89% | 59% |
+| 0.20 | about 100% | about 100% |
+
+**Scope of the conclusion.**
+- **Supported:** a statement about recall of the listed unfamiliar items
+  pooled.
+- **Not supported:** per-item statements (wallet 7, medicine 7, keys 24
+  holdout objects) remain descriptive.
+- **H2–H4** use the same paired percentile bootstrap. Familiar objects are far
+  less clustered (17,039 in 3,037 images). H4's events are counted per image
+  and paired, and its direction of interest is the upper bound, so the
+  observed upper-tail under-coverage is a known risk. A1 accepts it only
+  together with the H4 non-inferiority margin and the H5 event minimum. It is
+  reported, not hidden.
+
+## A1.7 Lab (check 7)
+
+**Code.** `second_sight_lab/x4.py`, wired as `x4-setup`, `x4-run` and
+`x4-preflight`:
+- vocabulary and the six-status classifier, applied identically to both arms;
+- live emulation (top 10, abstention between 0.25 and the naming threshold);
+- calibration and DEV futility rules;
+- per-image counts, the paired bootstrap, the A1 gates;
+- pinned-file verification, a byte-capped verified downloader, the network
+  block and the ultralytics patches;
+- the environment audit, output-schema checks, a supervisor with the
+  20% floor and hard wall-time limits, the setup and preflight stages.
+
+**Tests.** `tests/test_lab_x4.py` (synthetic): 29 tests, together with the 6
+design and 34 X2a tests (69 in total), all passing. The full repository suite
+shows the same 49 missing-module errors as before (ultralytics, cv2, lap,
+scipy and pycocotools are not installed outside `.venv-x4`).
+
+**Refusals in place:**
+- every stage refuses while `PREFLIGHT_APPROVED` / `FULL_RUN_APPROVED` is
+  `False` or a model SHA-256 is unpinned;
+- model stages refuse to run unsupervised.
+
+**Not implemented yet** (full-run only; written and tested before any full
+run): the `x4-embed` / `x4-infer` / `x4-calibrate` / `x4-score` stage
+wrappers around the tested functions, including AccessLog sealing of the
+holdout. The preflight does not need them.
+
+**Preserved.** All X1, X2a and X3 files, archives and approvals are
+unchanged. E3's flag is untouched.
+
+## A1.8 Technical preflight (check 8)
+
+**Scope.**
+- **20 DEV images**, fixed by rule: the 20 DEV ids with the smallest
+  SHA-256(`"ss-perception-001-x4-preflight-v1:<id>"`). No outcome is involved
+  in choosing them.
+- **No HOLDOUT image** is downloaded, read or inferred.
+
+**Steps:**
+1. `python3 -m second_sight_lab x4-setup preflight`:
+   - create `.venv-x4` from `requirements-x4.txt` (hashes, no deps, wheels
+     only, no cache);
+   - rebuild the CLIP tar from the pinned commit, check its SHA-256 and
+     install it `--no-deps`;
+   - `pip check`, where only the two deliberately excluded packages may be
+     reported;
+   - download and verify the weights, encoder and 20 images against pinned
+     or archived SHA-256;
+   - environment audit inside the venv (no banned packages, every version
+     pinned, `torch.version.cuda is None`);
+   - record bytes downloaded and disk used against the 0.75 GB / 2.5 GB caps.
+2. `python3 -m second_sight_lab x4-run preflight x4-preflight` (supervised,
+   20% floor, 30 min cap):
+   - re-audit the environment;
+   - embed the 96 prompts under the network block, save the NPZ and record
+     its SHA-256;
+   - load the model with the NPZ and check the names equal the frozen 96;
+   - cache inference on the 20 images (conf 0.001, `max_det` 300, `imgsz`
+     640, CPU), network blocked;
+   - schema checks;
+   - record the head type, inverted or non-finite box drops, per-image
+     latency (first, median, p95, max), torch threads, peak RSS and disk use;
+   - project the full-run time.
+
+**Reported:** pass or fail of each check, and the cost figures.
+
+**Not reported or computed:**
+- any match against LVIS;
+- any precision, recall, label count or score distribution;
+- any threshold.
+
+The preflight cache is discarded. Its embedding NPZ hash is recorded, and the
+full run recomputes it and must match it.
+
+**Stop on:**
+- any hash mismatch, network attempt, install attempt, schema failure or
+  resource abort;
+- download > 0.75 GB, disk > 2.5 GB or wall time > 30 min;
+- a projected full-run inference time > 90 min.
+
+## A1.9 Revised gates (summary)
+
+| ID | Gate |
+|---|---|
+| H0 | Validity: all hashes (wheels, CLIP tar, weights, encoder, NPZ, images, LVIS, archive), split digests, NPZ hash committed before image inference, no holdout access before the calibration commit |
+| H1 | Unfamiliar recall: lower bound ≥ 10% **and** ≥ 10% without the 10 most crowded images |
+| H2 | Familiar recall difference: lower bound ≥ −2 points |
+| H3 | Verified-correct share and resolved precision, both with lower bound ≥ −2 points; unfamiliar verified share ≥ B0 − 5 points; one-sided failure → INCONCLUSIVE |
+| H4 | Confirmed-wrong and possible-wrong per-image ratios, upper bounds ≤ 1.10; confirmed > 1.10 → FAIL; possible > 1.10 → INCONCLUSIVE |
+| H5 | Resolved share ≥ 50% per arm, within 10 points; ≥ 100 resolved unfamiliar detections; ≥ 50 confirmed-wrong B0 events; otherwise INCONCLUSIVE |
+
+## A1.10 Approval requested now (preflight only)
+
+1. **The two model digests** from the official release information, by
+   either route:
+   - (a) you copy the SHA-256 shown for `yoloe-26s-seg.pt` and
+     `mobileclip2_b.ts` on the ultralytics/assets **v8.4.0** release page;
+   - (b) you allow this session to read `ultralytics/assets` release metadata
+     (a permission rule for `add_repo`).
+
+   They are committed to `x4_design.py` before any download.
+2. **Preflight downloads and installation**, per A1.3: about 0.69 GB, cap
+   0.75 GB.
+3. **Preflight execution**, per A1.8: 20 DEV images, 30 min cap, `X4_RULE`.
+
+The full evaluation is **not** requested. It needs a separate approval after
+the preflight report, together with the remaining stage wrappers.

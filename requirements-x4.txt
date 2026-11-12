@@ -1,0 +1,104 @@
+# SS-PERCEPTION-001 X4: lab-only environment (.venv-x4). Never used by the runtime.
+#
+# Install (Linux x86_64, CPython 3.13), CPU-only, no dependency resolution at install time:
+#   python3 -m venv .venv-x4
+#   .venv-x4/bin/pip install --require-hashes --no-deps --only-binary=:all: -r requirements-x4.txt
+#   .venv-x4/bin/pip install --no-deps --no-build-isolation <clip-7ffa84b.tar, SHA-256 checked first>
+#
+# Resolved 2026-11-12 with pip 26.3 (dry run) from the CPU-only PyTorch index and PyPI.
+# Every wheel was uploaded on or before 2026-10-29 (at least two weeks old); every
+# PyPI digest was re-checked against PyPI's JSON API. torch / torchvision are the
+# +cpu builds from download.pytorch.org (wheels served by download-r2.pytorch.org);
+# no nvidia-*, cuda-* or triton package is present.
+#
+# Deliberately excluded (ultralytics declares them; never imported on this CPU path):
+#   nvidia-ml-py          imported only inside try/except in utils/autodevice.py and utils/logger.py
+#   ultralytics-platform  imported lazily, only on attribute access (and its anyio, httpx, httpcore, h11)
+#
+# Not on PyPI, installed separately by x4-setup after a SHA-256 check:
+#   clip (ultralytics/CLIP) at commit 7ffa84b3bfa40c42ecc1c77147a855e69cb2dd40, as
+#   `git archive --format=tar --prefix=clip-7ffa84b/` SHA-256
+#   1cde5412833e72227f3d6cc672e1b10388feba206b32050c2990dd2739818ba2 (5,488,640 B), AGPL-3.0.
+#
+# Total: 39 wheels, 396776982 B.
+--index-url https://download.pytorch.org/whl/cpu
+--extra-index-url https://pypi.org/simple
+
+certifi==2026.10.23 \
+    --hash=sha256:e9b54de76e530bb6cf0ccd036787103acb58fd42ba930ea8bf948ddbaa2f61d1  # 135082 B, uploaded 2026-10-23
+charset-normalizer==3.5.2 \
+    --hash=sha256:7218e8f32b0956cfcd048fd42d9d5779809745ca1d86113ca56f66e7ae1549c4  # 254660 B, uploaded 2026-09-30
+contourpy==1.4.0 \
+    --hash=sha256:f1219a8898523cba821085f2da8a1b962cc696325763f09d7f93538ba43b2d70  # 384707 B, uploaded 2026-09-11
+cycler==0.12.1 \
+    --hash=sha256:85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30  # 8321 B, uploaded 2023-10-07
+filelock==4.2.4 \
+    --hash=sha256:301241438c57936ef93f4243a94f2559022268bfcf9b375a9a72eb0f8db8358e  # 162475 B, uploaded 2026-10-19
+fonttools==4.68.0 \
+    --hash=sha256:08851f7d2b983412f490b73a7c56f17cbda1d4d85d2ad3f857564bf15b5d9475  # 5418193 B, uploaded 2026-10-27
+fsspec==2026.9.0 \
+    --hash=sha256:8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f  # 221738 B, uploaded 2026-09-18
+ftfy==6.3.1 \
+    --hash=sha256:7c70eb532015cd2f9adb53f101fb6c7945988d023a085d127d1573dc49dd0083  # 44821 B, uploaded 2024-10-26
+idna==3.20 \
+    --hash=sha256:ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c  # 69583 B, uploaded 2026-09-17
+jinja2==3.1.6 \
+    --hash=sha256:85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67  # 134899 B, uploaded 2025-03-05
+kiwisolver==1.5.1 \
+    --hash=sha256:74ad5c3dad54a4641b4c28cd15ded70899d04459c6c7aeacafea716be97cce6d  # 1477992 B, uploaded 2026-08-28
+markupsafe==3.0.4 \
+    --hash=sha256:434139499bb20b502ed3baa1f169e618f924a97e7a777fea1a49446d80106cf6  # 23017 B, uploaded 2026-10-02
+matplotlib==3.11.2 \
+    --hash=sha256:1944895967f87c84c9b4bad29a707b31f5b36df4a3a2339ea1f8ea3ce5105539  # 9861060 B, uploaded 2026-09-11
+mpmath==1.3.0 \
+    --hash=sha256:a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c  # 536198 B, uploaded 2023-03-07
+networkx==3.7 \
+    --hash=sha256:e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0  # 2142205 B, uploaded 2026-09-21
+numpy==2.5.4 \
+    --hash=sha256:6ffa07666f8da0eef81d149934a626d0d95fbd6838432a33e66245423a9062c0  # 16718044 B, uploaded 2026-10-10
+opencv-python==5.0.0.93 \
+    --hash=sha256:c8de2dec111122a02e8beb28e16c31904992dfd6186560b142a92c71403c1039  # 73783032 B, uploaded 2026-07-02
+packaging==26.3 \
+    --hash=sha256:d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c  # 129956 B, uploaded 2026-08-04
+pillow==13.0.0 \
+    --hash=sha256:5f56499c1a74d2b862beb0c33b8016f99d095858455df9d21583bbbc1c15b582  # 7142544 B, uploaded 2026-10-16
+polars==2.1.0 \
+    --hash=sha256:63c50ce3533f5a03d17c3a2a24f1d0e0c7eda98fbde4268a3cba900d34060e67  # 911474 B, uploaded 2026-10-25
+polars-runtime-32==2.1.0 \
+    --hash=sha256:0b838056cf365d7497971d9d9825c547766923338771c48c545b86ead2ebc572  # 53863954 B, uploaded 2026-10-25
+psutil==7.2.2 \
+    --hash=sha256:076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9  # 155560 B, uploaded 2026-01-28
+pyparsing==3.3.3 \
+    --hash=sha256:ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4  # 126420 B, uploaded 2026-09-20
+python-dateutil==3.0.0 \
+    --hash=sha256:3c79630202e4152c6add678446984236efe4f57e84d8e892aab0637bab82e9fd  # 94659 B, uploaded 2026-10-21
+pyyaml==6.0.3 \
+    --hash=sha256:0f29edc409a6392443abf94b9cf89ce99889a1dd5376d94316ae5145dfedd5d6  # 801626 B, uploaded 2025-09-25
+regex==2026.9.29 \
+    --hash=sha256:d49c18f1ea294cf4adde2e5ac256e98c82ea9d708462ce4bf799dffa7cfe8a2c  # 807902 B, uploaded 2026-09-29
+requests==2.34.2 \
+    --hash=sha256:2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0  # 73075 B, uploaded 2026-05-14
+setuptools==84.2.1 \
+    --hash=sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2  # 876263 B, uploaded 2026-10-20
+six==1.17.0 \
+    --hash=sha256:4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274  # 11050 B, uploaded 2024-12-04
+sympy==1.14.0 \
+    --hash=sha256:e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5  # 6299353 B, uploaded 2025-04-27
+torch==2.15.0+cpu \
+    --hash=sha256:0f6f69701b2d38ddc412364dfb92e2e13e74960d33fa3573b4930ced626e81c7  # 209528982 B, uploaded 2026-10-28
+torchvision==0.29.2+cpu \
+    --hash=sha256:87631236a47be98ab21301e8cb4fc1cbb9325fe0aa7a022e18d2f894087b68c3  # 1715515 B, uploaded 2026-10-28
+tqdm==4.70.1 \
+    --hash=sha256:c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73  # 80199 B, uploaded 2026-09-11
+typing-extensions==4.16.0 \
+    --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8  # 45571 B, uploaded 2026-07-02
+tzdata==2026.6 \
+    --hash=sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec  # 348210 B, uploaded 2026-10-28
+ultralytics==8.4.192 \
+    --hash=sha256:ebca69963cdd07e5a197a25dd04f8db9a685f947143b8defefc75c868bdfdb4d  # 1434172 B, uploaded 2026-10-28
+ultralytics-thop==2.2.3 \
+    --hash=sha256:d56c860b9422b6abfd7e9d7afdd8af3b1242a854c17305bd60ad05cbc7f4b5b6  # 32807 B, uploaded 2026-10-19
+urllib3==2.8.0 \
+    --hash=sha256:0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3  # 135717 B, uploaded 2026-09-15
+wcwidth==0.9.4 \
+    --hash=sha256:b185c8b927b23af2721be1783499d1cfa5c028b098b0858951b4ae224477f1c2  # 785946 B, uploaded 2026-10-24
