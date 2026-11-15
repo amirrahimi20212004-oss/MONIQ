@@ -300,9 +300,12 @@ def run_dirs(experiment: str) -> list[Path]:
     return sorted(p for p in RESULTS.glob(f"*-{experiment}-*") if (p / "manifest.json").is_file())
 
 
+SUPERVISOR_EXPERIMENT = "x4-supervisor"   # x4.supervise names its run directories this way; RESULTS holds only P2-A runs
+
+
 def time_used_s() -> float:
     t = 0.0
-    for p in run_dirs("p2a-supervisor"):
+    for p in run_dirs(SUPERVISOR_EXPERIMENT):
         if (p / "supervisor.json").is_file():
             t += float(json.loads((p / "supervisor.json").read_text())["duration_s"])
     return t
@@ -628,7 +631,7 @@ def stage_score() -> Path:
 
 def supervisor_rss() -> dict:
     out = {}
-    for p in run_dirs("p2a-supervisor"):
+    for p in run_dirs(SUPERVISOR_EXPERIMENT):
         s = json.loads((p / "supervisor.json").read_text())
         if s.get("exit_code") == 0:
             out[s["label"]] = s.get("max_child_peak_rss_mb")

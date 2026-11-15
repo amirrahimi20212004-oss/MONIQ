@@ -190,3 +190,31 @@ python3 -m second_sight_lab p2a-run p2a-infer C2
 python3 -m second_sight_lab p2a-run p2a-infer C3
 python3 -m second_sight_lab p2a-run p2a-score
 ```
+
+---
+
+# P2-A run log
+
+## Deviation PD1 (before C1–C3 inference and before any scoring): supervisor-ledger naming bug
+
+**The bug.**
+- `x4.supervise` names its run directories `*-x4-supervisor-*`, but `p2a.py`
+  looked for `*-p2a-supervisor-*`.
+- So the cumulative 60 min ledger read 0 s.
+- And A4's peak-RSS lookup (`supervisor_rss`) would have found nothing, so A4
+  would have failed for a reason unrelated to the candidates.
+
+**Found** after `p2a-setup` (24.0 s) and `p2a-infer B1` (36.1 s), both clean
+and authoritative from `87ea768`. Their own hard limits were the full 3,600 s
+minus 0, so their effective limit was off by at most 24 s, and nothing was
+lost.
+
+**Fix.**
+- `p2a.SUPERVISOR_EXPERIMENT = "x4-supervisor"`. The P2-A results directory
+  holds only P2-A runs.
+- A test now checks the ledger and the RSS lookup against supervisor records
+  named as the real ones are.
+- No scoring rule, setting or gate changed. No candidate had run, and nothing
+  had been scored.
+
+**Ledger after the fix:** 60.1 s used.

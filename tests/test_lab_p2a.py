@@ -241,9 +241,12 @@ class GuardTests(unittest.TestCase):
     def test_time_ledger(self):
         from tests.test_lab_x4_stages import fake_run
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(p2a, "RESULTS", Path(tmp)):
-            fake_run(Path(tmp), "p2a-supervisor", {"k": 1}, {"supervisor.json": {"duration_s": 600.0}})
+            fake_run(Path(tmp), "x4-supervisor", {"k": 1}, {"supervisor.json": {"duration_s": 600.0, "exit_code": 0,
+                                                                                "label": "p2a-infer C1", "max_child_peak_rss_mb": 900.0}})
             self.assertEqual(p2a.remaining_time_s(), 3000.0)
-            fake_run(Path(tmp), "p2a-supervisor", {"k": 2}, {"supervisor.json": {"duration_s": 3000.0}})
+            self.assertEqual(p2a.supervisor_rss(), {"p2a-infer C1": 900.0})   # A4 reads the real supervisor records
+            fake_run(Path(tmp), "x4-supervisor", {"k": 2}, {"supervisor.json": {"duration_s": 3000.0, "exit_code": 0,
+                                                                                "label": "p2a-setup"}})
             with self.assertRaises(ScoringError):
                 p2a.remaining_time_s()
 
