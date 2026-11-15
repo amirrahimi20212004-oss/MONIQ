@@ -59,3 +59,25 @@
   - no navigation;
   - no name inheritance on track re-association;
   - Second Sight's own recordings to stay local.
+
+---
+
+## Approval package status (2026-11-15, after P2-B.1)
+
+| Deliverable | Status |
+|---|---|
+| 1. Offline annotation tool | **Done**: `tools/p2b_annotator.html`. Browser-tested on synthetic images (13 of 13 checks; 0 network requests) |
+| 2. Annotation data schema | **Done**: `docs/p2b/annotation-schema.md`, with validators |
+| 3. Blinding and adjudication workflow | **Done**: `docs/p2b/blinding-and-adjudication.md`, with code and tests |
+| 4. Scorer and statistical tests | **Done**: `second_sight_lab/p2b.py`, `tests/test_lab_p2b.py` |
+| 5. Synthetic test results | **Done**: `docs/p2b/demo/`, test logs in the commit message and `docs/SS-PERCEPTION-002-P2B.md` §B.1.4 |
+| 6. Updated frozen protocol | **Done**: amendment P2-B.1 |
+| 7. Verified volunteer and adjudicator availability | **Not done**: requires the owner (see `docs/p2b/volunteer-kit.md`) |
+| 8. Final cost and calendar | **Done**: $0 with volunteers; about 36–37 person-hours; 2–4 weeks |
+
+**Still needed before execution.**
+- Item 7: three confirmed people with signed declarations.
+- Approval of checklist items 4–5: the image-info and image downloads at
+  L-sel.
+- An explicit P2-B execution approval, which sets
+  `p2b.P2B_EXECUTION_APPROVED`.

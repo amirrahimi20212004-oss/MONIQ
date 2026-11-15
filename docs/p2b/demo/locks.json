@@ -1,0 +1,49 @@
+[
+ {
+  "stage": "L0",
+  "files": {
+   "protocol": "356e4a60a7272f591949f6562c0fd2c2d90af6c1ef804b1953d46234f33f31f9"
+  }
+ },
+ {
+  "stage": "L-sel",
+  "files": {
+   "manifest.json": "42b0e3905603cccc7c07e295c951fe1a0a0418b47a858ebac6d688d943529d6c"
+  }
+ },
+ {
+  "stage": "L1",
+  "files": {
+   "phase1_A.json": "84fc1b1d65666348865dcd21e95e4cebe32083893d3ea0d9a22b6e90a10fce58",
+   "phase1_B.json": "30b255365c8cd8c851110727702dc79b2d051b1d53b5d8a7160da627f7c681f2"
+  }
+ },
+ {
+  "stage": "L2",
+  "files": {
+   "adj1.json": "caf71ffb4665f115c70acd916297806c471ac18e81f9ca997234889d5a2bb769",
+   "gt_p1.json": "14f6b26088a2865f2973e2a221e47ea736e97ff15faa88c298f3351a99000f2b"
+  }
+ },
+ {
+  "stage": "L-inf",
+  "files": {
+   "key.sha256-only": "df8aef66299f6d60277aec5c4ee3eaca5d5f8ab9f5ec0d4a32c97d676ba460bc",
+   "review.json": "e2a029da72d5901efb0b87fae4d3e53afb8cb9eacd95a89075f542be2fdceab0"
+  }
+ },
+ {
+  "stage": "L3",
+  "files": {
+   "phase2_A.json": "560ca8cdc53150e74a6d5845a245637536191daf27200dc927b5f8bb56c569e2",
+   "phase2_B.json": "1bac2507e8bb4c3b227ac2ed4cdecc1713c9734add2f48bc4073e08ac55e7633"
+  }
+ },
+ {
+  "stage": "L4",
+  "files": {
+   "gt_adj.json": "1e78e7aefe853b79d8525542f0ef54725cce898f881f1d4ae4df6e2008334d31",
+   "key.json": "df8aef66299f6d60277aec5c4ee3eaca5d5f8ab9f5ec0d4a32c97d676ba460bc"
+  }
+ }
+]

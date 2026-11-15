@@ -1,0 +1,22 @@
+{
+ "checks": {
+  "no_network_requests": true,
+  "no_page_errors": true,
+  "tampered_image_rejected": true,
+  "phase1_valid": true,
+  "phase1_objects": true,
+  "phase1_types": true,
+  "phase1_flags": true,
+  "phase1_box_close": true,
+  "phase1_scene_exhaustive": true,
+  "phase2_valid": true,
+  "phase2_categories": true,
+  "phase2_missed_box_close": true,
+  "phase2_no_model_fields": true
+ },
+ "browser": {
+  "status": "2 images verified, 1 rejected (not in manifest or SHA-256 mismatch).",
+  "requests": [],
+  "errors": []
+ }
+}

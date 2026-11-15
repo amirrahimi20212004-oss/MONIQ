@@ -204,3 +204,101 @@ Constraints:
 - no navigation;
 - no automatic name inheritance across track re-association;
 - no private recording to any external service.
+
+---
+
+# Amendment P2-B.1 (2026-11-15): conditional preparation approval; frozen definitions; tool and scorer built
+
+**Approval scope.** The owner approved **tool preparation and synthetic
+testing only**. Approved now:
+- the 80 COCO test2017 images, **provisionally**;
+- the PB0 thresholds, retained: completion ≥ 72 of 80, F1 ≥ 0.75,
+  κ ≥ 0.60, unresolvable ≤ 15%.
+
+**Not approved:**
+- image download;
+- P2-B inference;
+- human annotation;
+- paid annotation;
+- any access to P2-TEST or the X4 holdout.
+
+This amendment changes no gate value. It **tightens** the precision
+definition and fixes the exact statistics.
+
+## B.1.1 Precision denominator (frozen; supersedes "resolvable precision" for PB3)
+
+- **Every evaluated region is accounted for:** each of the top 10 of B1 and
+  C1–C3, each B0 claim, and each union-added region gets exactly one status:
+  `genuine`, `duplicate`, `ambiguous_object`, `poor_fit`, `part`, `group`,
+  `background_stuff`, `texture`, `reflection_shadow`, `depicted`,
+  `ambiguous` or `unresolvable` (`p2b.region_statuses`).
+- **Primary (conservative) precision** = genuine ÷ **all** evaluated regions.
+  Duplicates, parts, background, shadows, reflections, depicted, ambiguous
+  and unresolvable regions all stay in the denominator.
+- **Sensitivity analyses, reported:**
+  - (a) unresolvable removed from the denominator;
+  - (b) unresolvable counted as genuine (an upper bound).
+- **Reported counts per arm:**
+  - confirmed distinct objects (`genuine`);
+  - duplicates;
+  - part-only;
+  - background, stuff and other non-objects (`background_stuff`, `texture`,
+    `reflection_shadow`, `depicted`, `group`, `poor_fit`);
+  - ambiguous;
+  - unresolvable.
+- **PB3** applies to **each candidate separately**: the conservative
+  precision of C@10, with Holm over the 3 candidates, needs a lower bound
+  ≥ 0.40. There is no pooled result.
+- **Y (E1)** uses the same conservative denominator: all added regions.
+  Sensitivity: unresolvable added regions excluded.
+- All intervals are paired image-level (2,000 resamples, seed 0).
+
+## B.1.2 Agreement statistics
+
+F1 and κ are defined exactly in `docs/p2b/blinding-and-adjudication.md`:
+- **Object F1:** one-to-one greedy at IoU ≥ 0.5, all marked objects,
+  F1 = 2M ÷ (n_A + n_B). Class agreement is reported, not gated.
+- **κ:** unweighted Cohen's κ over the 10 Phase-2 categories, on items
+  labelled by both annotators before adjudication 2.
+- **Disagreements** go to the separate adjudicator J. An annotator never
+  adjudicates their own disagreements.
+
+## B.1.3 Dataset documentation required at lock L-sel (before any annotation or inference)
+
+| Item | How |
+|---|---|
+| Exact image ids and SHA-256 | They **cannot be listed yet**: the rule needs `image_info_test2017.zip` (1.14 MB), and downloading is not approved. At L-sel the manifest records, for 5 pilot, 80 study and 10 reserve images: id, file name, size, SHA-256, S3 ETag (MD5 cross-check) and licence id |
+| Selection rule | Sort test2017 ids by SHA-256(`"ss-perception-002-p2b-v1:<id>"`). Ids 1–5 are pilot, 6–85 study, 86–95 reserve. Replacement only for a decode failure or an identical SHA-256. No content-based exclusion (`p2b.select_images`, tested) |
+| Previous splits | `p2b.previous_image_sets()` loads the ids and SHA-256 of all 5,000 val2017 images from the committed X1 archive. Every earlier experiment's images (X1, X2a, X3, X4 DEV and HOLDOUT, P2-DEV, P2-TEST) are subsets of val2017 by construction, so this covers them **without listing or opening any sealed split**. `p2b.independence_problems()` rejects any id or content overlap (tested) |
+| Licence and provenance | Flickr images under per-image licences listed in `image_info_test2017.json`; COCO terms of use. Images are **never redistributed**; only ids, hashes and annotations are committed |
+| Limitation | Experimental independence (never used by us, labels never public) does **not** establish that no pretrained component saw these images during web-scale, label-free pre-training |
+
+## B.1.4 Built and tested (synthetic only)
+
+| Deliverable | Where | Tested by |
+|---|---|---|
+| Offline annotation tool (Phase 1 and Phase 2), CSP `default-src 'none'`, local SHA-256 check | `tools/p2b_annotator.html` | Browser end-to-end on synthetic images (`tests/e2e/run_p2b_annotator_e2e.py`): 13 checks, including **0 network requests** and tampered-image rejection; static offline and vocabulary tests |
+| Data schema | `docs/p2b/annotation-schema.md`, `p2b.validate_*` | `tests/test_lab_p2b.py` |
+| Blinding and adjudication workflow | `docs/p2b/blinding-and-adjudication.md`, `p2b.pool_regions`, `phase1_disputes`, `build_gt_p1`, `adjudicate_phase2`, `build_gt_adj`, locks | `tests/test_lab_p2b.py` |
+| Matching and scoring, Holm and the no-winner rule (reusing `p2a` unchanged) | `p2b.region_statuses`, `p2b.score` | `tests/test_lab_p2b.py` |
+| Synthetic world and demonstration | `second_sight_lab/p2b_synthetic.py`, `tools/p2b_demo.py`, `docs/p2b/demo/` | scorer recovers planted precision within ±0.04; PASS, FAIL and INCONCLUSIVE branches |
+| Volunteer kit | `docs/p2b/volunteer-kit.md` | **Availability not verified** (owner action) |
+
+**Execution guard.** `p2b.P2B_EXECUTION_APPROVED = False`, and
+`require_execution()` refuses. The modules contain no network, download,
+subprocess or model code (tested). No CLI command was added.
+
+**Bug found and fixed during testing.** In the tool, a later tampered copy
+of an already-verified image overwrote its verified status. A mismatching
+file is now rejected without revoking verified bytes. Only verified bytes are
+ever displayed.
+
+## B.1.5 Final cost and calendar (unchanged design)
+
+| Item | Estimate |
+|---|---|
+| Annotation | about 36–37 person-hours (A and B about 16 h each, J about 5 h) |
+| Cost | **$0 with three volunteers** (A, B, J). No paid annotation approved; paid quotes not requested |
+| Compute and downloads | under 10 min of CPU; about 17 MB of downloads (cap 50 MB); $0 |
+| Calendar | about 2–4 weeks once volunteers are confirmed: 1 day for selection, 1–2 for the pilot, 1–2 weeks for Phase 1, about 1 week for adjudication, inference, Phase 2 and scoring |
+| 60-image alternative | consequences in `docs/p2b/volunteer-kit.md`. Not recommended |
