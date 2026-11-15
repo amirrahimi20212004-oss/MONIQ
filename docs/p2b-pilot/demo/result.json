@@ -1,0 +1,296 @@
+{
+ "schema": "p2b-pilot-result-v1",
+ "label": "EXPLORATORY SINGLE-OBSERVER PILOT - NOT THE P2-B STUDY. Formal P2-B gates were not evaluated. One observer: no inter-annotator agreement and no independent ground truth.",
+ "not_claimed": [
+  "inter-annotator agreement",
+  "independent human-confirmed precision",
+  "statistical superiority of any model",
+  "real-world safety",
+  "performance on Second Sight's own camera",
+  "satisfaction of the P2-B acceptance gates"
+ ],
+ "uncertainty_note": "95% intervals are image-level percentile bootstrap intervals (2,000 resamples, seed 0) over these images given ONE observer's judgements. They exclude observer error, which a single observer cannot estimate. Differences between models are described, not tested.",
+ "images": {
+  "completed": 80,
+  "incomplete": [],
+  "study": 80
+ },
+ "observer_marked_objects_phase1": {
+  "objects": 687,
+  "non_ambiguous": 659
+ },
+ "proposals_judged_genuine_phase2": {
+  "new_objects": 83,
+  "found_by_arm_top10": {
+   "B0": 29,
+   "B1": 51,
+   "C1": 46,
+   "C2": 55,
+   "C3": 54
+  }
+ },
+ "region_counts": {
+  "B0": {
+   "genuine": 248,
+   "duplicate": 0,
+   "ambiguous_object": 0,
+   "poor_fit": 1,
+   "part": 6,
+   "group": 0,
+   "background_stuff": 11,
+   "texture": 3,
+   "reflection_shadow": 0,
+   "depicted": 2,
+   "ambiguous": 1,
+   "unresolvable": 0
+  },
+  "B1": {
+   "genuine": 358,
+   "duplicate": 176,
+   "ambiguous_object": 0,
+   "poor_fit": 3,
+   "part": 84,
+   "group": 1,
+   "background_stuff": 116,
+   "texture": 13,
+   "reflection_shadow": 19,
+   "depicted": 21,
+   "ambiguous": 5,
+   "unresolvable": 4
+  },
+  "C1": {
+   "genuine": 339,
+   "duplicate": 39,
+   "ambiguous_object": 0,
+   "poor_fit": 5,
+   "part": 207,
+   "group": 5,
+   "background_stuff": 129,
+   "texture": 19,
+   "reflection_shadow": 26,
+   "depicted": 20,
+   "ambiguous": 5,
+   "unresolvable": 6
+  },
+  "C2": {
+   "genuine": 464,
+   "duplicate": 59,
+   "ambiguous_object": 0,
+   "poor_fit": 3,
+   "part": 108,
+   "group": 3,
+   "background_stuff": 106,
+   "texture": 13,
+   "reflection_shadow": 22,
+   "depicted": 17,
+   "ambiguous": 3,
+   "unresolvable": 2
+  },
+  "C3": {
+   "genuine": 465,
+   "duplicate": 94,
+   "ambiguous_object": 0,
+   "poor_fit": 3,
+   "part": 105,
+   "group": 1,
+   "background_stuff": 79,
+   "texture": 15,
+   "reflection_shadow": 14,
+   "depicted": 14,
+   "ambiguous": 5,
+   "unresolvable": 5
+  }
+ },
+ "precision": {
+  "B0": {
+   "conservative": 0.9117647058823529,
+   "ci95": [
+    0.8719871485943775,
+    0.9464902090939263
+   ],
+   "sensitivity_excluding_unresolvable": 0.9117647058823529,
+   "sensitivity_unresolvable_as_genuine": 0.9117647058823529,
+   "regions": 272,
+   "genuine_matching_phase1_marked_objects": 219,
+   "genuine_only_by_phase2_judgement": 29
+  },
+  "B1": {
+   "conservative": 0.4475,
+   "ci95": [
+    0.41375,
+    0.48375
+   ],
+   "sensitivity_excluding_unresolvable": 0.44974874371859297,
+   "sensitivity_unresolvable_as_genuine": 0.4525,
+   "regions": 800,
+   "genuine_matching_phase1_marked_objects": 307,
+   "genuine_only_by_phase2_judgement": 51
+  },
+  "C1": {
+   "conservative": 0.42375,
+   "ci95": [
+    0.39,
+    0.45625
+   ],
+   "sensitivity_excluding_unresolvable": 0.4269521410579345,
+   "sensitivity_unresolvable_as_genuine": 0.43125,
+   "regions": 800,
+   "genuine_matching_phase1_marked_objects": 295,
+   "genuine_only_by_phase2_judgement": 44
+  },
+  "C2": {
+   "conservative": 0.58,
+   "ci95": [
+    0.5475,
+    0.61375
+   ],
+   "sensitivity_excluding_unresolvable": 0.581453634085213,
+   "sensitivity_unresolvable_as_genuine": 0.5825,
+   "regions": 800,
+   "genuine_matching_phase1_marked_objects": 409,
+   "genuine_only_by_phase2_judgement": 55
+  },
+  "C3": {
+   "conservative": 0.58125,
+   "ci95": [
+    0.5525,
+    0.60875
+   ],
+   "sensitivity_excluding_unresolvable": 0.5849056603773585,
+   "sensitivity_unresolvable_as_genuine": 0.5875,
+   "regions": 800,
+   "genuine_matching_phase1_marked_objects": 412,
+   "genuine_only_by_phase2_judgement": 53
+  }
+ },
+ "added_region_yield": {
+  "B1": {
+   "point": 0.38349514563106796,
+   "ci95": [
+    0.34553995023569906,
+    0.4249579080851109
+   ],
+   "added_regions": 618
+  },
+  "C1": {
+   "point": 0.332312404287902,
+   "ci95": [
+    0.29527473248640845,
+    0.3698656643623563
+   ],
+   "added_regions": 653
+  },
+  "C2": {
+   "point": 0.48514851485148514,
+   "ci95": [
+    0.4433226643598616,
+    0.5267620792713299
+   ],
+   "added_regions": 606
+  },
+  "C3": {
+   "point": 0.49750415973377704,
+   "ci95": [
+    0.4630849380263143,
+    0.5314569536423841
+   ],
+   "added_regions": 601
+  }
+ },
+ "recall_on_observer_phase1_objects": {
+  "B0": {
+   "point": 0.3338391502276176,
+   "ci95": [
+    0.2977310924369748,
+    0.3723097913322632
+   ]
+  },
+  "U(B1)": {
+   "point": 0.6494688922610015,
+   "ci95": [
+    0.6073515993988836,
+    0.6943573667711599
+   ]
+  },
+  "U(C1)": {
+   "point": 0.622154779969651,
+   "ci95": [
+    0.5791750973803136,
+    0.665600866873065
+   ]
+  },
+  "U(C2)": {
+   "point": 0.7283763277693475,
+   "ci95": [
+    0.6925288451360221,
+    0.7676637005513106
+   ]
+  },
+  "U(C3)": {
+   "point": 0.7420333839150227,
+   "ci95": [
+    0.7085766522210184,
+    0.775410022637379
+   ]
+  }
+ },
+ "reviewed_regions": {
+  "original_items": 1182,
+  "hidden_repeats": 60,
+  "unlabelled": 0,
+  "ambiguous_or_unresolvable_share": 0.024534686971235193
+ },
+ "union_added_traced": {
+  "B1": 618,
+  "C1": 653,
+  "C2": 606,
+  "C3": 601
+ },
+ "self_consistency": {
+  "phase1": {
+   "what": "self-consistency of ONE observer on hidden repeat images (not inter-annotator agreement)",
+   "repeat_pairs": 8,
+   "matched": 72,
+   "objects_first": 75,
+   "objects_repeat": 72,
+   "object_f1": 0.9795918367346939,
+   "same_type_share": 1.0
+  },
+  "phase2": {
+   "what": "self-consistency of ONE observer on hidden repeat judgements (not inter-annotator agreement)",
+   "repeat_pairs": 60,
+   "repeats_planned": 60,
+   "same_category_share": 0.8333333333333334,
+   "same_object_vs_not_share": 0.9666666666666667
+  }
+ },
+ "warning_signs": {
+  "what": "pre-registered descriptive warning signs; NOT pass/fail gates; no decision follows from them",
+  "signs": {
+   "W1_low_precision_everywhere": {
+    "raised": false,
+    "meaning": "every candidate's conservative precision (point) is below 0.25"
+   },
+   "W2_no_recall_beyond_low_threshold": {
+    "raised": false,
+    "meaning": "no candidate union finds more Phase-1-marked objects than U(B1) (point)"
+   },
+   "W3_no_yield_beyond_low_threshold": {
+    "raised": false,
+    "meaning": "no candidate's added-region yield exceeds B1's (point)"
+   },
+   "W4_many_unclear_regions": {
+    "raised": false,
+    "meaning": "more than 25% of reviewed regions were judged ambiguous, unresolvable or left unlabelled"
+   },
+   "W5_unstable_observer": {
+    "raised": false,
+    "meaning": "Phase-1 repeat F1 below 0.75 or Phase-2 repeat agreement below 70%"
+   },
+   "W6_incomplete": {
+    "raised": false,
+    "meaning": "fewer than 72 of the 80 study images were confirmed complete in Phase 1"
+   }
+  }
+ }
+}

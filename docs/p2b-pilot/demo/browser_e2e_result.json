@@ -1,0 +1,66 @@
+{
+ "checks": {
+  "readable_text_at_least_18px": true,
+  "touch_size_buttons_at_least_40px": true,
+  "export_refused_without_participant_id": true,
+  "tampered_photo_refused": true,
+  "zoom_enlarges_photo": true,
+  "box_drawn_while_zoomed_is_accurate": true,
+  "part1_valid_pilot_export": true,
+  "part1_has_all_slots_including_hidden_repeat": true,
+  "part1_types_and_flags": true,
+  "photo_ids_never_shown": true,
+  "progress_shown": true,
+  "autosave_restored_after_reload": true,
+  "formal_p2b_scorer_rejects_pilot_export": true,
+  "box_list_with_model_identity_refused": true,
+  "part2_refused_before_48h_opening_time": true,
+  "part2_valid_pilot_export": true,
+  "part2_categories": true,
+  "part2_drawn_box_close": true,
+  "part2_default_box_is_region_box": true,
+  "part2_start_time_recorded": true,
+  "part2_no_model_fields": true,
+  "no_network_requests": true,
+  "no_page_errors": true,
+  "attack_no_response": true,
+  "attack_every_started_request_blocked_by_csp": true
+ },
+ "validation": {
+  "part1": [],
+  "part2": []
+ },
+ "browser": {
+  "fontPx": 18,
+  "minButtonPx": 44,
+  "pidRefusal": "Please enter your participant ID (step 1) before saving to a file.",
+  "status": "2 photos checked and opened. 1 refused: not part of this study, or changed (fingerprint mismatch).",
+  "zoomLabel": "Zoom 200%",
+  "zoomCanvasWidth": 1280,
+  "posText": "Photo 3 of 3 \u00b7 3 photos finished",
+  "restoreVisible": true,
+  "restoreMsg": "Your saved work has been restored. Open the study file and photos again if they are not shown.",
+  "modelInfoRefusal": "This box list contains extra information that must not be shown to you. It has been refused; please tell the operator.",
+  "tooEarlyRefusal": "Part 2 opens on 1/1/2999, 12:00:00 AM (at least 48 hours after Part 1 was locked). Please come back then.",
+  "reviewMsg": "Box list opened: 4 boxes to judge.",
+  "attack": {
+   "attempted_request_events": [
+    "https://example.com/b",
+    "https://example.com/d.png"
+   ],
+   "blocked": [
+    [
+     "https://example.com/b",
+     "csp"
+    ],
+    [
+     "https://example.com/d.png",
+     "csp"
+    ]
+   ],
+   "answered": []
+  },
+  "requests": [],
+  "errors": []
+ }
+}

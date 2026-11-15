@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Study Pilot</title>
+<!-- Second Sight P2-B single-observer EXPLORATORY pilot. Offline only: nothing is ever sent anywhere.
+     Separate from the formal P2-B tool (tools/p2b_annotator.html), which is unchanged. -->
+<style>
+  :root { --bg:#ffffff; --fg:#111114; --muted:#4a4a52; --line:#9a9aa6; --soft:#eef0f6; --acc:#0b57d0; --accfg:#ffffff;
+          --bad:#a1170f; --ok:#0f5a25; --box:#ff6d00; --sel:#0b57d0; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#121216; --fg:#f2f2f6; --muted:#c4c4cc; --line:#6c6c78;
+          --soft:#22232b; --acc:#a8c7fa; --accfg:#0b1d3a; --bad:#ffb4ab; --ok:#7fe0a0; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:18px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  h1 { font-size:1.35em; margin:0; } h2 { font-size:1.1em; margin:0 0 6px; }
+  header { padding:12px 16px; border-bottom:2px solid var(--line); }
+  .note { color:var(--muted); font-size:0.9em; margin:2px 0 0; }
+  #setup { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; padding:12px 16px; }
+  .step { border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:var(--soft); }
+  .step b.num { display:inline-block; min-width:1.6em; }
+  main { display:flex; flex-wrap:wrap; gap:16px; padding:8px 16px 24px; }
+  #stage { flex:1 1 620px; min-width:0; }
+  #viewport { overflow:auto; max-height:72vh; border:2px solid var(--line); border-radius:8px; background:var(--soft); }
+  canvas { display:block; cursor:crosshair; touch-action:none; }
+  aside { flex:0 1 420px; min-width:0; }
+  fieldset { border:1px solid var(--line); border-radius:10px; margin:0 0 12px; padding:10px 12px; }
+  legend { font-weight:600; padding:0 4px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:6px 0; }
+  button, select, input[type=text] { font:inherit; min-height:44px; padding:6px 12px; border:2px solid var(--line); border-radius:8px;
+          background:var(--bg); color:var(--fg); }
+  button { cursor:pointer; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline:3px solid var(--acc); outline-offset:2px; }
+  button.primary { background:var(--acc); color:var(--accfg); border-color:var(--acc); font-weight:600; }
+  button[aria-pressed="true"] { background:var(--acc); color:var(--accfg); border-color:var(--acc); font-weight:600; }
+  button[aria-pressed="true"]::before { content:"✓ "; }
+  button.big { width:100%; text-align:left; }
+  button.cat { width:100%; text-align:left; margin:3px 0; display:block; }
+  button.cat small { display:block; color:var(--muted); font-size:0.8em; }
+  button.cat.chosen { border-color:var(--acc); box-shadow:inset 0 0 0 2px var(--acc); }
+  input[type=file] { font-size:0.9em; max-width:100%; }
+  label.check { display:flex; gap:8px; align-items:center; min-height:40px; }
+  input[type=checkbox] { width:24px; height:24px; }
+  progress { width:100%; height:18px; }
+  #objlist div { padding:6px 8px; border-radius:6px; cursor:pointer; border:1px solid transparent; }
+  #objlist div.sel { border-color:var(--sel); background:var(--soft); }
+  .bad { color:var(--bad); font-weight:600; } .ok { color:var(--ok); font-weight:600; } .muted { color:var(--muted); }
+  #msg { min-height:1.6em; margin:6px 0; }
+  ul.help { margin:4px 0 0 1.1em; padding:0; } ul.help li { margin:2px 0; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Photo study — exploratory pilot</h1>
+  <p class="note">Works offline. Nothing you do here is sent anywhere; your work is saved on this computer and in files you save.</p>
+</header>
+
+<section id="setup" aria-label="Getting started">
+  <div class="step"><b class="num">1.</b> <label for="pid">Your participant ID</label>
+    <div class="row"><input type="text" id="pid" placeholder="P2B-……" size="12" autocomplete="off" spellcheck="false"></div>
+    <p class="note">The code you were given (P2B- and 6 characters). Please do not type your name.</p></div>
+  <div class="step"><b class="num">2.</b> Which part are you doing?
+    <div class="row"><button id="part1Btn" aria-pressed="true">Part 1: mark the objects</button>
+      <button id="part2Btn" aria-pressed="false">Part 2: judge the boxes</button></div></div>
+  <div class="step"><b class="num">3.</b> <label for="manifestFile">Open the study file</label> <span class="note">(manifest)</span>
+    <div class="row"><input type="file" id="manifestFile" accept=".json"></div></div>
+  <div class="step"><b class="num">4.</b> <label for="imageFiles">Open the photos</label> <span class="note">(select all of them)</span>
+    <div class="row"><input type="file" id="imageFiles" accept="image/jpeg,image/png" multiple></div>
+    <p class="note">Each photo is checked against its fingerprint; a changed photo is refused.</p></div>
+  <div class="step" id="reviewStep" hidden><b class="num">5.</b> <label for="reviewFile">Open the box list</label>
+    <div class="row"><input type="file" id="reviewFile" accept=".json"></div></div>
+  <div class="step"><b class="num">↺</b> Continue earlier work
+    <div class="row"><button id="restoreBtn" hidden>Restore my saved work</button></div>
+    <div class="row"><label for="resumeFile" class="note">or open a saved work file:</label> <input type="file" id="resumeFile" accept=".json"></div>
+    <p class="note" id="restoreInfo"></p></div>
+</section>
+
+<main>
+  <div id="stage">
+    <div class="row" aria-label="progress">
+      <span id="pos">No photo open yet.</span> <span id="verify"></span>
+    </div>
+    <progress id="bar" max="1" value="0" aria-label="progress through the study"></progress>
+    <div class="row"><button id="prevBtn">◀ Back</button><button id="nextBtn">Next ▶</button>
+      <span style="flex:1"></span>
+      <button id="zoomOut" aria-label="zoom out">−</button><span id="zoomLbl" aria-live="polite">Zoom 100%</span>
+      <button id="zoomIn" aria-label="zoom in">+</button><button id="zoomFit">Fit</button></div>
+    <div id="viewport"><canvas id="cv" width="640" height="480" aria-label="photo"></canvas></div>
+    <div id="msg" role="status" aria-live="polite"></div>
+    <div class="row"><button class="primary" id="exportBtn">Save my work to a file</button><span id="autosave" class="note"></span></div>
+  </div>
+
+  <aside>
+    <div id="p1panel">
+      <fieldset><legend>Part 1: what to do</legend>
+        <ul class="help">
+          <li>Drag on the photo to draw a box around <b>every physical object</b> you can see, even small ones (bigger than a fingertip on screen).</li>
+          <li>For each box, say what it is. If you cannot tell, choose <i>“I can't tell what it is”</i>.</li>
+          <li>Tick the boxes below if it is partly hidden, cut off, or you are unsure it is a separate object.</li>
+          <li>Click a box to select it again. Use zoom for small things.</li>
+          <li>When everything is marked, press <b>“I have marked every object”</b>.</li>
+        </ul></fieldset>
+      <fieldset><legend>Selected box</legend>
+        <div id="noSel" class="muted">Draw a box on the photo, or click one.</div>
+        <div id="selEdit" hidden>
+          <div class="row"><label for="kind">What is it?</label>
+            <select id="kind"><option value="coco">A common object (choose from list)</option><option value="household">A household item</option>
+              <option value="other">Something else (type its name)</option><option value="unknown">I can't tell what it is</option></select></div>
+          <div class="row"><select id="valueSel" aria-label="which object"></select><input type="text" id="valueText" placeholder="name of the object" size="18" aria-label="name of the object"></div>
+          <label class="check"><input type="checkbox" data-flag="occluded"> Partly hidden behind something</label>
+          <label class="check"><input type="checkbox" data-flag="truncated"> Cut off by the edge of the photo</label>
+          <label class="check"><input type="checkbox" data-flag="ambiguous"> Not sure it is a separate object</label>
+          <label class="check"><input type="checkbox" data-flag="group"> A group of similar things in one box</label>
+          <div class="row"><button id="delBtn">Delete this box</button></div>
+        </div></fieldset>
+      <fieldset><legend>Boxes in this photo</legend><div id="objlist" class="muted">none yet</div></fieldset>
+      <fieldset><legend>This photo</legend>
+        <div class="row"><label for="scene">Where was it taken?</label>
+          <select id="scene"><option value="">choose…</option><option value="indoor">Indoors</option><option value="outdoor">Outdoors</option><option value="mixed">Both / can't tell</option></select></div>
+        <div class="row"><label for="note">Note (optional)</label><input type="text" id="note" size="22"></div>
+        <label class="check"><input type="checkbox" id="complete"> I have marked every object in this photo</label>
+        <div class="row"><button class="primary big" id="doneBtn">✓ I have marked every object — next photo</button></div></fieldset>
+    </div>
+
+    <div id="p2panel" hidden>
+      <fieldset><legend>Part 2: what is inside the orange box?</legend>
+        <p class="note" style="margin-top:0">Choose the best answer (or press the number key). You are not told where the box came from.</p>
+        <div id="cats"></div>
+        <p class="note">For “a real object I had not marked”: if the orange box fits the object loosely, first drag a tighter box around the object (optional).</p></fieldset>
+    </div>
+  </aside>
+</main>
+
+<script>
+"use strict";
+const COCO = ["person","bicycle","car","motorcycle","airplane","bus","train","truck","boat","traffic light","fire hydrant","stop sign","parking meter","bench","bird","cat","dog","horse","sheep","cow","elephant","bear","zebra","giraffe","backpack","umbrella","handbag","tie","suitcase","frisbee","skis","snowboard","sports ball","kite","baseball bat","baseball glove","skateboard","surfboard","tennis racket","bottle","wine glass","cup","fork","knife","spoon","bowl","banana","apple","sandwich","orange","broccoli","carrot","hot dog","pizza","donut","cake","chair","couch","potted plant","bed","dining table","toilet","tv","laptop","mouse","remote","keyboard","cell phone","microwave","oven","toaster","sink","refrigerator","book","clock","vase","scissors","teddy bear","hair drier","toothbrush"];
+const HOUSEHOLD = ["toilet roll","keys","wallet","glasses","medicine","shoe","coat","pen","plate"];
+const CATS = ["missed_object","poor_fit","part","group","background_stuff","texture","reflection_shadow","depicted","ambiguous","unresolvable"];
+const CAT_TEXT = {
+  missed_object:["A real object I had not marked","A separate physical thing, and the box is on it"],
+  poor_fit:["A real object, but the box fits it badly","Much too big, too small or off to one side"],
+  part:["Only part of an object","e.g. a handle, a wheel, one leg of a chair"],
+  group:["Several objects together","One box around a pile or a group"],
+  background_stuff:["Background or a surface","Wall, floor, sky, road, grass, a table top"],
+  texture:["A pattern or texture","Stripes, tiles, writing, a printed pattern"],
+  reflection_shadow:["A reflection or a shadow","Not the thing itself"],
+  depicted:["On a screen, poster or photo","A picture of something, not the real thing"],
+  ambiguous:["Could be an object or not","Reasonable people could disagree"],
+  unresolvable:["I can't tell","Too dark, blurry or unclear to judge"]};
+const MIN_PX = 8;
+const PID_RE = /^P2B-[A-HJ-NP-Z2-9]{6}$/;
+const PLACEHOLDERS = ["P2B-AAAAAA","P2B-XXXXXX","P2B-ABCDEF","P2B-234567","P2B-TESTAB","P2B-SAMPLE","P2B-DEMOAB"];
+const SCHEMA = { manifest:"p2b-pilot-manifest-v1", phase1:"p2b-pilot-phase1-v1", review:"p2b-pilot-review-v1", phase2:"p2b-pilot-phase2-v1" };
+const REVIEW_ITEM_KEYS = "box,image_id,review_id";
+const ZOOMS = [1, 1.5, 2, 3, 4];
+function pidOk(p) { return PID_RE.test(p) && !PLACEHOLDERS.includes(p) && new Set(p.slice(4)).size > 1; }
+function utcNow() { return new Date().toISOString().replace(/\.\d{3}Z$/, "Z"); }
+
+const S = { phase:"phase1", manifest:null, bitmaps:new Map(), verified:new Map(), slots:[], idx:0, p1:new Map(),
+            review:null, p2:new Map(), startedAt:null, sel:-1, drag:null, pendingBox:null, zoom:0 };
+const $ = id => document.getElementById(id);
+const cv = $("cv"), ctx = cv.getContext("2d");
+let scale = 1;
+function msg(t, cls) { const m = $("msg"); m.textContent = t; m.className = cls || ""; }
+
+// ---------------------------------------------------------------- autosave and recovery (this computer only)
+const KEY = p => "p2b-pilot:" + p;
+function save() {
+  try { localStorage.setItem(KEY(S.phase), JSON.stringify({ savedAt: utcNow(), idx: S.idx, doc: exportDoc() }));
+        $("autosave").textContent = "Saved automatically at " + new Date().toLocaleTimeString() + "."; } catch (e) { $("autosave").textContent = "Automatic saving is not available here: please save to a file regularly."; }
+}
+function savedState(p) { try { const v = localStorage.getItem(KEY(p)); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function showRestore() {
+  const s = savedState(S.phase);
+  $("restoreBtn").hidden = !s;
+  $("restoreInfo").textContent = s ? ("Saved work found for " + (S.phase === "phase1" ? "Part 1" : "Part 2") + " from " + s.savedAt + ".") : "";
+}
+function loadDoc(d, idx) {
+  if (d.schema === SCHEMA.phase1) { S.p1 = new Map(d.slots.map(s => [s.slot, s])); setPhase("phase1"); }
+  else if (d.schema === SCHEMA.phase2) { S.p2 = new Map(d.labels.map(l => [l.review_id, l])); S.startedAt = d.started_at || null; setPhase("phase2"); }
+  else { msg("This is not a saved work file from this study.", "bad"); return false; }
+  if (d.participant_id) $("pid").value = d.participant_id;
+  S.idx = Math.max(0, Math.min(idx || 0, Math.max(0, count() - 1))); return true;
+}
+$("restoreBtn").onclick = () => { const s = savedState(S.phase); if (s && loadDoc(s.doc, s.idx)) { msg("Your saved work has been restored. Open the study file and photos again if they are not shown.", "ok"); render(); } };
+$("resumeFile").onchange = async e => { try { const d = JSON.parse(await e.target.files[0].text()); if (loadDoc(d, 0)) { msg("Saved work file opened.", "ok"); render(); } }
+  catch (err) { msg("That file could not be read.", "bad"); } };
+
+// ---------------------------------------------------------------- loading
+async function sha256(buf) { const d = await crypto.subtle.digest("SHA-256", buf); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join(""); }
+$("manifestFile").onchange = async e => {
+  let m; try { m = JSON.parse(await e.target.files[0].text()); } catch (err) { msg("The study file could not be read.", "bad"); return; }
+  if (!m || m.schema !== SCHEMA.manifest || !Array.isArray(m.images) || !Array.isArray(m.slots)) { msg("This is not the study file for this pilot.", "bad"); return; }
+  S.manifest = m; S.slots = m.slots; S.idx = Math.min(S.idx, Math.max(0, count() - 1));
+  msg("Study file opened: " + m.slots.length + " photos to look at. Now open the photos.", "ok"); render();
+};
+$("imageFiles").onchange = async e => {
+  if (!S.manifest) { msg("Please open the study file first (step 3).", "bad"); return; }
+  const byName = new Map(S.manifest.images.map(i => [i.file_name, i]));
+  let ok = 0, bad = 0;
+  for (const f of e.target.files) {
+    const ent = byName.get(f.name); if (!ent) { bad++; continue; }
+    const digest = await sha256(await f.arrayBuffer());
+    // A changed file is refused and never shown; a photo already checked from the right bytes stays usable.
+    if (digest !== ent.sha256) { if (!S.verified.get(ent.image_id)) S.verified.set(ent.image_id, false); bad++; continue; }
+    S.verified.set(ent.image_id, true); S.bitmaps.set(ent.image_id, await createImageBitmap(f)); ok++;
+  }
+  msg(ok + " photos checked and opened" + (bad ? (". " + bad + " refused: not part of this study, or changed (fingerprint mismatch)") : "") + ".", bad ? "bad" : "ok"); render();
+};
+$("reviewFile").onchange = async e => {
+  let r; try { r = JSON.parse(await e.target.files[0].text()); } catch (err) { msg("The box list could not be read.", "bad"); return; }
+  if (!r || r.schema !== SCHEMA.review || !Array.isArray(r.items) || typeof r.not_before !== "string") { msg("This is not the box list for this pilot.", "bad"); return; }
+  // Blinding: a box list carrying anything beyond review_id, image_id and box (e.g. which model made it, or its confidence) is refused.
+  if (Object.keys(r).sort().join(",") !== "items,not_before,schema" || !r.items.every(it => it && Object.keys(it).sort().join(",") === REVIEW_ITEM_KEYS)) {
+    msg("This box list contains extra information that must not be shown to you. It has been refused; please tell the operator.", "bad"); return; }
+  const nb = Date.parse(r.not_before);
+  if (!(nb > 0)) { msg("The box list has no valid opening time.", "bad"); return; }
+  if (Date.now() < nb) { msg("Part 2 opens on " + new Date(nb).toLocaleString() + " (at least 48 hours after Part 1 was locked). Please come back then.", "bad"); return; }
+  S.review = r; S.idx = Math.min(S.idx, r.items.length - 1); msg("Box list opened: " + r.items.length + " boxes to judge.", "ok"); render();
+};
+
+// ---------------------------------------------------------------- navigation and phases
+function setPhase(p) { S.phase = p; $("part1Btn").setAttribute("aria-pressed", p === "phase1"); $("part2Btn").setAttribute("aria-pressed", p === "phase2"); S.sel = -1; S.pendingBox = null; }
+$("part1Btn").onclick = () => { setPhase("phase1"); S.idx = 0; showRestore(); render(); };
+$("part2Btn").onclick = () => { setPhase("phase2"); S.idx = 0; showRestore(); render(); };
+$("prevBtn").onclick = () => go(-1);
+$("nextBtn").onclick = () => go(1);
+function go(d) { S.idx = Math.max(0, Math.min(count() - 1, S.idx + d)); S.sel = -1; S.pendingBox = null; save(); render(); }
+function count() { return S.phase === "phase1" ? S.slots.length : (S.review ? S.review.items.length : 0); }
+function curImageId() { return S.phase === "phase1" ? (S.slots[S.idx] || {}).image_id : (S.review && S.review.items[S.idx] ? S.review.items[S.idx].image_id : undefined); }
+function rec() {
+  const s = S.slots[S.idx]; if (!s) return null;
+  if (!S.p1.has(s.slot)) { const ent = S.manifest.images.find(i => i.image_id === s.image_id);
+    S.p1.set(s.slot, { slot:s.slot, image_id:s.image_id, sha256:ent.sha256, scene:"", complete:false, note:"", objects:[] }); }
+  return S.p1.get(s.slot);
+}
+
+// ---------------------------------------------------------------- zoom and drawing
+$("zoomIn").onclick = () => { S.zoom = Math.min(ZOOMS.length - 1, S.zoom + 1); draw(); };
+$("zoomOut").onclick = () => { S.zoom = Math.max(0, S.zoom - 1); draw(); };
+$("zoomFit").onclick = () => { S.zoom = 0; draw(); };
+function toImg(ev) { const r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) * cv.width / r.width / scale, (ev.clientY - r.top) * cv.height / r.height / scale]; }
+cv.onpointerdown = ev => { const id = curImageId(); if (id === undefined || !S.verified.get(id)) return; cv.setPointerCapture(ev.pointerId); S.drag = { a: toImg(ev), b: toImg(ev) }; };
+cv.onpointermove = ev => { if (S.drag) { S.drag.b = toImg(ev); draw(); } };
+cv.onpointerup = ev => {
+  if (!S.drag) return; const [x1, y1] = S.drag.a, [x2, y2] = toImg(ev); S.drag = null;
+  const bm = S.bitmaps.get(curImageId());
+  const box = [Math.max(0, Math.min(x1, x2)), Math.max(0, Math.min(y1, y2)), Math.min(bm.width, Math.max(x1, x2)), Math.min(bm.height, Math.max(y1, y2))].map(v => Math.round(v * 10) / 10);
+  if (box[2] - box[0] < MIN_PX || box[3] - box[1] < MIN_PX) {
+    const hit = pick(x2, y2); if (hit >= 0) { S.sel = hit; render(); } else { draw(); msg("That box is too small to keep (under 8 pixels). Try zooming in.", "bad"); } return; }
+  if (S.phase === "phase1") {
+    const r = rec(); const n = r.objects.length ? Math.max(...r.objects.map(o => +o.oid.slice(1))) + 1 : 1;
+    r.objects.push({ oid: "o" + n, box, type:{ kind:"unknown", value:"" }, flags:{ occluded:false, truncated:false, ambiguous:false, group:false } });
+    S.sel = r.objects.length - 1; r.complete = false; save(); render(); msg("Box added. Now say what it is.");
+  } else { S.pendingBox = box; msg("Tighter box drawn. Now press “A real object I had not marked”."); draw(); }
+};
+function pick(x, y) { if (S.phase !== "phase1") return -1; const r = S.p1.get((S.slots[S.idx] || {}).slot); if (!r) return -1;
+  for (let k = r.objects.length - 1; k >= 0; k--) { const b = r.objects[k].box; if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]) return k; } return -1; }
+function draw() {
+  const id = curImageId(); const bm = S.bitmaps.get(id);
+  $("zoomLbl").textContent = "Zoom " + Math.round(ZOOMS[S.zoom] * 100) + "%";
+  if (!bm) { cv.width = 640; cv.height = 480; ctx.clearRect(0, 0, cv.width, cv.height); return; }
+  const fit = Math.min(1, ($("viewport").clientWidth - 4) / bm.width);
+  scale = fit * ZOOMS[S.zoom]; cv.width = Math.round(bm.width * scale); cv.height = Math.round(bm.height * scale);
+  ctx.drawImage(bm, 0, 0, cv.width, cv.height);
+  const box = (b, c, dash, w) => { ctx.lineWidth = w || 3; ctx.setLineDash(dash || []); ctx.strokeStyle = c; ctx.strokeRect(b[0] * scale, b[1] * scale, (b[2] - b[0]) * scale, (b[3] - b[1]) * scale); };
+  if (S.phase === "phase1") { const r = S.p1.get((S.slots[S.idx] || {}).slot); if (r) r.objects.forEach((o, k) => box(o.box, k === S.sel ? "#0b57d0" : "#ff6d00", o.flags.ambiguous ? [6, 4] : null, k === S.sel ? 4 : 3)); }
+  else if (S.review) { box(S.review.items[S.idx].box, "#ff6d00", null, 4); if (S.pendingBox) box(S.pendingBox, "#0b57d0", [6, 4]); }
+  if (S.drag) { const [a, b] = [S.drag.a, S.drag.b]; box([Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])], "#0b57d0", [4, 3], 2); }
+}
+
+// ---------------------------------------------------------------- Part 1 editing
+function selObj() { const r = S.p1.get((S.slots[S.idx] || {}).slot); return r && S.sel >= 0 ? r.objects[S.sel] : null; }
+$("kind").onchange = () => { const o = selObj(); if (!o) return; const k = $("kind").value;
+  o.type = { kind:k, value: k === "coco" ? COCO[0] : k === "household" ? HOUSEHOLD[0] : "" }; save(); render(); };
+$("valueSel").onchange = () => { const o = selObj(); if (o) { o.type.value = $("valueSel").value; save(); renderList(); } };
+$("valueText").oninput = () => { const o = selObj(); if (o) { o.type.value = $("valueText").value; save(); renderList(); } };
+document.querySelectorAll("[data-flag]").forEach(cb => cb.onchange = () => { const o = selObj(); if (o) { o.flags[cb.dataset.flag] = cb.checked; save(); renderList(); draw(); } });
+$("delBtn").onclick = () => { const r = rec(); if (r && S.sel >= 0) { r.objects.splice(S.sel, 1); S.sel = -1; save(); render(); } };
+$("scene").onchange = () => { const r = rec(); if (r) { r.scene = $("scene").value; save(); } };
+$("note").oninput = () => { const r = rec(); if (r) { r.note = $("note").value; save(); } };
+$("complete").onchange = () => { const r = rec(); if (r) { r.complete = $("complete").checked; save(); render(); } };
+$("doneBtn").onclick = () => { const r = rec(); if (!r) return;
+  if (!r.scene) { msg("Please say where the photo was taken first.", "bad"); return; }
+  r.complete = true; save(); if (S.idx < count() - 1) go(1); else { render(); msg("That was the last photo. Please save your work to a file.", "ok"); } };
+
+// ---------------------------------------------------------------- Part 2 judging
+CATS.forEach((c, k) => { const b = document.createElement("button"); b.className = "cat"; b.dataset.cat = c;
+  b.innerHTML = "<b>" + ((k + 1) % 10) + ".</b> " + CAT_TEXT[c][0] + "<small>" + CAT_TEXT[c][1] + "</small>"; b.onclick = () => label(c); $("cats").appendChild(b); });
+document.addEventListener("keydown", ev => { if (S.phase === "phase2" && /^[0-9]$/.test(ev.key) && !["INPUT", "SELECT"].includes(document.activeElement.tagName)) label(CATS[(+ev.key + 9) % 10]); });
+function label(c) {
+  if (!S.review) { msg("Please open the box list first (step 5).", "bad"); return; }
+  const it = S.review.items[S.idx];
+  if (!S.verified.get(it.image_id)) { msg("This photo has not been opened and checked yet (step 4).", "bad"); return; }
+  const l = { review_id: it.review_id, category: c };
+  if (c === "missed_object") l.box = S.pendingBox || it.box.slice();
+  if (!S.startedAt) S.startedAt = utcNow();
+  S.p2.set(it.review_id, l); S.pendingBox = null; save();
+  if (S.idx < count() - 1) S.idx++; else msg("That was the last box. Please save your work to a file.", "ok");
+  render();
+}
+
+// ---------------------------------------------------------------- export
+function exportDoc() {
+  const pid = $("pid").value.trim();
+  if (S.phase === "phase1") return { schema:SCHEMA.phase1, role:"O", participant_id:pid, slots:[...S.p1.values()].sort((a, b) => a.slot - b.slot) };
+  return { schema:SCHEMA.phase2, role:"O", participant_id:pid, started_at:S.startedAt, labels:[...S.p2.values()] };
+}
+$("exportBtn").onclick = () => {
+  const pid = $("pid").value.trim();
+  if (!pidOk(pid)) { msg("Please enter your participant ID (step 1) before saving to a file.", "bad"); return; }
+  if (S.phase === "phase2" && !S.startedAt) { msg("Answer at least one box before saving Part 2.", "bad"); return; }
+  const d = exportDoc(); const blob = new Blob([JSON.stringify(d, null, 1)], { type:"application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "pilot-part" + (S.phase === "phase1" ? "1" : "2") + "-" + pid + ".json"; document.body.appendChild(a); a.click(); a.remove();
+  const left = S.phase === "phase1" ? S.slots.length - [...S.p1.values()].filter(s => s.complete).length : count() - S.p2.size;
+  msg("Saved as " + a.download + "." + (left > 0 ? " " + left + (S.phase === "phase1" ? " photos are" : " boxes are") + " not finished yet." : " Everything is finished: please send this file to the operator."), "ok");
+};
+
+// ---------------------------------------------------------------- display
+function render() {
+  const p1 = S.phase === "phase1"; const n = count();
+  $("p1panel").hidden = !p1; $("p2panel").hidden = p1; $("reviewStep").hidden = p1;
+  const done = p1 ? [...S.p1.values()].filter(s => s.complete).length : (S.review ? S.review.items.filter(it => S.p2.has(it.review_id)).length : S.p2.size);
+  // Photo identity numbers are never shown (hidden repeats must stay hidden).
+  $("pos").textContent = n ? ((p1 ? "Photo " : "Box ") + (S.idx + 1) + " of " + n + " · " + done + (p1 ? " photos finished" : " boxes answered")) : (p1 ? "No photo open yet." : "No box list open yet.");
+  $("bar").max = Math.max(1, n); $("bar").value = done;
+  const id = curImageId(); const v = S.verified.get(id);
+  $("verify").innerHTML = id === undefined ? "" : v === undefined ? '<span class="muted">photo not opened yet</span>' : v ? '<span class="ok">✓ photo checked</span>' : '<span class="bad">✗ photo refused (changed)</span>';
+  if (p1 && S.manifest && S.slots[S.idx]) { const r = rec(); $("scene").value = r.scene; $("note").value = r.note; $("complete").checked = r.complete; }
+  const o = p1 ? selObj() : null;
+  $("noSel").hidden = !!o; $("selEdit").hidden = !o;
+  if (o) {
+    $("kind").value = o.type.kind;
+    const opts = o.type.kind === "household" ? HOUSEHOLD : COCO;
+    $("valueSel").innerHTML = opts.map(x => "<option>" + x + "</option>").join("");
+    $("valueSel").hidden = !(o.type.kind === "coco" || o.type.kind === "household");
+    $("valueText").hidden = o.type.kind !== "other";
+    if (!$("valueSel").hidden) $("valueSel").value = o.type.value;
+    $("valueText").value = o.type.kind === "other" ? o.type.value : "";
+    document.querySelectorAll("[data-flag]").forEach(cb => cb.checked = !!o.flags[cb.dataset.flag]);
+  }
+  if (!p1) { const cur = S.review && S.review.items[S.idx]; const l = cur && S.p2.get(cur.review_id);
+    document.querySelectorAll("button.cat").forEach(b => b.classList.toggle("chosen", !!l && b.dataset.cat === l.category)); }
+  renderList(); draw();
+}
+const KIND_TEXT = { coco:"", household:"", other:"", unknown:"can't tell what it is" };
+function renderList() {
+  if (S.phase !== "phase1") return; const r = S.p1.get((S.slots[S.idx] || {}).slot); const L = $("objlist");
+  if (!r || !r.objects.length) { L.textContent = "none yet"; return; }
+  L.innerHTML = ""; r.objects.forEach((o, k) => { const d = document.createElement("div"); d.className = k === S.sel ? "sel" : ""; d.tabIndex = 0;
+    const f = Object.keys(o.flags).filter(x => o.flags[x]);
+    d.textContent = "Box " + (k + 1) + ": " + (o.type.value || KIND_TEXT[o.type.kind] || "not named yet") + (f.length ? "  (" + f.join(", ") + ")" : "");
+    d.onclick = () => { S.sel = k; render(); }; d.onkeydown = e => { if (e.key === "Enter") { S.sel = k; render(); } }; L.appendChild(d); });
+}
+window.addEventListener("resize", draw);
+showRestore(); render();
+</script>
+</body>
+</html>

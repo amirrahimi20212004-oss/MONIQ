@@ -1,0 +1,42 @@
+[
+ {
+  "stage": "P0",
+  "at": "2026-12-01T09:00:00Z",
+  "files": {
+   "protocol": "246b1ac92896e2d782c24cf61b4725f5318686d3d356022cdebd62c172cee701"
+  }
+ },
+ {
+  "stage": "P-sel",
+  "at": "2026-12-01T10:00:00Z",
+  "files": {
+   "manifest.json": "6500cae40b478a4c8e20ac9121f3f90f133ba1b3f11bf7f0eace8feb2d4ba1e8",
+   "observer.json": "7c3686037bf07085428c286bf4e5ed4beb5d83ede6948f6c6fade314ba2a7249"
+  }
+ },
+ {
+  "stage": "P1",
+  "at": "2026-12-10T18:00:00Z",
+  "files": {
+   "gt_o1.json": "f7bf191f36561820e2220027736be6dcf77025fb947635a7530b28d37ed4bee1",
+   "phase1.json": "596fa346d82d52a94e0fc9316853c5a6945d60f48f01132ab6884a6e9a16188c"
+  }
+ },
+ {
+  "stage": "P-inf",
+  "at": "2026-12-11T12:00:00Z",
+  "files": {
+   "key.json": "785aa0b1a9f5ef5cd72b228377b1f16ed63330b0ffde0343428059ba2ce4bb5c",
+   "proposals.json": "0ecb0cda7489e2a31727605bf9955cdf0742ec713c96ef4d4ac8ee1e4c16d88c",
+   "review.json": "b70701853b6e8cc3573dc2c5f575549446e42838a882c3714e2feafe063fa1c4"
+  }
+ },
+ {
+  "stage": "P2",
+  "at": "2026-12-14T17:00:00Z",
+  "files": {
+   "gt_o2.json": "252f2c784c5caa3ecdebf639218049c5eda931f394f077d5d3f8a35b9608e7f1",
+   "phase2.json": "4dcfc106268c4ef9f8399f62975cc44c4e8d8775b3c8ea9d495d70e88f76eab2"
+  }
+ }
+]
