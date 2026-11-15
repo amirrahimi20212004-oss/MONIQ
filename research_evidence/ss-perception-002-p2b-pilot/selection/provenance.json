@@ -1,0 +1,3067 @@
+{
+ "stage": "P2-B pilot Stage 1 (download and integrity only)",
+ "p0_lock": {
+  "stage": "P0",
+  "at": "2026-11-15T17:44:39Z",
+  "files": {
+   "protocol": "8e5b329e7fbcbebbfe6f8e93fe4b2a5e860c6d9ad74b1b7080e96817e893fc3d"
+  }
+ },
+ "dataset": {
+  "name": "COCO test2017",
+  "info": {
+   "description": "COCO 2017 Dataset",
+   "url": "http://cocodataset.org",
+   "version": "1.0",
+   "year": 2017,
+   "contributor": "COCO Consortium",
+   "date_created": "2017/09/01"
+  },
+  "images_in_metadata": 40670,
+  "metadata_url": "https://s3.amazonaws.com/images.cocodataset.org/annotations/image_info_test2017.zip",
+  "metadata_zip_sha256": "e52f412dd7195ac8f98d782b44c6dd30ea10241e9f42521f67610fbe055a74f8",
+  "metadata_zip_bytes": 1144034,
+  "metadata_zip_headers": {
+   "etag": "85da7065e5e600ebfee8af1edb634eb5",
+   "last_modified": "Tue, 10 Jul 2018 17:58:19 GMT",
+   "content_length": 1144034,
+   "status": 200
+  },
+  "metadata_zip_checks": {
+   "etag_matches_protocol": true,
+   "bytes_match_protocol": true,
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true
+  },
+  "zip_members": [
+   "annotations/image_info_test-dev2017.json",
+   "annotations/image_info_test2017.json"
+  ],
+  "member_used": "annotations/image_info_test2017.json",
+  "member_sha256": "e548af66a7d55129cc48250fbff3d24b0ba915e8ecbcf4f12f9e656344a3e9ae",
+  "licences": [
+   {
+    "url": "http://creativecommons.org/licenses/by-nc-sa/2.0/",
+    "id": 1,
+    "name": "Attribution-NonCommercial-ShareAlike License"
+   },
+   {
+    "url": "http://creativecommons.org/licenses/by-nc/2.0/",
+    "id": 2,
+    "name": "Attribution-NonCommercial License"
+   },
+   {
+    "url": "http://creativecommons.org/licenses/by-nc-nd/2.0/",
+    "id": 3,
+    "name": "Attribution-NonCommercial-NoDerivs License"
+   },
+   {
+    "url": "http://creativecommons.org/licenses/by/2.0/",
+    "id": 4,
+    "name": "Attribution License"
+   },
+   {
+    "url": "http://creativecommons.org/licenses/by-sa/2.0/",
+    "id": 5,
+    "name": "Attribution-ShareAlike License"
+   },
+   {
+    "url": "http://creativecommons.org/licenses/by-nd/2.0/",
+    "id": 6,
+    "name": "Attribution-NoDerivs License"
+   },
+   {
+    "url": "http://flickr.com/commons/usage/",
+    "id": 7,
+    "name": "No known copyright restrictions"
+   },
+   {
+    "url": "http://www.usa.gov/copyright.shtml",
+    "id": 8,
+    "name": "United States Government Work"
+   }
+  ]
+ },
+ "selection": {
+  "rule": "p2b_pilot.select_images: SHA-256('ss-perception-002-p2b-pilot-v1:<id>') ascending, excluding the 95 images of the formal P2-B selection (p2b.select_images, salt 'ss-perception-002-p2b-v1', unchanged); first 5 practice, next 80 study, next 10 reserve",
+  "formal_p2b_selection_excluded": [
+   19,
+   6525,
+   20378,
+   24818,
+   27355,
+   30700,
+   34145,
+   39678,
+   40802,
+   44271,
+   53314,
+   56153,
+   82446,
+   90916,
+   91479,
+   112374,
+   113222,
+   125052,
+   128118,
+   128496,
+   133299,
+   141439,
+   152453,
+   161912,
+   164182,
+   165411,
+   168614,
+   182066,
+   190145,
+   195678,
+   198716,
+   207641,
+   208187,
+   211269,
+   211820,
+   217837,
+   227419,
+   245637,
+   247420,
+   252650,
+   254094,
+   256842,
+   266096,
+   268377,
+   278124,
+   294091,
+   300824,
+   309416,
+   317071,
+   320277,
+   325136,
+   331099,
+   339027,
+   349996,
+   353196,
+   371393,
+   378295,
+   389636,
+   400574,
+   406576,
+   407172,
+   412814,
+   420383,
+   427424,
+   435351,
+   439437,
+   445413,
+   454309,
+   454980,
+   458264,
+   466629,
+   467839,
+   469656,
+   469984,
+   473446,
+   476746,
+   479052,
+   480308,
+   484393,
+   489485,
+   498974,
+   505821,
+   506600,
+   513157,
+   527126,
+   528103,
+   532588,
+   532925,
+   541066,
+   544651,
+   546505,
+   573863,
+   577523,
+   580131,
+   581410
+  ],
+  "replacements": [],
+  "phase1_slots": "p2b_pilot.phase1_slots: 88 slots, 8 hidden repeats"
+ },
+ "independence": {
+  "previous_ids_checked": 5000,
+  "previous_sha256_checked": 5000,
+  "id_overlap": [],
+  "content_overlap": [],
+  "formal_p2b_overlap": [],
+  "duplicate_sha256_within_selection": false,
+  "problems": []
+ },
+ "images": [
+  {
+   "image_id": 34767,
+   "file_name": "000000034767.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000034767.jpg",
+   "bytes": 159979,
+   "sha256": "ad869b07fadfca7ecfb58bc12231158ca9ace72eadf1fc03cacbd1865a374f70",
+   "s3_etag": "64aa22732fdb6402ad31170126391c41",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:20:42 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    480,
+    640
+   ],
+   "metadata_wh": [
+    480,
+    640
+   ],
+   "licence": 3,
+   "date_captured": "2013-11-16 20:16:53",
+   "dimensions_match_metadata": true,
+   "part": "practice"
+  },
+  {
+   "image_id": 534853,
+   "file_name": "000000534853.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000534853.jpg",
+   "bytes": 276144,
+   "sha256": "9c80e9c88b786378e62bd8fe965f58a80d7e314b5c8609c240720bd2bd3ab3e3",
+   "s3_etag": "37dc9794deeb698a147c9c28de1c5386",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:39:35 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    640
+   ],
+   "metadata_wh": [
+    640,
+    640
+   ],
+   "licence": 3,
+   "date_captured": "2013-11-17 00:08:43",
+   "dimensions_match_metadata": true,
+   "part": "practice"
+  },
+  {
+   "image_id": 484461,
+   "file_name": "000000484461.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000484461.jpg",
+   "bytes": 115947,
+   "sha256": "cf1b51f8a6c1f4935a1fc290d0409ae31c569d032be2cf3981818b4e275343f2",
+   "s3_etag": "5786c34bd4f51753f335ab7acdd1c457",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:37:41 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    329
+   ],
+   "metadata_wh": [
+    640,
+    329
+   ],
+   "licence": 2,
+   "date_captured": "2013-11-23 04:42:37",
+   "dimensions_match_metadata": true,
+   "part": "practice"
+  },
+  {
+   "image_id": 423911,
+   "file_name": "000000423911.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000423911.jpg",
+   "bytes": 128485,
+   "sha256": "a884c453d8e2972bc15f2139ff94648f46a64eb7a1fa7ce022a393a4a2fe9a2b",
+   "s3_etag": "02977acb25365968ac07ddebc2bab2ae",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:35:24 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    500,
+    383
+   ],
+   "metadata_wh": [
+    500,
+    383
+   ],
+   "licence": 6,
+   "date_captured": "2013-11-14 20:37:47",
+   "dimensions_match_metadata": true,
+   "part": "practice"
+  },
+  {
+   "image_id": 26610,
+   "file_name": "000000026610.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000026610.jpg",
+   "bytes": 127601,
+   "sha256": "8a245b222f715af3a457d9ab3ac46bc39540493828b3d88da6d44b9dfb75a93f",
+   "s3_etag": "f94a0f1e69f351fbec824ffc1aacf9c2",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:20:25 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    375,
+    500
+   ],
+   "metadata_wh": [
+    375,
+    500
+   ],
+   "licence": 2,
+   "date_captured": "2013-11-22 19:05:09",
+   "dimensions_match_metadata": true,
+   "part": "practice"
+  },
+  {
+   "image_id": 81391,
+   "file_name": "000000081391.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000081391.jpg",
+   "bytes": 157448,
+   "sha256": "11a0304ccf501575c1bbb18736c76e4552da1d06ebd5a00d22a03282c0d9b72e",
+   "s3_etag": "8a64dca6074765705b954e7a86cfc235",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:22:29 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    427
+   ],
+   "metadata_wh": [
+    640,
+    427
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-17 15:58:51",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 441688,
+   "file_name": "000000441688.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000441688.jpg",
+   "bytes": 79979,
+   "sha256": "86aceeddc85720701516f5366fcf905813616e4d626d5477a84ab092af83d2b5",
+   "s3_etag": "1da612b6f7b73f75e26cbb618cf732d8",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:36:04 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    480,
+    640
+   ],
+   "metadata_wh": [
+    480,
+    640
+   ],
+   "licence": 4,
+   "date_captured": "2013-11-24 12:11:34",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 519408,
+   "file_name": "000000519408.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000519408.jpg",
+   "bytes": 168071,
+   "sha256": "04890d7bd6cd5fc338f4214eff901c1a3ae6bcf0cb76a0d151db806a7a3a0905",
+   "s3_etag": "a44f4407e5c3cde05f5921936e8bcafe",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:39:00 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    425
+   ],
+   "metadata_wh": [
+    640,
+    425
+   ],
+   "licence": 2,
+   "date_captured": "2013-11-21 20:19:04",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 424491,
+   "file_name": "000000424491.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000424491.jpg",
+   "bytes": 195647,
+   "sha256": "cb3e6448cd9f3fee345f847d0c8f282717f6b14c4f1af403eb6b44fa50473652",
+   "s3_etag": "047d251fe554cc62d13b4b9c21475282",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:35:25 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    480
+   ],
+   "metadata_wh": [
+    640,
+    480
+   ],
+   "licence": 2,
+   "date_captured": "2013-11-17 00:54:59",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 355644,
+   "file_name": "000000355644.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000355644.jpg",
+   "bytes": 212218,
+   "sha256": "71aa696fb52e3fe8cf5ed0349091082811c3b8cf129c3a20f8dc1a399e30a422",
+   "s3_etag": "7424ad02b932b4efb28c077ccbe3be01",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:32:50 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    538,
+    640
+   ],
+   "metadata_wh": [
+    538,
+    640
+   ],
+   "licence": 2,
+   "date_captured": "2013-11-20 20:32:42",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 334181,
+   "file_name": "000000334181.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000334181.jpg",
+   "bytes": 107211,
+   "sha256": "70da3e0ff4caa7195ad9b184c732442d01c1d786a3bbae2f28ca2fac92fa59f8",
+   "s3_etag": "ed0df307e18b1e317639cee955be506b",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:32:01 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    414
+   ],
+   "metadata_wh": [
+    640,
+    414
+   ],
+   "licence": 3,
+   "date_captured": "2013-11-24 01:28:00",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 330774,
+   "file_name": "000000330774.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000330774.jpg",
+   "bytes": 170624,
+   "sha256": "ee33a6bb1c3f721288cf789740cdc869f52ccba9fac374f0c6eb1443581a194a",
+   "s3_etag": "54d6f6b85938fa975079cd7fa6e2c51d",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:31:53 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    457
+   ],
+   "metadata_wh": [
+    640,
+    457
+   ],
+   "licence": 5,
+   "date_captured": "2013-11-20 22:10:29",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 527826,
+   "file_name": "000000527826.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000527826.jpg",
+   "bytes": 90736,
+   "sha256": "b386f2be1e3d57a013f5f40eab26aee601ce86be12cefea0dd75fefea493f3a6",
+   "s3_etag": "117a55869c8b4d384882c4406425837a",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:39:19 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    480
+   ],
+   "metadata_wh": [
+    640,
+    480
+   ],
+   "licence": 4,
+   "date_captured": "2013-11-21 23:18:41",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 460671,
+   "file_name": "000000460671.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000460671.jpg",
+   "bytes": 73133,
+   "sha256": "58e3c30abd9b51c2fc52569f82df58f22ea5d4f1a2dde2436d04c2ca6ff2d5a7",
+   "s3_etag": "39f16ae9b76f4954e11a93c18a16831f",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:36:48 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    425
+   ],
+   "metadata_wh": [
+    640,
+    425
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-19 21:31:42",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 23762,
+   "file_name": "000000023762.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000023762.jpg",
+   "bytes": 182450,
+   "sha256": "fa4ec40ecf0c1d54f4229d551efb18e300f7741c486b514076c701ba67cd149f",
+   "s3_etag": "3196b9a7fff784134ee4ad312da4df18",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:20:18 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    480,
+    640
+   ],
+   "metadata_wh": [
+    480,
+    640
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-24 19:44:05",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 375210,
+   "file_name": "000000375210.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000375210.jpg",
+   "bytes": 217100,
+   "sha256": "57b499eec26d1c4f91d5a09dd20ee9e2fe52d497cc4407e8f9a12efa145d511a",
+   "s3_etag": "70f72ef6d2df4bb768045c259f2a7b0c",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:33:34 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    480,
+    640
+   ],
+   "metadata_wh": [
+    480,
+    640
+   ],
+   "licence": 6,
+   "date_captured": "2013-11-16 23:13:27",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 234922,
+   "file_name": "000000234922.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000234922.jpg",
+   "bytes": 143222,
+   "sha256": "01a1eed474f0fe64326d273c4ec5fd1ae78e731a2b0b8950829cffd4bffb7b67",
+   "s3_etag": "c04208d36f91ed0f75094b9fc0868bee",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:28:19 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    480
+   ],
+   "metadata_wh": [
+    640,
+    480
+   ],
+   "licence": 3,
+   "date_captured": "2013-11-20 00:07:07",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 202314,
+   "file_name": "000000202314.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000202314.jpg",
+   "bytes": 174572,
+   "sha256": "e0f5387210c2b4542a99ded7db4c41678240a25a7d4acf4126ebf68bda6e1682",
+   "s3_etag": "a42480a7ec4d1325f4b458c58a5e5a65",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:27:04 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    529,
+    640
+   ],
+   "metadata_wh": [
+    529,
+    640
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-20 05:15:37",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 459656,
+   "file_name": "000000459656.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000459656.jpg",
+   "bytes": 149469,
+   "sha256": "5874cc36ad965296034d0664ba460c757c523adaee3d7dfa66c226ddc4acd7e5",
+   "s3_etag": "645b194a425c81863b888abd92b30a48",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:36:45 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    381
+   ],
+   "metadata_wh": [
+    640,
+    381
+   ],
+   "licence": 3,
+   "date_captured": "2013-11-14 13:06:01",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 170018,
+   "file_name": "000000170018.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000170018.jpg",
+   "bytes": 229802,
+   "sha256": "813e0bb82232425e0252f2667842fa5e5bc06f5acd3dc4beda64867eba96ee4a",
+   "s3_etag": "512975de50ad3a8fe84a274a70976dfd",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:25:51 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    480
+   ],
+   "metadata_wh": [
+    640,
+    480
+   ],
+   "licence": 4,
+   "date_captured": "2013-11-21 05:18:13",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 331408,
+   "file_name": "000000331408.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000331408.jpg",
+   "bytes": 266072,
+   "sha256": "20157ec459932f655fe51ea76dd8e49c989aa52ba4033ea04a7e7749804685d2",
+   "s3_etag": "240c917fa131c4443821c773c986790e",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:31:55 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    426
+   ],
+   "metadata_wh": [
+    640,
+    426
+   ],
+   "licence": 4,
+   "date_captured": "2013-11-18 04:32:42",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 196522,
+   "file_name": "000000196522.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000196522.jpg",
+   "bytes": 222320,
+   "sha256": "5e8dd3ae18035f80726ba31c8f8c65d83e5af89f04c8d82b4a2928c657f4c233",
+   "s3_etag": "c08cd799ae98dade38c41f0d7dfd9986",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:26:51 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    612,
+    612
+   ],
+   "metadata_wh": [
+    612,
+    612
+   ],
+   "licence": 3,
+   "date_captured": "2013-11-14 18:57:32",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 70666,
+   "file_name": "000000070666.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000070666.jpg",
+   "bytes": 115403,
+   "sha256": "d8664d2e2b215d58cef44537e4a2286ee3910c008944fba059b4115404231822",
+   "s3_etag": "379fc6ac667e784188b178ff84b6ef50",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:22:03 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    480
+   ],
+   "metadata_wh": [
+    640,
+    480
+   ],
+   "licence": 2,
+   "date_captured": "2013-11-15 01:51:20",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 446525,
+   "file_name": "000000446525.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000446525.jpg",
+   "bytes": 96337,
+   "sha256": "a5f30cc6a2d14ec38a293cb968014ae73c073a2f7010b34149266cdecfac5adc",
+   "s3_etag": "716c2355685f35556f8b9a68b820f9c3",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:36:15 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    480
+   ],
+   "metadata_wh": [
+    640,
+    480
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-20 08:03:23",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 225095,
+   "file_name": "000000225095.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000225095.jpg",
+   "bytes": 78302,
+   "sha256": "c34fe6dd0e2861de66f08505a727d856ecc870cd2f9f6c28569bdb995ea91daa",
+   "s3_etag": "92465bf6a70df7199c0ce35e804c7c23",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:27:56 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    425,
+    640
+   ],
+   "metadata_wh": [
+    425,
+    640
+   ],
+   "licence": 3,
+   "date_captured": "2013-11-25 21:03:16",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 509799,
+   "file_name": "000000509799.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000509799.jpg",
+   "bytes": 188560,
+   "sha256": "a8f695995b3d699ef69fd2200cd41b7929082954c1d37fa137816344627fd3f6",
+   "s3_etag": "401163b0bc3d54c378dfd355ba0515ca",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:38:38 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    501
+   ],
+   "metadata_wh": [
+    640,
+    501
+   ],
+   "licence": 2,
+   "date_captured": "2013-11-23 01:20:14",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 289228,
+   "file_name": "000000289228.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000289228.jpg",
+   "bytes": 149904,
+   "sha256": "5c310c1b7632f6ad2471341e29301f081a98916df7acf61cf00a2ed8eb6c4273",
+   "s3_etag": "24f86bcdd0b9f9bf4e3f49e0b626c77e",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:30:22 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    636,
+    640
+   ],
+   "metadata_wh": [
+    636,
+    640
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-20 16:51:03",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 101231,
+   "file_name": "000000101231.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000101231.jpg",
+   "bytes": 154718,
+   "sha256": "1e3cd739cd55685c05a1851f19900c4c2eee66a6e6f24634f65db7808a7df6c8",
+   "s3_etag": "8519b576328e359a60e7227dbd82ad7a",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:23:15 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    480
+   ],
+   "metadata_wh": [
+    640,
+    480
+   ],
+   "licence": 2,
+   "date_captured": "2013-11-19 20:23:46",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 176968,
+   "file_name": "000000176968.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000176968.jpg",
+   "bytes": 84363,
+   "sha256": "e7ba7c6f7bd8f7f8d56aa354887f154f2e9b9b4baac09ef5dc87cfd9f8dc7d10",
+   "s3_etag": "7d8a70ffd12907102ebfe7b270b17fb3",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:26:06 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    480
+   ],
+   "metadata_wh": [
+    640,
+    480
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-19 20:59:24",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 65331,
+   "file_name": "000000065331.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000065331.jpg",
+   "bytes": 200542,
+   "sha256": "96a64eb2541e36336433576d7b5cfd39849af057ed2baf129da223661dfb7ac9",
+   "s3_etag": "af9250299e03c8d8769fd2c6f15d20e8",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:21:52 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    448,
+    640
+   ],
+   "metadata_wh": [
+    448,
+    640
+   ],
+   "licence": 6,
+   "date_captured": "2013-11-18 03:26:02",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 406262,
+   "file_name": "000000406262.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000406262.jpg",
+   "bytes": 125455,
+   "sha256": "2e836b9f576a36dea6ba6f2950dd32e5858ae6ecd723a0557cb77972bfb02a87",
+   "s3_etag": "264060f9ab00b288ab494de4463282b3",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:34:44 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    426,
+    640
+   ],
+   "metadata_wh": [
+    426,
+    640
+   ],
+   "licence": 6,
+   "date_captured": "2013-11-15 13:26:09",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 456620,
+   "file_name": "000000456620.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000456620.jpg",
+   "bytes": 157320,
+   "sha256": "b6f38f98d5d1e21f1aa3c87defc071777a3335163823edccc1d0bb9d689b5bbe",
+   "s3_etag": "d82f883c61c57085945312754774401f",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:36:38 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    427
+   ],
+   "metadata_wh": [
+    640,
+    427
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-24 03:29:04",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 210745,
+   "file_name": "000000210745.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000210745.jpg",
+   "bytes": 172278,
+   "sha256": "1179c19262d6a0caf0278fa6521ff2c562634a66d4fced6e8e42746f3ad403d7",
+   "s3_etag": "ebafa4231d0bfb35bb8b2a2b027e68b9",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:27:23 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    411
+   ],
+   "metadata_wh": [
+    640,
+    411
+   ],
+   "licence": 2,
+   "date_captured": "2013-11-18 20:40:16",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 103950,
+   "file_name": "000000103950.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000103950.jpg",
+   "bytes": 247456,
+   "sha256": "07a9b640fc4c97999a2c0c292b566a3a9b2263438e73acaae7d2df0f6c14f6cd",
+   "s3_etag": "4de32b811623f300eb8be37897a7e40e",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:23:21 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    618
+   ],
+   "metadata_wh": [
+    640,
+    618
+   ],
+   "licence": 4,
+   "date_captured": "2013-11-17 01:53:27",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 483753,
+   "file_name": "000000483753.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000483753.jpg",
+   "bytes": 76306,
+   "sha256": "147c23e7f9eb47ea8085653543acc18f7668dbd783299f3572d8b601c00811a8",
+   "s3_etag": "2e56d5d3237e5f5916a6843de1835786",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:37:40 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    480
+   ],
+   "metadata_wh": [
+    640,
+    480
+   ],
+   "licence": 2,
+   "date_captured": "2013-11-22 03:03:42",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 425949,
+   "file_name": "000000425949.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000425949.jpg",
+   "bytes": 115113,
+   "sha256": "e83d63b8779e8cc21366c62ae6c482d0687c22e5bc7fe2d4c0b3123e99ad1861",
+   "s3_etag": "83779881ae6933e4ec841ebc48379b3e",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:35:29 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    500,
+    375
+   ],
+   "metadata_wh": [
+    500,
+    375
+   ],
+   "licence": 3,
+   "date_captured": "2013-11-20 19:00:44",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 405551,
+   "file_name": "000000405551.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000405551.jpg",
+   "bytes": 177424,
+   "sha256": "73a1694b37a81731c9182bfcdbaf71cf9260386a67aeaf91708eda046e984a0e",
+   "s3_etag": "e45861ca0c9e8368cafdb2e666d4c088",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:34:43 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    427
+   ],
+   "metadata_wh": [
+    640,
+    427
+   ],
+   "licence": 2,
+   "date_captured": "2013-11-19 20:58:15",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 77410,
+   "file_name": "000000077410.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000077410.jpg",
+   "bytes": 132727,
+   "sha256": "4a1f1152e1d118ea4f6c800e840c45dc51e002ab9f664495b3bdd092d84909fb",
+   "s3_etag": "a6fcdc6d4a4e836cfcb9de1e0c768dd6",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:22:20 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    449
+   ],
+   "metadata_wh": [
+    640,
+    449
+   ],
+   "licence": 3,
+   "date_captured": "2013-11-19 18:48:11",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 538906,
+   "file_name": "000000538906.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000538906.jpg",
+   "bytes": 159736,
+   "sha256": "43a19a2f561040ffef00649ff2d61be1e32cb72235c44820858b893764795677",
+   "s3_etag": "b3c5e974facc225cb04fea279aa365f2",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:39:45 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    480
+   ],
+   "metadata_wh": [
+    640,
+    480
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-19 23:26:06",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 439269,
+   "file_name": "000000439269.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000439269.jpg",
+   "bytes": 125400,
+   "sha256": "70821df634e3251ee7f47baa2c6f1acbbafafefc9cd9bcf2cec3d0198186495e",
+   "s3_etag": "ee600804114a0691b1e987622d73e45d",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:35:59 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    543
+   ],
+   "metadata_wh": [
+    640,
+    543
+   ],
+   "licence": 3,
+   "date_captured": "2013-11-24 10:35:22",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 344161,
+   "file_name": "000000344161.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000344161.jpg",
+   "bytes": 163194,
+   "sha256": "ea1f162351841774b96e9cc929ff6601ac3cb64c81e23ec1aebd01d61b74ebed",
+   "s3_etag": "f64f69bd17f81c30b414f2c25edd07ba",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:32:22 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    480
+   ],
+   "metadata_wh": [
+    640,
+    480
+   ],
+   "licence": 4,
+   "date_captured": "2013-11-16 17:27:18",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 558225,
+   "file_name": "000000558225.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000558225.jpg",
+   "bytes": 86320,
+   "sha256": "d556e183f95aa0b1138c7d1fcb160b1a95449a7d279dfc822cfabf355f3cced4",
+   "s3_etag": "e71964eddf9971a017d93dd0c406dc37",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:40:29 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    424
+   ],
+   "metadata_wh": [
+    640,
+    424
+   ],
+   "licence": 3,
+   "date_captured": "2013-11-14 21:45:04",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 396471,
+   "file_name": "000000396471.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000396471.jpg",
+   "bytes": 228838,
+   "sha256": "8bdd442a7750abfa3058044e5334632b9b02257541b2e3b163cd66475ff40574",
+   "s3_etag": "d3a4cebc35a4d8171bf99577fdac82bb",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:34:22 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    428,
+    640
+   ],
+   "metadata_wh": [
+    428,
+    640
+   ],
+   "licence": 2,
+   "date_captured": "2013-11-24 13:21:51",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 116437,
+   "file_name": "000000116437.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000116437.jpg",
+   "bytes": 56100,
+   "sha256": "8cd65925c7f6aca3d7e1fd26428acdc8a77f92db3ae99b563cf8ec2e607e701d",
+   "s3_etag": "e7032a0cd34c154e68f6d50a31b11492",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:23:47 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    390
+   ],
+   "metadata_wh": [
+    640,
+    390
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-17 01:40:23",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 504008,
+   "file_name": "000000504008.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000504008.jpg",
+   "bytes": 117784,
+   "sha256": "933d4190ac586e69885faba4f3ddd73f88e0eab7780f35359e73e8f39f12ff7e",
+   "s3_etag": "c38088f1a0e5d8c08df51209c4738c87",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:38:25 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    500,
+    334
+   ],
+   "metadata_wh": [
+    500,
+    334
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-24 13:12:29",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 466815,
+   "file_name": "000000466815.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000466815.jpg",
+   "bytes": 103903,
+   "sha256": "42f99e83742ed9eca1dbbef74f74e02f2d5c236dc3fa50a4e272523ffe278e23",
+   "s3_etag": "a21e706b4e9b06726e316c7bc1051697",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:37:02 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    480
+   ],
+   "metadata_wh": [
+    640,
+    480
+   ],
+   "licence": 3,
+   "date_captured": "2013-11-17 20:11:39",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 71494,
+   "file_name": "000000071494.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000071494.jpg",
+   "bytes": 262747,
+   "sha256": "b5af29ba75f6d1301bfa42a5382adae831edc0301fa61158e0fdaecfb581e88d",
+   "s3_etag": "5ccfeb286ff12ab80a77b0dbfaf6eebe",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:22:05 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    427
+   ],
+   "metadata_wh": [
+    640,
+    427
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-19 18:43:24",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 371219,
+   "file_name": "000000371219.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000371219.jpg",
+   "bytes": 121029,
+   "sha256": "819d04aa4e01894f7b0aa84d47df78c3b9e898f55ff7965fdc0e32304225b814",
+   "s3_etag": "eb5613c7c602ed05cb8c2126d7bb5fe3",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:33:25 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    480,
+    640
+   ],
+   "metadata_wh": [
+    480,
+    640
+   ],
+   "licence": 3,
+   "date_captured": "2013-11-22 19:00:10",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 347757,
+   "file_name": "000000347757.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000347757.jpg",
+   "bytes": 162039,
+   "sha256": "2068ed4ffa2fd6c0cd6c19b74aae40e446849cf3041d5162537e49ac274ddb79",
+   "s3_etag": "911ae207c98aaf66fb48fc051878c968",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:32:31 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    480
+   ],
+   "metadata_wh": [
+    640,
+    480
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-16 18:08:12",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 180318,
+   "file_name": "000000180318.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000180318.jpg",
+   "bytes": 149276,
+   "sha256": "f53039fea6edb4a3c9a77faf57bc8b9547cf17600faec533611da64f6d6043fd",
+   "s3_etag": "90b2127b414d01df444e2b4ab1e37351",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:26:14 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    375,
+    500
+   ],
+   "metadata_wh": [
+    375,
+    500
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-23 05:35:12",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 99610,
+   "file_name": "000000099610.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000099610.jpg",
+   "bytes": 127709,
+   "sha256": "312e53c5cd38b29ff6d0149e50bf64e8c00071e2eeb9f29592759f38f20c2a76",
+   "s3_etag": "baa5077bc68b5bf56c0cf480805d46bb",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:23:11 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    377
+   ],
+   "metadata_wh": [
+    640,
+    377
+   ],
+   "licence": 5,
+   "date_captured": "2013-11-18 00:06:25",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 506871,
+   "file_name": "000000506871.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000506871.jpg",
+   "bytes": 100559,
+   "sha256": "3c86abf405fe29d8b87bdea851c118e6b6a162171dea82e1f86824ed17e4f7cc",
+   "s3_etag": "fd3b2399133e09a17ff687b535301c10",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:38:31 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    427
+   ],
+   "metadata_wh": [
+    640,
+    427
+   ],
+   "licence": 3,
+   "date_captured": "2013-11-18 00:28:10",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 185664,
+   "file_name": "000000185664.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000185664.jpg",
+   "bytes": 124446,
+   "sha256": "1de7e63cfd52d538b65b2d33ae790ee7b05ef664455cdee2dcbb1cf262c8f4a6",
+   "s3_etag": "371ab824e6926c03a6e6d10558f6349a",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:26:26 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    500,
+    375
+   ],
+   "metadata_wh": [
+    500,
+    375
+   ],
+   "licence": 4,
+   "date_captured": "2013-11-20 14:40:47",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 532097,
+   "file_name": "000000532097.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000532097.jpg",
+   "bytes": 80778,
+   "sha256": "6d354d5394c96f99b8f8754bbf9d3ef6ac51a3378d15d634d531e6107c7259ca",
+   "s3_etag": "6d0d1095fea832b7f3fc1ebda77850fe",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:39:28 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    427,
+    640
+   ],
+   "metadata_wh": [
+    427,
+    640
+   ],
+   "licence": 5,
+   "date_captured": "2013-11-18 12:56:47",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 319763,
+   "file_name": "000000319763.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000319763.jpg",
+   "bytes": 99732,
+   "sha256": "82456b34f7f9425d8e77b11a4c942c7c20a4d58e796fd363bf4d0a898f2e5986",
+   "s3_etag": "b5eeb203a0182f53f0e0dd708ca6b150",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:31:29 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    427
+   ],
+   "metadata_wh": [
+    640,
+    427
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-18 12:21:30",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 387836,
+   "file_name": "000000387836.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000387836.jpg",
+   "bytes": 135766,
+   "sha256": "65399fdfb5152364d2cdf02d5ad1bfbb0afa00b01b626aac3882e747ad4bbafe",
+   "s3_etag": "2291da2515915da95550d6957c2a7fa7",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:34:02 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    500,
+    375
+   ],
+   "metadata_wh": [
+    500,
+    375
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-16 12:02:32",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 412154,
+   "file_name": "000000412154.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000412154.jpg",
+   "bytes": 392755,
+   "sha256": "94b4792a0d4ed0a3e20aca2e3675f034068f686d6befccbcb45b09795c09e23f",
+   "s3_etag": "f1c5a618a385a80babdeeeea428cafa4",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:34:59 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    480
+   ],
+   "metadata_wh": [
+    640,
+    480
+   ],
+   "licence": 6,
+   "date_captured": "2013-11-19 19:53:00",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 263611,
+   "file_name": "000000263611.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000263611.jpg",
+   "bytes": 68563,
+   "sha256": "105aaa9d9365842c24f0e6571ec35c6d3ed72c54a6d67a5072fb9bfe957ca199",
+   "s3_etag": "485e2cc9b743ba5834e308eee73baa23",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:29:22 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    428
+   ],
+   "metadata_wh": [
+    640,
+    428
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-15 00:59:50",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 443379,
+   "file_name": "000000443379.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000443379.jpg",
+   "bytes": 117867,
+   "sha256": "a428dbb995175ed35ee9bf2898a1f63175a831f1de07061f435c1f94c0cb3439",
+   "s3_etag": "254c699b39eec9cd39ff850d89697cae",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:36:08 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    360
+   ],
+   "metadata_wh": [
+    640,
+    360
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-14 23:28:40",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 319874,
+   "file_name": "000000319874.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000319874.jpg",
+   "bytes": 105727,
+   "sha256": "1cdfe4c473c5fef0e0df32e49c2e031aab06f5abc0e6d86a7dbd98d3b4e6393d",
+   "s3_etag": "504276077f2131e2a11e3e270c0be8d6",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:31:30 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    480
+   ],
+   "metadata_wh": [
+    640,
+    480
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-16 22:24:26",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 464371,
+   "file_name": "000000464371.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000464371.jpg",
+   "bytes": 64753,
+   "sha256": "a7bb6953c077f6c6a8f70135412951866a6a463ea4aae43ce2448a1aae181845",
+   "s3_etag": "ead22d25d943effe8c85ccdd16ca46e3",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:36:56 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    425
+   ],
+   "metadata_wh": [
+    640,
+    425
+   ],
+   "licence": 2,
+   "date_captured": "2013-11-19 20:35:34",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 465651,
+   "file_name": "000000465651.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000465651.jpg",
+   "bytes": 277769,
+   "sha256": "96acc8b9488cc5e07803c1f433250dfa6e38ea0f7dca3f202dcf7f55978a8da3",
+   "s3_etag": "71807502b1267e99a3181033c07c4132",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:36:59 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    480
+   ],
+   "metadata_wh": [
+    640,
+    480
+   ],
+   "licence": 4,
+   "date_captured": "2013-11-16 21:42:16",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 437673,
+   "file_name": "000000437673.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000437673.jpg",
+   "bytes": 234704,
+   "sha256": "f827704c25f930890b2f10f91e59dbd2c15161c7bb137fbaeaeec0191c3abfba",
+   "s3_etag": "0a38d1947b00e8a895ab188294a4ea47",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:35:55 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    480,
+    640
+   ],
+   "metadata_wh": [
+    480,
+    640
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-19 22:40:53",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 276604,
+   "file_name": "000000276604.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000276604.jpg",
+   "bytes": 84833,
+   "sha256": "eb0e330d4b0ad0f668971d444db3fef537add379b5f4a66fe80dfc423a531b85",
+   "s3_etag": "d002dc55411a1cf221c01d17f60db300",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:29:53 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    500,
+    361
+   ],
+   "metadata_wh": [
+    500,
+    361
+   ],
+   "licence": 2,
+   "date_captured": "2013-11-19 18:48:29",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 246466,
+   "file_name": "000000246466.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000246466.jpg",
+   "bytes": 112013,
+   "sha256": "31d433d1da7a9a566b70b96f52a551bb35f49c028da4440ee0035b4f1c50243d",
+   "s3_etag": "31c86c387c45f52fae7bb419a57c3d17",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:28:43 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    360
+   ],
+   "metadata_wh": [
+    640,
+    360
+   ],
+   "licence": 5,
+   "date_captured": "2013-11-16 02:27:44",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 358641,
+   "file_name": "000000358641.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000358641.jpg",
+   "bytes": 177752,
+   "sha256": "8aaad90aed8f40930c98baa18b012c96868f9651ee6823c193a0ac42f7c4a87e",
+   "s3_etag": "d5e3883173f0e0b193e1b0e21697b893",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:32:57 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    427
+   ],
+   "metadata_wh": [
+    640,
+    427
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-17 00:57:49",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 316376,
+   "file_name": "000000316376.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000316376.jpg",
+   "bytes": 316161,
+   "sha256": "514f585018dd5377dc2e347958efa18ea98434153f96ec8d9aca28bd38092994",
+   "s3_etag": "34e5d11a12ecfa260be12a7eb68ae9e4",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:31:22 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    481
+   ],
+   "metadata_wh": [
+    640,
+    481
+   ],
+   "licence": 4,
+   "date_captured": "2013-11-16 22:42:19",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 320027,
+   "file_name": "000000320027.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000320027.jpg",
+   "bytes": 168006,
+   "sha256": "abdb0ffb346186e606f08ab59989959e586e97aa5b8c14fdb359fff43f82fe0b",
+   "s3_etag": "dc43df844b667be325fd5d26085c0f88",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:31:30 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    359
+   ],
+   "metadata_wh": [
+    640,
+    359
+   ],
+   "licence": 2,
+   "date_captured": "2013-11-17 10:16:37",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 79375,
+   "file_name": "000000079375.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000079375.jpg",
+   "bytes": 158578,
+   "sha256": "9b8ebd337c6259287b021c35b1a0203c4c5b63b285cf522dc973c0059c9ec2b0",
+   "s3_etag": "959e664d7e8bda44d45b8ac26ee4fe81",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:22:24 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    480
+   ],
+   "metadata_wh": [
+    640,
+    480
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-17 17:55:13",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 29087,
+   "file_name": "000000029087.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000029087.jpg",
+   "bytes": 198628,
+   "sha256": "33294a5c8a2aac4e5dc0fbe0fd38b22d6de16fcc50e8ee758e2a8e80996198c5",
+   "s3_etag": "794802645a324c704da04619b13415a1",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:20:30 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    427
+   ],
+   "metadata_wh": [
+    640,
+    427
+   ],
+   "licence": 3,
+   "date_captured": "2013-11-17 03:56:39",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 396064,
+   "file_name": "000000396064.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000396064.jpg",
+   "bytes": 143594,
+   "sha256": "472357b2f29f18f9ae1f178f5aba33dfe3a4f8aa2bcb0a6488e4645cdb15cbff",
+   "s3_etag": "c4021281edaa934075366dbf74eecff4",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:34:21 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    480
+   ],
+   "metadata_wh": [
+    640,
+    480
+   ],
+   "licence": 4,
+   "date_captured": "2013-11-14 22:18:28",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 403760,
+   "file_name": "000000403760.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000403760.jpg",
+   "bytes": 280321,
+   "sha256": "42afd5d250c86f7fd4e0d7fca7ab295cd2109341589b6f76a2747cecef3a8595",
+   "s3_etag": "30f3ac742cca9a6c210030a0eab983d3",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:34:38 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    480
+   ],
+   "metadata_wh": [
+    640,
+    480
+   ],
+   "licence": 2,
+   "date_captured": "2013-11-18 06:09:50",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 198294,
+   "file_name": "000000198294.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000198294.jpg",
+   "bytes": 142030,
+   "sha256": "39a1dcbb26c1f0871c3fca259cab7cafc490321fd9c305d1606448a1f31d6194",
+   "s3_etag": "1b5952213836e02ce6defaa36fc85b14",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:26:55 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    480
+   ],
+   "metadata_wh": [
+    640,
+    480
+   ],
+   "licence": 5,
+   "date_captured": "2013-11-25 20:57:17",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 48059,
+   "file_name": "000000048059.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000048059.jpg",
+   "bytes": 169249,
+   "sha256": "7371bfba9eafd6f7e09efb7c636571fd52b955f464d6cee2a9aec31c1d0b17f9",
+   "s3_etag": "69bfa2a6f7dc387b365119f2c4fd8dd6",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:21:13 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    480,
+    640
+   ],
+   "metadata_wh": [
+    480,
+    640
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-15 13:05:22",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 73609,
+   "file_name": "000000073609.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000073609.jpg",
+   "bytes": 94450,
+   "sha256": "b91a62e94c96056508d65e09c417c72e70817b01b34c58614c1bbecdbeff8839",
+   "s3_etag": "1ea0fce11425bd44fbe4b049bcbcebc6",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:22:10 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    480,
+    640
+   ],
+   "metadata_wh": [
+    480,
+    640
+   ],
+   "licence": 4,
+   "date_captured": "2013-11-17 10:42:39",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 256483,
+   "file_name": "000000256483.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000256483.jpg",
+   "bytes": 209652,
+   "sha256": "390e42212c3465ac8dd90e3f4470709d73580d5f1a76ceb593a0500484a5286e",
+   "s3_etag": "ef59c4621985d2189a4b7158dfc527cc",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:29:05 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    459
+   ],
+   "metadata_wh": [
+    640,
+    459
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-18 14:26:58",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 132559,
+   "file_name": "000000132559.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000132559.jpg",
+   "bytes": 123366,
+   "sha256": "83d297b55b5ffa38ab47387f22a83d8f12eddb226e9a8a9d115904e4eb0d4abd",
+   "s3_etag": "4eb87da1d74c398ff492a942a2455505",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:24:24 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    480
+   ],
+   "metadata_wh": [
+    640,
+    480
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-20 03:59:49",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 98774,
+   "file_name": "000000098774.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000098774.jpg",
+   "bytes": 112774,
+   "sha256": "cbc9e3fcb5f949305154a5a2bb3a1190a7aa9b0851ae6bc1c0ff55f3dfcd6339",
+   "s3_etag": "a7af92b66f6fe3b4a5ebb57e14b0db2e",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:23:09 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    425
+   ],
+   "metadata_wh": [
+    640,
+    425
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-24 06:48:45",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 368430,
+   "file_name": "000000368430.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000368430.jpg",
+   "bytes": 278892,
+   "sha256": "bc1f2bbcf6c46aa9cf61609e30eda167d352bb6d35fd5ba618aadd7a588ef45e",
+   "s3_etag": "554de16bdd516edcf3f8a7ec9979f46a",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:33:19 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    626
+   ],
+   "metadata_wh": [
+    640,
+    626
+   ],
+   "licence": 3,
+   "date_captured": "2013-11-24 19:14:01",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 395823,
+   "file_name": "000000395823.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000395823.jpg",
+   "bytes": 236993,
+   "sha256": "8d0ef655c7c775776e5f816137eeda4c1b38e81277516ba0cfdfa49f7b16311e",
+   "s3_etag": "f3dbb2c86b964dc894268b2d0ce14ac4",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:34:21 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    418
+   ],
+   "metadata_wh": [
+    640,
+    418
+   ],
+   "licence": 3,
+   "date_captured": "2013-11-21 03:56:57",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 514589,
+   "file_name": "000000514589.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000514589.jpg",
+   "bytes": 242360,
+   "sha256": "281244e16a52b430e8789e4283685c00d96ba22b6e3bdd95c7b57f23752b3785",
+   "s3_etag": "25ca5a643aefed148eed384bc5c61d87",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:38:49 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    427,
+    640
+   ],
+   "metadata_wh": [
+    427,
+    640
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-24 19:04:03",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 305495,
+   "file_name": "000000305495.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000305495.jpg",
+   "bytes": 77669,
+   "sha256": "1bb0b06920b683dd85b9f25e241f425dc1588f9f05fa20422ce33204608b4eb5",
+   "s3_etag": "54d3b5ca3e3b6056d26009487acbaa16",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:30:58 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    426,
+    640
+   ],
+   "metadata_wh": [
+    426,
+    640
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-22 00:05:55",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 52356,
+   "file_name": "000000052356.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000052356.jpg",
+   "bytes": 113571,
+   "sha256": "48842ecfbe3f15719e3ca7933fbc38b91be8688616de4329f4fc0a5ccb4794c6",
+   "s3_etag": "4f74035c5da47482cfec8d720a99b69f",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:21:23 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    480
+   ],
+   "metadata_wh": [
+    640,
+    480
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-20 14:20:52",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 278693,
+   "file_name": "000000278693.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000278693.jpg",
+   "bytes": 81425,
+   "sha256": "adf3ffcb6e96196c8a156f8836253fb26d84065c0500d39d7d21f0ccf4d356c0",
+   "s3_etag": "25831dea4dc252ece9564ba0ea99d945",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:29:57 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    500,
+    333
+   ],
+   "metadata_wh": [
+    500,
+    333
+   ],
+   "licence": 3,
+   "date_captured": "2013-11-16 17:15:47",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 400005,
+   "file_name": "000000400005.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000400005.jpg",
+   "bytes": 63857,
+   "sha256": "5f2ed4096481ab1850e15585aff4db2bc263398313b82b968c809dac26e9beba",
+   "s3_etag": "3fbd5c1359ccf73b0a1751449872367a",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:34:29 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    427
+   ],
+   "metadata_wh": [
+    640,
+    427
+   ],
+   "licence": 4,
+   "date_captured": "2013-11-16 14:14:10",
+   "dimensions_match_metadata": true,
+   "part": "study"
+  },
+  {
+   "image_id": 219165,
+   "file_name": "000000219165.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000219165.jpg",
+   "bytes": 198073,
+   "sha256": "c33e7ece3498427573ebe82882a886d8c37eaf20693e70bfebaa18a7947781d9",
+   "s3_etag": "36d6b415277767b0adf20d61ad805c22",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:27:42 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    427
+   ],
+   "metadata_wh": [
+    640,
+    427
+   ],
+   "licence": 3,
+   "date_captured": "2013-11-17 20:57:59",
+   "dimensions_match_metadata": true,
+   "part": "reserve"
+  },
+  {
+   "image_id": 62560,
+   "file_name": "000000062560.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000062560.jpg",
+   "bytes": 171375,
+   "sha256": "4ede4b77aa67a884f1bbc646e808f6df5674940f5750ee7aff63580587ff43bb",
+   "s3_etag": "2adfb573929d0daaee09b6750615cffa",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:21:46 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    372,
+    640
+   ],
+   "metadata_wh": [
+    372,
+    640
+   ],
+   "licence": 5,
+   "date_captured": "2013-11-22 21:07:49",
+   "dimensions_match_metadata": true,
+   "part": "reserve"
+  },
+  {
+   "image_id": 39636,
+   "file_name": "000000039636.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000039636.jpg",
+   "bytes": 177341,
+   "sha256": "2c34506f81682e0482139996d3b2c9716dd202f5193d674dcd67d676a42d333d",
+   "s3_etag": "bc922759dd99efb433560186fc35dab3",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:20:54 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    425
+   ],
+   "metadata_wh": [
+    640,
+    425
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-22 22:32:20",
+   "dimensions_match_metadata": true,
+   "part": "reserve"
+  },
+  {
+   "image_id": 427050,
+   "file_name": "000000427050.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000427050.jpg",
+   "bytes": 175498,
+   "sha256": "64b794401d953b5d57cb32d5a3481b614dcfdcb9e13e2c0f8eff419e261f17c9",
+   "s3_etag": "81e57031586bae93a8b849f577157a4c",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:35:31 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    480
+   ],
+   "metadata_wh": [
+    640,
+    480
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-14 18:52:32",
+   "dimensions_match_metadata": true,
+   "part": "reserve"
+  },
+  {
+   "image_id": 566006,
+   "file_name": "000000566006.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000566006.jpg",
+   "bytes": 53336,
+   "sha256": "c33d2ca82d4ae26fd27df7393bfee2e026cec5d17556fee466d3e096731644f6",
+   "s3_etag": "6bde94dd565089d0f36e8640763111f2",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:40:47 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    500,
+    375
+   ],
+   "metadata_wh": [
+    500,
+    375
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-16 16:30:50",
+   "dimensions_match_metadata": true,
+   "part": "reserve"
+  },
+  {
+   "image_id": 132930,
+   "file_name": "000000132930.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000132930.jpg",
+   "bytes": 157014,
+   "sha256": "1eb89b54ccaf98b7ca1a9b3de0488c66741267170092b19463d5eed9a13ce757",
+   "s3_etag": "ce528263728795d9011a2060c0c40072",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:24:25 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    426
+   ],
+   "metadata_wh": [
+    640,
+    426
+   ],
+   "licence": 6,
+   "date_captured": "2013-11-21 02:11:21",
+   "dimensions_match_metadata": true,
+   "part": "reserve"
+  },
+  {
+   "image_id": 383354,
+   "file_name": "000000383354.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000383354.jpg",
+   "bytes": 182164,
+   "sha256": "3c8c518a454be88bcb84e2bb3451e6b036c8d727de7b213b04209e536198b6f4",
+   "s3_etag": "cc36fbc9096e4f99410dab55630ba53a",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:33:52 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    427
+   ],
+   "metadata_wh": [
+    640,
+    427
+   ],
+   "licence": 2,
+   "date_captured": "2013-11-25 14:49:30",
+   "dimensions_match_metadata": true,
+   "part": "reserve"
+  },
+  {
+   "image_id": 186548,
+   "file_name": "000000186548.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000186548.jpg",
+   "bytes": 210963,
+   "sha256": "0b41f63f000d997da83eea2475aedcdfea01edd832d01a29cee9af77be07bbb9",
+   "s3_etag": "8d743c1bebd1eba709bcd0d91b4ec0e7",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:26:28 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    426
+   ],
+   "metadata_wh": [
+    640,
+    426
+   ],
+   "licence": 4,
+   "date_captured": "2013-11-17 08:19:12",
+   "dimensions_match_metadata": true,
+   "part": "reserve"
+  },
+  {
+   "image_id": 11457,
+   "file_name": "000000011457.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000011457.jpg",
+   "bytes": 80031,
+   "sha256": "9851972d4d5d60b394d31213f2de9566112004fb9c3cb74b8149e80eaa414557",
+   "s3_etag": "630a8fdd3596036b72fd802f569e2efd",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:19:51 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    425
+   ],
+   "metadata_wh": [
+    640,
+    425
+   ],
+   "licence": 3,
+   "date_captured": "2013-11-20 04:00:44",
+   "dimensions_match_metadata": true,
+   "part": "reserve"
+  },
+  {
+   "image_id": 425505,
+   "file_name": "000000425505.jpg",
+   "url": "https://s3.amazonaws.com/images.cocodataset.org/test2017/000000425505.jpg",
+   "bytes": 145224,
+   "sha256": "61759b44d3542914f2fdf251499a20a59e0f00d3fde2e2b027bb952fcfdb5154",
+   "s3_etag": "32d65d3b5902b434f5bd8434dcc6c0fb",
+   "etag_is_md5_of_bytes": true,
+   "length_matches_header": true,
+   "last_modified": "Tue, 10 Jul 2018 19:35:28 GMT",
+   "decoded": true,
+   "decoded_wh": [
+    640,
+    427
+   ],
+   "metadata_wh": [
+    640,
+    427
+   ],
+   "licence": 1,
+   "date_captured": "2013-11-18 05:51:18",
+   "dimensions_match_metadata": true,
+   "part": "reserve"
+  }
+ ],
+ "totals": {
+  "files": 96,
+  "bytes": 15869159,
+  "image_bytes": 14725125,
+  "cap_bytes": 52428800
+ },
+ "not_done": [
+  "inference",
+  "annotation",
+  "model-proposal mapping (does not exist)",
+  "Phase-1 lock / 48-hour timer",
+  "P-sel lock (needs the observer registry)"
+ ],
+ "log": {
+  "started": "2026-11-15T17:44:47Z",
+  "events": [
+   {
+    "at": "2026-11-15T17:44:49Z",
+    "image_id": 34767,
+    "bytes": 159979,
+    "sha256": "ad869b07fadfca7ecfb58bc12231158ca9ace72eadf1fc03cacbd1865a374f70"
+   },
+   {
+    "at": "2026-11-15T17:44:49Z",
+    "image_id": 534853,
+    "bytes": 276144,
+    "sha256": "9c80e9c88b786378e62bd8fe965f58a80d7e314b5c8609c240720bd2bd3ab3e3"
+   },
+   {
+    "at": "2026-11-15T17:44:49Z",
+    "image_id": 484461,
+    "bytes": 115947,
+    "sha256": "cf1b51f8a6c1f4935a1fc290d0409ae31c569d032be2cf3981818b4e275343f2"
+   },
+   {
+    "at": "2026-11-15T17:44:50Z",
+    "image_id": 423911,
+    "bytes": 128485,
+    "sha256": "a884c453d8e2972bc15f2139ff94648f46a64eb7a1fa7ce022a393a4a2fe9a2b"
+   },
+   {
+    "at": "2026-11-15T17:44:50Z",
+    "image_id": 26610,
+    "bytes": 127601,
+    "sha256": "8a245b222f715af3a457d9ab3ac46bc39540493828b3d88da6d44b9dfb75a93f"
+   },
+   {
+    "at": "2026-11-15T17:44:50Z",
+    "image_id": 81391,
+    "bytes": 157448,
+    "sha256": "11a0304ccf501575c1bbb18736c76e4552da1d06ebd5a00d22a03282c0d9b72e"
+   },
+   {
+    "at": "2026-11-15T17:44:50Z",
+    "image_id": 441688,
+    "bytes": 79979,
+    "sha256": "86aceeddc85720701516f5366fcf905813616e4d626d5477a84ab092af83d2b5"
+   },
+   {
+    "at": "2026-11-15T17:44:51Z",
+    "image_id": 519408,
+    "bytes": 168071,
+    "sha256": "04890d7bd6cd5fc338f4214eff901c1a3ae6bcf0cb76a0d151db806a7a3a0905"
+   },
+   {
+    "at": "2026-11-15T17:44:51Z",
+    "image_id": 424491,
+    "bytes": 195647,
+    "sha256": "cb3e6448cd9f3fee345f847d0c8f282717f6b14c4f1af403eb6b44fa50473652"
+   },
+   {
+    "at": "2026-11-15T17:44:51Z",
+    "image_id": 355644,
+    "bytes": 212218,
+    "sha256": "71aa696fb52e3fe8cf5ed0349091082811c3b8cf129c3a20f8dc1a399e30a422"
+   },
+   {
+    "at": "2026-11-15T17:44:51Z",
+    "image_id": 334181,
+    "bytes": 107211,
+    "sha256": "70da3e0ff4caa7195ad9b184c732442d01c1d786a3bbae2f28ca2fac92fa59f8"
+   },
+   {
+    "at": "2026-11-15T17:44:52Z",
+    "image_id": 330774,
+    "bytes": 170624,
+    "sha256": "ee33a6bb1c3f721288cf789740cdc869f52ccba9fac374f0c6eb1443581a194a"
+   },
+   {
+    "at": "2026-11-15T17:44:52Z",
+    "image_id": 527826,
+    "bytes": 90736,
+    "sha256": "b386f2be1e3d57a013f5f40eab26aee601ce86be12cefea0dd75fefea493f3a6"
+   },
+   {
+    "at": "2026-11-15T17:44:52Z",
+    "image_id": 460671,
+    "bytes": 73133,
+    "sha256": "58e3c30abd9b51c2fc52569f82df58f22ea5d4f1a2dde2436d04c2ca6ff2d5a7"
+   },
+   {
+    "at": "2026-11-15T17:44:53Z",
+    "image_id": 23762,
+    "bytes": 182450,
+    "sha256": "fa4ec40ecf0c1d54f4229d551efb18e300f7741c486b514076c701ba67cd149f"
+   },
+   {
+    "at": "2026-11-15T17:44:53Z",
+    "image_id": 375210,
+    "bytes": 217100,
+    "sha256": "57b499eec26d1c4f91d5a09dd20ee9e2fe52d497cc4407e8f9a12efa145d511a"
+   },
+   {
+    "at": "2026-11-15T17:44:53Z",
+    "image_id": 234922,
+    "bytes": 143222,
+    "sha256": "01a1eed474f0fe64326d273c4ec5fd1ae78e731a2b0b8950829cffd4bffb7b67"
+   },
+   {
+    "at": "2026-11-15T17:44:53Z",
+    "image_id": 202314,
+    "bytes": 174572,
+    "sha256": "e0f5387210c2b4542a99ded7db4c41678240a25a7d4acf4126ebf68bda6e1682"
+   },
+   {
+    "at": "2026-11-15T17:44:54Z",
+    "image_id": 459656,
+    "bytes": 149469,
+    "sha256": "5874cc36ad965296034d0664ba460c757c523adaee3d7dfa66c226ddc4acd7e5"
+   },
+   {
+    "at": "2026-11-15T17:44:54Z",
+    "image_id": 170018,
+    "bytes": 229802,
+    "sha256": "813e0bb82232425e0252f2667842fa5e5bc06f5acd3dc4beda64867eba96ee4a"
+   },
+   {
+    "at": "2026-11-15T17:44:54Z",
+    "image_id": 331408,
+    "bytes": 266072,
+    "sha256": "20157ec459932f655fe51ea76dd8e49c989aa52ba4033ea04a7e7749804685d2"
+   },
+   {
+    "at": "2026-11-15T17:44:55Z",
+    "image_id": 196522,
+    "bytes": 222320,
+    "sha256": "5e8dd3ae18035f80726ba31c8f8c65d83e5af89f04c8d82b4a2928c657f4c233"
+   },
+   {
+    "at": "2026-11-15T17:44:55Z",
+    "image_id": 70666,
+    "bytes": 115403,
+    "sha256": "d8664d2e2b215d58cef44537e4a2286ee3910c008944fba059b4115404231822"
+   },
+   {
+    "at": "2026-11-15T17:44:55Z",
+    "image_id": 446525,
+    "bytes": 96337,
+    "sha256": "a5f30cc6a2d14ec38a293cb968014ae73c073a2f7010b34149266cdecfac5adc"
+   },
+   {
+    "at": "2026-11-15T17:44:55Z",
+    "image_id": 225095,
+    "bytes": 78302,
+    "sha256": "c34fe6dd0e2861de66f08505a727d856ecc870cd2f9f6c28569bdb995ea91daa"
+   },
+   {
+    "at": "2026-11-15T17:44:56Z",
+    "image_id": 509799,
+    "bytes": 188560,
+    "sha256": "a8f695995b3d699ef69fd2200cd41b7929082954c1d37fa137816344627fd3f6"
+   },
+   {
+    "at": "2026-11-15T17:44:56Z",
+    "image_id": 289228,
+    "bytes": 149904,
+    "sha256": "5c310c1b7632f6ad2471341e29301f081a98916df7acf61cf00a2ed8eb6c4273"
+   },
+   {
+    "at": "2026-11-15T17:44:56Z",
+    "image_id": 101231,
+    "bytes": 154718,
+    "sha256": "1e3cd739cd55685c05a1851f19900c4c2eee66a6e6f24634f65db7808a7df6c8"
+   },
+   {
+    "at": "2026-11-15T17:44:56Z",
+    "image_id": 176968,
+    "bytes": 84363,
+    "sha256": "e7ba7c6f7bd8f7f8d56aa354887f154f2e9b9b4baac09ef5dc87cfd9f8dc7d10"
+   },
+   {
+    "at": "2026-11-15T17:44:57Z",
+    "image_id": 65331,
+    "bytes": 200542,
+    "sha256": "96a64eb2541e36336433576d7b5cfd39849af057ed2baf129da223661dfb7ac9"
+   },
+   {
+    "at": "2026-11-15T17:44:57Z",
+    "image_id": 406262,
+    "bytes": 125455,
+    "sha256": "2e836b9f576a36dea6ba6f2950dd32e5858ae6ecd723a0557cb77972bfb02a87"
+   },
+   {
+    "at": "2026-11-15T17:44:57Z",
+    "image_id": 456620,
+    "bytes": 157320,
+    "sha256": "b6f38f98d5d1e21f1aa3c87defc071777a3335163823edccc1d0bb9d689b5bbe"
+   },
+   {
+    "at": "2026-11-15T17:44:58Z",
+    "image_id": 210745,
+    "bytes": 172278,
+    "sha256": "1179c19262d6a0caf0278fa6521ff2c562634a66d4fced6e8e42746f3ad403d7"
+   },
+   {
+    "at": "2026-11-15T17:44:58Z",
+    "image_id": 103950,
+    "bytes": 247456,
+    "sha256": "07a9b640fc4c97999a2c0c292b566a3a9b2263438e73acaae7d2df0f6c14f6cd"
+   },
+   {
+    "at": "2026-11-15T17:44:58Z",
+    "image_id": 483753,
+    "bytes": 76306,
+    "sha256": "147c23e7f9eb47ea8085653543acc18f7668dbd783299f3572d8b601c00811a8"
+   },
+   {
+    "at": "2026-11-15T17:44:58Z",
+    "image_id": 425949,
+    "bytes": 115113,
+    "sha256": "e83d63b8779e8cc21366c62ae6c482d0687c22e5bc7fe2d4c0b3123e99ad1861"
+   },
+   {
+    "at": "2026-11-15T17:44:59Z",
+    "image_id": 405551,
+    "bytes": 177424,
+    "sha256": "73a1694b37a81731c9182bfcdbaf71cf9260386a67aeaf91708eda046e984a0e"
+   },
+   {
+    "at": "2026-11-15T17:44:59Z",
+    "image_id": 77410,
+    "bytes": 132727,
+    "sha256": "4a1f1152e1d118ea4f6c800e840c45dc51e002ab9f664495b3bdd092d84909fb"
+   },
+   {
+    "at": "2026-11-15T17:44:59Z",
+    "image_id": 538906,
+    "bytes": 159736,
+    "sha256": "43a19a2f561040ffef00649ff2d61be1e32cb72235c44820858b893764795677"
+   },
+   {
+    "at": "2026-11-15T17:44:59Z",
+    "image_id": 439269,
+    "bytes": 125400,
+    "sha256": "70821df634e3251ee7f47baa2c6f1acbbafafefc9cd9bcf2cec3d0198186495e"
+   },
+   {
+    "at": "2026-11-15T17:45:00Z",
+    "image_id": 344161,
+    "bytes": 163194,
+    "sha256": "ea1f162351841774b96e9cc929ff6601ac3cb64c81e23ec1aebd01d61b74ebed"
+   },
+   {
+    "at": "2026-11-15T17:45:00Z",
+    "image_id": 558225,
+    "bytes": 86320,
+    "sha256": "d556e183f95aa0b1138c7d1fcb160b1a95449a7d279dfc822cfabf355f3cced4"
+   },
+   {
+    "at": "2026-11-15T17:45:00Z",
+    "image_id": 396471,
+    "bytes": 228838,
+    "sha256": "8bdd442a7750abfa3058044e5334632b9b02257541b2e3b163cd66475ff40574"
+   },
+   {
+    "at": "2026-11-15T17:45:01Z",
+    "image_id": 116437,
+    "bytes": 56100,
+    "sha256": "8cd65925c7f6aca3d7e1fd26428acdc8a77f92db3ae99b563cf8ec2e607e701d"
+   },
+   {
+    "at": "2026-11-15T17:45:01Z",
+    "image_id": 504008,
+    "bytes": 117784,
+    "sha256": "933d4190ac586e69885faba4f3ddd73f88e0eab7780f35359e73e8f39f12ff7e"
+   },
+   {
+    "at": "2026-11-15T17:45:01Z",
+    "image_id": 466815,
+    "bytes": 103903,
+    "sha256": "42f99e83742ed9eca1dbbef74f74e02f2d5c236dc3fa50a4e272523ffe278e23"
+   },
+   {
+    "at": "2026-11-15T17:45:01Z",
+    "image_id": 71494,
+    "bytes": 262747,
+    "sha256": "b5af29ba75f6d1301bfa42a5382adae831edc0301fa61158e0fdaecfb581e88d"
+   },
+   {
+    "at": "2026-11-15T17:45:02Z",
+    "image_id": 371219,
+    "bytes": 121029,
+    "sha256": "819d04aa4e01894f7b0aa84d47df78c3b9e898f55ff7965fdc0e32304225b814"
+   },
+   {
+    "at": "2026-11-15T17:45:02Z",
+    "image_id": 347757,
+    "bytes": 162039,
+    "sha256": "2068ed4ffa2fd6c0cd6c19b74aae40e446849cf3041d5162537e49ac274ddb79"
+   },
+   {
+    "at": "2026-11-15T17:45:02Z",
+    "image_id": 180318,
+    "bytes": 149276,
+    "sha256": "f53039fea6edb4a3c9a77faf57bc8b9547cf17600faec533611da64f6d6043fd"
+   },
+   {
+    "at": "2026-11-15T17:45:02Z",
+    "image_id": 99610,
+    "bytes": 127709,
+    "sha256": "312e53c5cd38b29ff6d0149e50bf64e8c00071e2eeb9f29592759f38f20c2a76"
+   },
+   {
+    "at": "2026-11-15T17:45:03Z",
+    "image_id": 506871,
+    "bytes": 100559,
+    "sha256": "3c86abf405fe29d8b87bdea851c118e6b6a162171dea82e1f86824ed17e4f7cc"
+   },
+   {
+    "at": "2026-11-15T17:45:03Z",
+    "image_id": 185664,
+    "bytes": 124446,
+    "sha256": "1de7e63cfd52d538b65b2d33ae790ee7b05ef664455cdee2dcbb1cf262c8f4a6"
+   },
+   {
+    "at": "2026-11-15T17:45:03Z",
+    "image_id": 532097,
+    "bytes": 80778,
+    "sha256": "6d354d5394c96f99b8f8754bbf9d3ef6ac51a3378d15d634d531e6107c7259ca"
+   },
+   {
+    "at": "2026-11-15T17:45:03Z",
+    "image_id": 319763,
+    "bytes": 99732,
+    "sha256": "82456b34f7f9425d8e77b11a4c942c7c20a4d58e796fd363bf4d0a898f2e5986"
+   },
+   {
+    "at": "2026-11-15T17:45:04Z",
+    "image_id": 387836,
+    "bytes": 135766,
+    "sha256": "65399fdfb5152364d2cdf02d5ad1bfbb0afa00b01b626aac3882e747ad4bbafe"
+   },
+   {
+    "at": "2026-11-15T17:45:04Z",
+    "image_id": 412154,
+    "bytes": 392755,
+    "sha256": "94b4792a0d4ed0a3e20aca2e3675f034068f686d6befccbcb45b09795c09e23f"
+   },
+   {
+    "at": "2026-11-15T17:45:04Z",
+    "image_id": 263611,
+    "bytes": 68563,
+    "sha256": "105aaa9d9365842c24f0e6571ec35c6d3ed72c54a6d67a5072fb9bfe957ca199"
+   },
+   {
+    "at": "2026-11-15T17:45:05Z",
+    "image_id": 443379,
+    "bytes": 117867,
+    "sha256": "a428dbb995175ed35ee9bf2898a1f63175a831f1de07061f435c1f94c0cb3439"
+   },
+   {
+    "at": "2026-11-15T17:45:05Z",
+    "image_id": 319874,
+    "bytes": 105727,
+    "sha256": "1cdfe4c473c5fef0e0df32e49c2e031aab06f5abc0e6d86a7dbd98d3b4e6393d"
+   },
+   {
+    "at": "2026-11-15T17:45:05Z",
+    "image_id": 464371,
+    "bytes": 64753,
+    "sha256": "a7bb6953c077f6c6a8f70135412951866a6a463ea4aae43ce2448a1aae181845"
+   },
+   {
+    "at": "2026-11-15T17:45:05Z",
+    "image_id": 465651,
+    "bytes": 277769,
+    "sha256": "96acc8b9488cc5e07803c1f433250dfa6e38ea0f7dca3f202dcf7f55978a8da3"
+   },
+   {
+    "at": "2026-11-15T17:45:06Z",
+    "image_id": 437673,
+    "bytes": 234704,
+    "sha256": "f827704c25f930890b2f10f91e59dbd2c15161c7bb137fbaeaeec0191c3abfba"
+   },
+   {
+    "at": "2026-11-15T17:45:06Z",
+    "image_id": 276604,
+    "bytes": 84833,
+    "sha256": "eb0e330d4b0ad0f668971d444db3fef537add379b5f4a66fe80dfc423a531b85"
+   },
+   {
+    "at": "2026-11-15T17:45:06Z",
+    "image_id": 246466,
+    "bytes": 112013,
+    "sha256": "31d433d1da7a9a566b70b96f52a551bb35f49c028da4440ee0035b4f1c50243d"
+   },
+   {
+    "at": "2026-11-15T17:45:07Z",
+    "image_id": 358641,
+    "bytes": 177752,
+    "sha256": "8aaad90aed8f40930c98baa18b012c96868f9651ee6823c193a0ac42f7c4a87e"
+   },
+   {
+    "at": "2026-11-15T17:45:07Z",
+    "image_id": 316376,
+    "bytes": 316161,
+    "sha256": "514f585018dd5377dc2e347958efa18ea98434153f96ec8d9aca28bd38092994"
+   },
+   {
+    "at": "2026-11-15T17:45:07Z",
+    "image_id": 320027,
+    "bytes": 168006,
+    "sha256": "abdb0ffb346186e606f08ab59989959e586e97aa5b8c14fdb359fff43f82fe0b"
+   },
+   {
+    "at": "2026-11-15T17:45:07Z",
+    "image_id": 79375,
+    "bytes": 158578,
+    "sha256": "9b8ebd337c6259287b021c35b1a0203c4c5b63b285cf522dc973c0059c9ec2b0"
+   },
+   {
+    "at": "2026-11-15T17:45:08Z",
+    "image_id": 29087,
+    "bytes": 198628,
+    "sha256": "33294a5c8a2aac4e5dc0fbe0fd38b22d6de16fcc50e8ee758e2a8e80996198c5"
+   },
+   {
+    "at": "2026-11-15T17:45:08Z",
+    "image_id": 396064,
+    "bytes": 143594,
+    "sha256": "472357b2f29f18f9ae1f178f5aba33dfe3a4f8aa2bcb0a6488e4645cdb15cbff"
+   },
+   {
+    "at": "2026-11-15T17:45:08Z",
+    "image_id": 403760,
+    "bytes": 280321,
+    "sha256": "42afd5d250c86f7fd4e0d7fca7ab295cd2109341589b6f76a2747cecef3a8595"
+   },
+   {
+    "at": "2026-11-15T17:45:08Z",
+    "image_id": 198294,
+    "bytes": 142030,
+    "sha256": "39a1dcbb26c1f0871c3fca259cab7cafc490321fd9c305d1606448a1f31d6194"
+   },
+   {
+    "at": "2026-11-15T17:45:09Z",
+    "image_id": 48059,
+    "bytes": 169249,
+    "sha256": "7371bfba9eafd6f7e09efb7c636571fd52b955f464d6cee2a9aec31c1d0b17f9"
+   },
+   {
+    "at": "2026-11-15T17:45:09Z",
+    "image_id": 73609,
+    "bytes": 94450,
+    "sha256": "b91a62e94c96056508d65e09c417c72e70817b01b34c58614c1bbecdbeff8839"
+   },
+   {
+    "at": "2026-11-15T17:45:09Z",
+    "image_id": 256483,
+    "bytes": 209652,
+    "sha256": "390e42212c3465ac8dd90e3f4470709d73580d5f1a76ceb593a0500484a5286e"
+   },
+   {
+    "at": "2026-11-15T17:45:10Z",
+    "image_id": 132559,
+    "bytes": 123366,
+    "sha256": "83d297b55b5ffa38ab47387f22a83d8f12eddb226e9a8a9d115904e4eb0d4abd"
+   },
+   {
+    "at": "2026-11-15T17:45:10Z",
+    "image_id": 98774,
+    "bytes": 112774,
+    "sha256": "cbc9e3fcb5f949305154a5a2bb3a1190a7aa9b0851ae6bc1c0ff55f3dfcd6339"
+   },
+   {
+    "at": "2026-11-15T17:45:10Z",
+    "image_id": 368430,
+    "bytes": 278892,
+    "sha256": "bc1f2bbcf6c46aa9cf61609e30eda167d352bb6d35fd5ba618aadd7a588ef45e"
+   },
+   {
+    "at": "2026-11-15T17:45:10Z",
+    "image_id": 395823,
+    "bytes": 236993,
+    "sha256": "8d0ef655c7c775776e5f816137eeda4c1b38e81277516ba0cfdfa49f7b16311e"
+   },
+   {
+    "at": "2026-11-15T17:45:11Z",
+    "image_id": 514589,
+    "bytes": 242360,
+    "sha256": "281244e16a52b430e8789e4283685c00d96ba22b6e3bdd95c7b57f23752b3785"
+   },
+   {
+    "at": "2026-11-15T17:45:11Z",
+    "image_id": 305495,
+    "bytes": 77669,
+    "sha256": "1bb0b06920b683dd85b9f25e241f425dc1588f9f05fa20422ce33204608b4eb5"
+   },
+   {
+    "at": "2026-11-15T17:45:11Z",
+    "image_id": 52356,
+    "bytes": 113571,
+    "sha256": "48842ecfbe3f15719e3ca7933fbc38b91be8688616de4329f4fc0a5ccb4794c6"
+   },
+   {
+    "at": "2026-11-15T17:45:11Z",
+    "image_id": 278693,
+    "bytes": 81425,
+    "sha256": "adf3ffcb6e96196c8a156f8836253fb26d84065c0500d39d7d21f0ccf4d356c0"
+   },
+   {
+    "at": "2026-11-15T17:45:12Z",
+    "image_id": 400005,
+    "bytes": 63857,
+    "sha256": "5f2ed4096481ab1850e15585aff4db2bc263398313b82b968c809dac26e9beba"
+   },
+   {
+    "at": "2026-11-15T17:45:12Z",
+    "image_id": 219165,
+    "bytes": 198073,
+    "sha256": "c33e7ece3498427573ebe82882a886d8c37eaf20693e70bfebaa18a7947781d9"
+   },
+   {
+    "at": "2026-11-15T17:45:12Z",
+    "image_id": 62560,
+    "bytes": 171375,
+    "sha256": "4ede4b77aa67a884f1bbc646e808f6df5674940f5750ee7aff63580587ff43bb"
+   },
+   {
+    "at": "2026-11-15T17:45:12Z",
+    "image_id": 39636,
+    "bytes": 177341,
+    "sha256": "2c34506f81682e0482139996d3b2c9716dd202f5193d674dcd67d676a42d333d"
+   },
+   {
+    "at": "2026-11-15T17:45:13Z",
+    "image_id": 427050,
+    "bytes": 175498,
+    "sha256": "64b794401d953b5d57cb32d5a3481b614dcfdcb9e13e2c0f8eff419e261f17c9"
+   },
+   {
+    "at": "2026-11-15T17:45:13Z",
+    "image_id": 566006,
+    "bytes": 53336,
+    "sha256": "c33d2ca82d4ae26fd27df7393bfee2e026cec5d17556fee466d3e096731644f6"
+   },
+   {
+    "at": "2026-11-15T17:45:13Z",
+    "image_id": 132930,
+    "bytes": 157014,
+    "sha256": "1eb89b54ccaf98b7ca1a9b3de0488c66741267170092b19463d5eed9a13ce757"
+   },
+   {
+    "at": "2026-11-15T17:45:13Z",
+    "image_id": 383354,
+    "bytes": 182164,
+    "sha256": "3c8c518a454be88bcb84e2bb3451e6b036c8d727de7b213b04209e536198b6f4"
+   },
+   {
+    "at": "2026-11-15T17:45:14Z",
+    "image_id": 186548,
+    "bytes": 210963,
+    "sha256": "0b41f63f000d997da83eea2475aedcdfea01edd832d01a29cee9af77be07bbb9"
+   },
+   {
+    "at": "2026-11-15T17:45:14Z",
+    "image_id": 11457,
+    "bytes": 80031,
+    "sha256": "9851972d4d5d60b394d31213f2de9566112004fb9c3cb74b8149e80eaa414557"
+   },
+   {
+    "at": "2026-11-15T17:45:14Z",
+    "image_id": 425505,
+    "bytes": 145224,
+    "sha256": "61759b44d3542914f2fdf251499a20a59e0f00d3fde2e2b027bb952fcfdb5154"
+   }
+  ],
+  "finished": "2026-11-15T17:45:14Z"
+ }
+}
