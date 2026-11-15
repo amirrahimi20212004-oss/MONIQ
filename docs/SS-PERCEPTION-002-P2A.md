@@ -218,3 +218,111 @@ lost.
   had been scored.
 
 **Ledger after the fix:** 60.1 s used.
+
+## Results (P2-DEV, 614 images; all runs authoritative from `fbf43ea`; scored once)
+
+**Decision: PROCEED to P2-B (separate approval).**
+- All three candidates pass A1–A4.
+- The frozen "best" rule (largest A1 point estimate) selects **C3**. Its margin
+  over C2 is 0.09 points, well inside the intervals, so C2 and C3 are
+  effectively tied.
+- This is evidence of better **recall of LVIS-annotated objects** at a fixed
+  region budget. It does **not** establish proposal precision, exhaustive
+  discovery, naming, behaviour on Second Sight's camera, or safety.
+
+### Gates
+
+Paired image-level bootstrap over 2,000 resamples. Holm at one-sided α 0.025.
+All p = 1/2001, so the Holm order is by name.
+
+| Candidate | A1: OOV recall U(C)+10 − B0 | A2: OOV recall C@10 − B1@10 | A3 | A4 (median, p95, peak RSS) | All |
+|---|---|---|---|---|---|
+| C1 FastSAM-s | **+18.2** (Holm LB +15.9; 95% +16.3 to +20.4) PASS | **+8.0** (Holm LB +5.8; +6.1 to +9.7) PASS | PASS | 0.325 s, 0.428 s, 1,367 MB: PASS | **PASS** |
+| C2 YOLOE-26S-pf | **+19.8** (Holm LB +17.2; +17.6 to +22.2) PASS | **+8.6** (Holm LB +6.9; +7.1 to +10.2) PASS | PASS | 0.339 s, 0.498 s, 1,557 MB: PASS | **PASS** |
+| C3 YOLO26s-objv1 | **+19.9** (Holm LB +17.6; +17.6 to +22.4) PASS | **+9.0** (Holm LB +7.3; +7.3 to +10.7) PASS | PASS | 0.187 s, 0.345 s, 1,362 MB: PASS | **PASS** |
+
+### Recall of annotated objects (one-to-one, IoU ≥ 0.5)
+
+| Arm @ budget | All 5,635 | Familiar 2,301 | **OOV 3,334** | OOV-strict 2,579 | OOV COCO-ambiguous 755 | OOV in O365\* 787 | OOV not in O365\* 2,547 | Household 220 | Small / medium / large |
+|---|---|---|---|---|---|---|---|---|---|
+| B0 live (≤ 10; mean 2.8 per image) | 13.7 | 28.5 | **3.5** | 1.0 | 12.1 | 1.8 | 4.0 | 0.5 | 3.4 / 18.0 / 48.1 |
+| B1 YOLO11n low threshold @10 | 25.0 | 46.5 | **10.2** | 5.9 | 24.8 | 10.9 | 10.0 | 6.4 | 9.5 / 35.0 / 69.6 |
+| B2 X4 YOLOE-26S, 96 prompts @10 | 26.9 | 46.5 | **13.4** | 9.6 | 26.2 | 16.0 | 12.6 | 25.9 | 11.1 / 37.9 / 70.7 |
+| C1 @10 | 20.3 | 23.4 | **18.2** | 15.8 | 26.2 | 19.1 | 17.9 | 14.5 | 9.4 / 31.4 / 43.4 |
+| C2 @10 | 27.7 | 40.7 | **18.8** | 15.5 | 30.1 | 29.6 | 15.4 | 22.3 | 11.3 / 39.6 / 72.4 |
+| C3 @10 | 29.1 | 43.5 | **19.2** | 15.9 | 30.5 | 30.9 | 15.5 | 31.4 | 12.5 / 42.2 / 72.0 |
+| B1 / C1 / C2 / C3 @20 | 31.9 / 30.9 / 39.9 / 39.1 | 56.1 / 32.9 / 51.7 / 54.8 | 15.2 / 29.6 / 31.8 / 28.3 | | | | | | |
+| B1 / C1 / C2 / C3 @50 | 39.8 / 48.4 / 54.0 / 50.6 | 65.3 / 48.7 / 63.1 / 65.0 | 22.3 / 48.1 / 47.6 / 40.6 | | | | | | |
+| U(B1)+10 (control) | 28.4 | 51.5 | **12.4** | 7.9 | 28.1 | 15.2 | 11.6 | 10.0 | |
+| U(C1)+10 / U(C2)+10 / U(C3)+10 | 27.9 / 33.1 / 34.4 | 36.9 / 47.3 / 50.5 | **21.7 / 23.3 / 23.4** | 17.8 / 19.3 / 19.9 | | | | 18.2 / 26.4 / 42.3 | |
+
+\* The Objects365 split uses normalised exact name or synonym matching (P2-A.1
+(6)). It **under-counts** Objects365 coverage: plurals and variants such as
+"Sneakers", "Glasses" and "Street Lights" are missed. Treat it as approximate.
+
+**Sensitivity (any-match @10, OOV):**
+
+| Arm | OOV recall |
+|---|---|
+| B0 | 4.1 |
+| B1 | 10.9 |
+| B2 | 14.3 |
+| C1 | 19.0 |
+| C2 | 19.8 |
+| C3 | 20.3 |
+
+The ordering is the same as under one-to-one matching.
+
+### Regions and duplicates (top 10 per image; descriptive)
+
+| Arm | Regions available (mean, of top 50 stored) | Top-10 pairs with IoU > 0.5 | Objects hit by ≥ 2 top-10 regions | Top-10 regions > half the image | Top-10 regions overlapping an annotated object (lower bound only, **not precision**) | Mask recall @10 |
+|---|---|---|---|---|---|---|
+| B0 | 2.8 | 20 | 10 | 111 | 781 / 1,715 | — |
+| B1 | 42.1 | 1,474 | 296 | 265 | 1,752 / 6,022 | — |
+| B2 | 45.7 | 862 | 234 | 267 | 1,754 / 6,113 | — |
+| C1 | 50.0 | 99 | 28 | 184 | 1,167 / 6,140 | 20.5% |
+| C2 | 49.9 | 517 | 130 | **589** | 1,696 / 6,140 | 26.5% |
+| C3 | 42.4 | 815 | 215 | 222 | 1,866 / 5,999 | 28.2% |
+
+### Reading (fixed by the plan; not a runtime or safety claim)
+
+1. **The candidates do not just lower the threshold.**
+   - At the same budget of 10, each candidate finds 8–9 points more non-COCO
+     annotated objects than YOLO11n with labels ignored and a low threshold
+     (A2).
+   - Each also beats the existing X4 YOLOE-26S cache (B2: 13.4%).
+   - Adding YOLO11n's own low-threshold regions to the live claims, U(B1)+10,
+     reaches only 12.4%, against 21.7–23.4% for the candidates' unions.
+2. **The size of A1 is partly a budget effect.** B0 emits only 2.8 regions per
+   image, while a union adds up to 10. A2 and U(B1) are the fair comparisons:
+   **+8 to +9 points at an equal budget, and +9 to +11 points over the
+   low-threshold union.**
+3. **The candidates differ in kind.**
+   - **C1 FastSAM:** the only arm with high recall on parts and untaxonomised
+     things (wheels, poles, socks, headlights, jeans; post hoc). It has the
+     fewest duplicates, but it loses familiar objects at equal budget
+     (familiar 23.4% against 46.5%).
+   - **C2 YOLOE-pf:** emits the most frame-sized regions (589).
+   - **C3 Objects365:** strongest where Objects365 has the concept (shoes,
+     ski boots, streetlights, cabinets; post hoc), and fastest.
+   - On objects outside both taxonomies, all three are close: 15.4–17.9%
+     at 10.
+4. **Recall remains low in absolute terms.** At budget 10 the best non-COCO
+   recall is 19%, and 12.5% for small objects. Most annotated objects are
+   still not found.
+5. **Precision is unknown.** Regions not overlapping an annotation are
+   unverifiable, not false. LVIS cannot tell real unannotated objects from
+   background (X2a).
+
+### Resources and validity
+
+| Item | Value |
+|---|---|
+| Wall time (supervised, cumulative) | 883.3 s: setup 24.0, B1 36.1, C1 302.4, C2 309.5, C3 205.3, score 6.0 (cap 3,600 s). CPU time was not measured separately |
+| Peak RSS | 1,557 MB (C2), so ≤ 3 GB; minimum free memory 85% (floor 20%) |
+| Downloads | 93,470,867 B (cap 150 MB) |
+| Disk | P2-A models, caches and results 103.5 MB |
+| P2-TEST | Sealed. 6 access-log entries, all `development` / `p2a-p2dev`. No P2-TEST id in any cache or ground-truth file; B2 read P2-DEV keys only |
+| X4 holdout | Untouched. Every id is X4 DEV |
+| Deviations | PD1 (ledger naming; fixed before candidates and scoring). The protocol document was empty in `7bf8987` and written in full in `87ea768` before any inference. The per-category table is post hoc |
+| Evidence | `research_evidence/ss-perception-002/p2a-v1/` (65 files, tar.xz `f8a6364af519322077fb0fc908537516fbcaa7beb869dce5df278b61d4a3cd00`) |
