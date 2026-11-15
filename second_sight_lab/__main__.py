@@ -92,6 +92,12 @@ def main(argv=None) -> int:
         xp = sub.add_parser(name, help=f"SS-PERCEPTION-001 X4 full evaluation: {name} (supervised only)")
         xp.add_argument("stage_args", nargs="*")
         xp.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
+    p2r = sub.add_parser("p2a-run", help="SS-PERCEPTION-002 P2-A: run a P2-A stage under the memory rule and the 60 min ledger")
+    p2r.add_argument("stage", choices=("p2a-setup", "p2a-infer", "p2a-score"))
+    p2r.add_argument("stage_args", nargs="*", help="p2a-infer: B1 | C1 | C2 | C3")
+    for name in ("p2a-setup", "p2a-infer", "p2a-score"):
+        pp = sub.add_parser(name, help=f"SS-PERCEPTION-002 P2-A: {name} (supervised only)")
+        pp.add_argument("stage_args", nargs="*")
     args = parser.parse_args(argv)
 
     try:
@@ -209,6 +215,28 @@ def main(argv=None) -> int:
                 path = xs.stage_calibrate(Path(a[0]), results_dir=args.results_dir)
             else:
                 path = xs.stage_score(Path(a[0]), results_dir=args.results_dir)
+            print(f"Run complete: {path}")
+            print(json.dumps(verify_run(path)))
+        elif args.command == "p2a-run":
+            from . import p2a, x4
+            command = [str(x4.PROJECT_DIR / ".venv-x4" / "bin" / "python"), "-m", "second_sight_lab", args.stage,
+                       *args.stage_args]
+            p2a.RESULTS.mkdir(parents=True, exist_ok=True)
+            path, summary = x4.supervise(command, label=" ".join([args.stage, *args.stage_args]), kind="p2a",
+                                         results_dir=p2a.RESULTS, time_limit_s=p2a.remaining_time_s())
+            print(f"Supervisor run: {path}")
+            print(json.dumps({k: summary[k] for k in ("exit_code", "aborted", "abort_reason", "child_run",
+                                                      "duration_s", "min_free_percent", "max_child_peak_rss_mb")}))
+            if summary["aborted"] or summary["exit_code"] != 0:
+                return 1
+        elif args.command in ("p2a-setup", "p2a-infer", "p2a-score"):
+            from . import p2a
+            if args.command == "p2a-setup":
+                path = p2a.stage_setup()
+            elif args.command == "p2a-infer":
+                path = p2a.stage_infer(args.stage_args[0])
+            else:
+                path = p2a.stage_score()
             print(f"Run complete: {path}")
             print(json.dumps(verify_run(path)))
         elif args.command == "ss005-e3":
