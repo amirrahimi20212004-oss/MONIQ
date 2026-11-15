@@ -1,0 +1,37 @@
+{
+ "checks": {
+  "shipped_tool_is_p0_locked_copy": true,
+  "registration_export_refused_without_id": true,
+  "registration_export_matches_registered_observer": true,
+  "registration_other_id_rejected_by_scorer": true,
+  "unfinished_photos_make_export_fail_closed": true,
+  "integrity_tampered_photo_refused": true,
+  "practice_manifest_loads_5": true,
+  "ordering_88_slots": true,
+  "ordering_every_slot_shows_manifest_photo_incl_8_repeats": true,
+  "hidden_repeat_and_photo_ids_never_shown": true,
+  "zoom_controls": true,
+  "annotation_box_accurate_at_300pct": true,
+  "annotation_type_flags_delete": true,
+  "completion_requires_scene": true,
+  "autosave_recovered_after_reload": true,
+  "phase1_box_list_step_hidden": true,
+  "phase1_part2_unusable_without_box_list": true,
+  "workspace_has_no_proposal_review_or_key_files": true,
+  "workspace_has_no_photos": true,
+  "offline_no_requests": true,
+  "offline_attack_blocked_by_csp_no_response": true,
+  "no_page_errors": true
+ },
+ "workspace_files": [
+  "CHECKSUMS-PACKAGE.sha256",
+  "START-HERE.txt",
+  "annotator/p2b_pilot_annotator.html",
+  "checksums/practice.sha256",
+  "checksums/study.sha256",
+  "get-photos.command",
+  "observer-guide.md",
+  "practice/practice-manifest.json",
+  "study/manifest.json"
+ ]
+}
