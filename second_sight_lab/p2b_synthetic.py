@@ -12,6 +12,10 @@ import numpy as np
 from . import p2b
 
 COCO_TYPES = ("cup", "chair", "bottle", "cell phone", "book", "person")
+PARTICIPANTS = {"schema": p2b.SCHEMAS["participants"], "participants": [
+    {"participant_id": "P2B-K7M4QR", "role": "A"}, {"participant_id": "P2B-W9T3HC", "role": "B"},
+    {"participant_id": "P2B-N5FD8V", "role": "J"}]}
+PID = {p["role"]: p["participant_id"] for p in PARTICIPANTS["participants"]}
 
 
 def _box(rng, w, h, size):
@@ -32,12 +36,14 @@ def world(n_images=80, seed=0, objects_per_image=(6, 14), miss=(0.08, 0.10), bot
         "C3": {"genuine": 0.58, "duplicate": 0.12, "part": 0.15, "background": 0.15, "n": (10, 10)},
     }
     manifest = {"schema": p2b.SCHEMAS["manifest"], "images": []}
-    truth, A, B = {}, {"schema": p2b.SCHEMAS["phase1"], "annotator": "A", "images": []}, \
-        {"schema": p2b.SCHEMAS["phase1"], "annotator": "B", "images": []}
+    truth = {}
+    A = {"schema": p2b.SCHEMAS["phase1"], "annotator": "A", "participant_id": PID["A"], "images": []}
+    B = {"schema": p2b.SCHEMAS["phase1"], "annotator": "B", "participant_id": PID["B"], "images": []}
     proposals = {a: {} for a in p2b.ARMS}
     hidden = {}
     for i in range(1, n_images + 1):
-        manifest["images"].append({"image_id": i, "file_name": f"{i:012d}.jpg", "sha256": f"{i:064x}", "width": W, "height": H})
+        manifest["images"].append({"image_id": i, "file_name": f"{i:012d}.jpg", "sha256": f"{i:064x}", "width": W, "height": H,
+                                  "part": "study"})
         objs = [{"box": _box(rng, W, H, rng.uniform(20, 160)), "type": {"kind": "coco", "value": str(rng.choice(COCO_TYPES))},
                  "ambiguous": bool(rng.random() < 0.04)} for _ in range(rng.integers(*objects_per_image))]
         truth[i] = objs
@@ -100,7 +106,7 @@ def adjudicate1(w, disputes):
                              "box": o["box"], "type": o["type"]})
             else:
                 decs.append({"item_id": it["item_id"], "decision": "not_object"})
-    return {"schema": p2b.SCHEMAS["adj1"], "adjudicator": "J", "decisions": decs}
+    return {"schema": p2b.SCHEMAS["adj1"], "adjudicator": "J", "participant_id": PID["J"], "decisions": decs}
 
 
 def true_category(w, image_id, box):
@@ -132,7 +138,7 @@ def phase2_labels(w, review, who, rng_seed):
         if c == "missed_object":
             lab["box"] = [float(v + rng.normal(0, 1.0)) for v in box]
         labels.append(lab)
-    return {"schema": p2b.SCHEMAS["phase2"], "annotator": who, "labels": labels}
+    return {"schema": p2b.SCHEMAS["phase2"], "annotator": who, "participant_id": PID[who], "labels": labels}
 
 
 def adjudicate2(w, review, docA, docB):
@@ -149,21 +155,37 @@ def adjudicate2(w, review, docA, docB):
         if box is not None:
             d["box"] = box
         decs.append(d)
-    return {"schema": p2b.SCHEMAS["adj2"], "adjudicator": "J", "decisions": decs}
+    return {"schema": p2b.SCHEMAS["adj2"], "adjudicator": "J", "participant_id": PID["J"], "decisions": decs}
 
 
 def run_pipeline(w):
-    """The full P2-B workflow on synthetic data, in protocol order."""
+    """The full P2-B workflow on synthetic data, in protocol order, through the locked entry points (D1)."""
+    blob = p2b.blob
+    files = {"protocol": b"synthetic P2-B protocol", "manifest.json": blob(w["manifest"]),
+             "participants.json": blob(w.get("participants", PARTICIPANTS))}
+    locks = [p2b.lock_record("L0", {"protocol": files["protocol"]}),
+             p2b.lock_record("L-sel", {k: files[k] for k in ("manifest.json", "participants.json")})]
+    files.update({"phase1_A.json": blob(w["A"]), "phase1_B.json": blob(w["B"])})
+    locks.append(p2b.lock_record("L1", {k: files[k] for k in ("phase1_A.json", "phase1_B.json")}))
     disputes = p2b.phase1_disputes(w["A"], w["B"])
     agree1 = p2b.phase1_agreement(w["A"], w["B"])
-    gt_p1 = p2b.build_gt_p1(disputes, adjudicate1(w, disputes))
-    review, key = p2b.pool_regions(w["proposals"], gt_p1)
+    adj1 = adjudicate1(w, disputes)
+    gt_p1 = p2b.build_gt_p1(disputes, adj1)
+    files.update({"adj1.json": blob(adj1), "gt_p1.json": blob(gt_p1)})
+    locks.append(p2b.lock_record("L2", {k: files[k] for k in ("adj1.json", "gt_p1.json")}))
+    review, key = p2b.pool_regions(locks, files, w["proposals"])
+    files.update({"review.json": blob(review), "key.json": blob(key), "proposals.json": blob(p2b.proposals_doc(w["proposals"]))})
+    locks.append(p2b.lock_record("L-inf", {k: files[k] for k in ("review.json", "key.json", "proposals.json")}))
     pa, pb = phase2_labels(w, review, "A", 11), phase2_labels(w, review, "B", 12)
+    files.update({"phase2_A.json": blob(pa), "phase2_B.json": blob(pb)})
+    locks.append(p2b.lock_record("L3", {k: files[k] for k in ("phase2_A.json", "phase2_B.json")}))
     agree2 = p2b.phase2_agreement(pa, pb)
-    final = p2b.adjudicate_phase2(pa, pb, adjudicate2(w, review, pa, pb))
+    adj2 = adjudicate2(w, review, pa, pb)
+    final = p2b.adjudicate_phase2(pa, pb, adj2)
     gt_adj = p2b.build_gt_adj(gt_p1, review, final)
-    completed = sorted(int(k) for k in gt_p1["images"])
-    result = p2b.score(w["proposals"], gt_p1, gt_adj, review, key, final, completed,
-                       {"f1": agree1["f1"], "kappa": agree2["kappa"]})
+    files.update({"adj2.json": blob(adj2), "gt_adj.json": blob(gt_adj)})
+    locks.append(p2b.lock_record("L4", {k: files[k] for k in ("adj2.json", "gt_adj.json")}))
+    result = p2b.score(locks, files)
     return {"disputes": disputes, "agree1": agree1, "gt_p1": gt_p1, "review": review, "key": key,
-            "phase2": (pa, pb), "agree2": agree2, "final": final, "gt_adj": gt_adj, "result": result}
+            "phase2": (pa, pb), "agree2": agree2, "final": final, "gt_adj": gt_adj, "result": result,
+            "locks": locks, "files": files}

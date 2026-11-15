@@ -11,9 +11,10 @@
   - unresolvable ≤ 15%;
   - Y(C) − Y(B1) lower bound > 0;
   - E2 lower bound > 0;
-  - resolvable precision lower bound ≥ 0.40;
+  - conservative precision (genuine ÷ all evaluated regions) lower bound
+    ≥ 0.40, per candidate *["resolvable" SUPERSEDED, main protocol B.2.5]*;
   - the familiar-retention check;
-  - the no-winner rule.
+  - the no-winner rule (fixed three-pair Holm family, B.2.4).
 - [ ] 3. Arms B0, B1, C1–C3 with the frozen P2-A settings and top-10 budget;
   B0 re-run at the live setting on the new images.
 
@@ -27,7 +28,9 @@
 
 **People and cost**
 
-- [ ] 6. Annotators A and B, and adjudicator J: names or roles, confirmation
+- [ ] 6. Annotators A and B, and adjudicator J: three distinct pseudonymous
+  participant IDs (`P2B-XXXXXX` format, registry at L-sel; no names in the
+  repository), confirmation
   that they have not seen P2-A region outputs, and agreement to the handbook,
   including no AI tools.
 - [ ] 7. Budget option: A ($0), B (about £210–£240) or C (about £420–£480),
@@ -66,7 +69,7 @@
 
 | Deliverable | Status |
 |---|---|
-| 1. Offline annotation tool | **Done**: `tools/p2b_annotator.html`. Browser-tested on synthetic images (13 of 13 checks; 0 network requests) |
+| 1. Offline annotation tool | **Done**: `tools/p2b_annotator.html`. Browser-tested on synthetic images (17 of 17 checks after amendment P2-B.2; 0 network requests; active network attempts blocked by CSP) |
 | 2. Annotation data schema | **Done**: `docs/p2b/annotation-schema.md`, with validators |
 | 3. Blinding and adjudication workflow | **Done**: `docs/p2b/blinding-and-adjudication.md`, with code and tests |
 | 4. Scorer and statistical tests | **Done**: `second_sight_lab/p2b.py`, `tests/test_lab_p2b.py` |

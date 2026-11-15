@@ -31,6 +31,7 @@
   <strong>P2-B annotator (offline)</strong>
   <label>Mode <select id="mode"><option value="phase1">Phase 1: exhaustive objects</option><option value="phase2">Phase 2: classify regions</option></select></label>
   <label>Annotator <select id="who"><option>A</option><option>B</option></select></label>
+  <label>Participant ID <input type="text" id="pid" placeholder="P2B-XXXXXX" size="11" autocomplete="off"></label>
   <label>Manifest <input type="file" id="manifestFile" accept=".json"></label>
   <label>Images <input type="file" id="imageFiles" accept="image/jpeg,image/png" multiple></label>
   <label id="reviewLabel">Review list <input type="file" id="reviewFile" accept=".json"></label>
@@ -73,6 +74,10 @@ const COCO = ["person","bicycle","car","motorcycle","airplane","bus","train","tr
 const HOUSEHOLD = ["toilet roll","keys","wallet","glasses","medicine","shoe","coat","pen","plate"];
 const CATS = ["missed_object","poor_fit","part","group","background_stuff","texture","reflection_shadow","depicted","ambiguous","unresolvable"];
 const MIN_PX = 8;
+// Pseudonymous participant id (no names): P2B- plus 6 of A-H, J-N, P-Z, 2-9; placeholders refused (same rule as p2b.py).
+const PID_RE = /^P2B-[A-HJ-NP-Z2-9]{6}$/;
+const PLACEHOLDERS = ["P2B-AAAAAA","P2B-XXXXXX","P2B-ABCDEF","P2B-234567","P2B-TESTAB","P2B-SAMPLE","P2B-DEMOAB"];
+function pidOk(p) { return PID_RE.test(p) && !PLACEHOLDERS.includes(p) && new Set(p.slice(4)).size > 1; }
 const S = { manifest:null, images:new Map(), bitmaps:new Map(), verified:new Map(), order:[], idx:0,
             p1:new Map(), review:null, p2:new Map(), sel:-1, drag:null, pendingBox:null };
 const $ = id => document.getElementById(id);
@@ -109,8 +114,8 @@ $("reviewFile").onchange = async e => {
 };
 $("resumeFile").onchange = async e => {
   const d = await readJSON(e.target.files[0]);
-  if (d.schema === "p2b-phase1-v1") { for (const im of d.images) S.p1.set(im.image_id, im); $("mode").value = "phase1"; $("who").value = d.annotator; }
-  else if (d.schema === "p2b-phase2-v1") { for (const l of d.labels) S.p2.set(l.review_id, l); $("mode").value = "phase2"; $("who").value = d.annotator; }
+  if (d.schema === "p2b-phase1-v1") { for (const im of d.images) S.p1.set(im.image_id, im); $("mode").value = "phase1"; $("who").value = d.annotator; $("pid").value = d.participant_id || ""; }
+  else if (d.schema === "p2b-phase2-v1") { for (const l of d.labels) S.p2.set(l.review_id, l); $("mode").value = "phase2"; $("who").value = d.annotator; $("pid").value = d.participant_id || ""; }
   else { msg("Unknown file.", "bad"); return; }
   msg("Resumed."); render();
 };
@@ -165,10 +170,12 @@ function label(c) {
 }
 
 function exportDoc() {
-  if ($("mode").value === "phase1") return { schema:"p2b-phase1-v1", annotator:$("who").value, images:[...S.p1.values()].sort((a, b) => a.image_id - b.image_id) };
-  return { schema:"p2b-phase2-v1", annotator:$("who").value, labels:[...S.p2.values()] };
+  const pid = $("pid").value.trim();
+  if ($("mode").value === "phase1") return { schema:"p2b-phase1-v1", annotator:$("who").value, participant_id:pid, images:[...S.p1.values()].sort((a, b) => a.image_id - b.image_id) };
+  return { schema:"p2b-phase2-v1", annotator:$("who").value, participant_id:pid, labels:[...S.p2.values()] };
 }
 $("exportBtn").onclick = () => {
+  if (!pidOk($("pid").value.trim())) { msg("Enter your assigned participant ID (P2B- plus 6 characters) before exporting.", "bad"); return; }
   const d = exportDoc(); const blob = new Blob([JSON.stringify(d, null, 1)], { type:"application/json" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
   a.download = "p2b-" + (d.schema.includes("phase1") ? "phase1" : "phase2") + "-" + d.annotator + ".json"; document.body.appendChild(a); a.click(); a.remove();

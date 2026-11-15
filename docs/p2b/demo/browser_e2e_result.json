@@ -1,7 +1,11 @@
 {
  "checks": {
+  "export_refused_without_participant_id": true,
+  "participant_id_exported": true,
   "no_network_requests": true,
   "no_page_errors": true,
+  "attack_no_response": true,
+  "attack_every_started_request_blocked_by_csp": true,
   "tampered_image_rejected": true,
   "phase1_valid": true,
   "phase1_objects": true,
@@ -17,6 +21,24 @@
  "browser": {
   "status": "2 images verified, 1 rejected (not in manifest or SHA-256 mismatch).",
   "requests": [],
-  "errors": []
+  "errors": [],
+  "pidRefusal": "Enter your assigned participant ID (P2B- plus 6 characters) before exporting.",
+  "attack": {
+   "attempted_request_events": [
+    "https://example.com/b",
+    "https://example.com/d.png"
+   ],
+   "blocked": [
+    [
+     "https://example.com/b",
+     "csp"
+    ],
+    [
+     "https://example.com/d.png",
+     "csp"
+    ]
+   ],
+   "answered": []
+  }
  }
 }

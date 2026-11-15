@@ -1,5 +1,6 @@
 {
  "images": 80,
+ "study_images": 80,
  "pb0": {
   "completion": true,
   "f1": true,
@@ -147,6 +148,12 @@
   "U(C3)": 0.7296918767507002
  },
  "objects_gt_p1": 714,
+ "union_added_traced": {
+  "B1": 618,
+  "C1": 653,
+  "C2": 606,
+  "C3": 601
+ },
  "PB1": {
   "C2": {
    "p_one_sided": 0.0009995002498750624,
@@ -257,13 +264,13 @@
   },
   "C2": {
    "PB1": true,
-   "PB2": true,
+   "PB2": "True",
    "PB3": true,
    "PB4": true
   },
   "C3": {
    "PB1": true,
-   "PB2": true,
+   "PB2": "True",
    "PB3": true,
    "PB4": true
   }
@@ -275,10 +282,74 @@
  ],
  "preferred": {
   "preferred": null,
-  "basis": "tied: no candidate beats all others on both Y and E2",
+  "basis": "tied: no candidate beats all others on both Y and E2 (Holm over 3 pairs)",
   "tied": [
    "C2",
    "C3"
-  ]
+  ],
+  "pairs_Y": {
+   "C1-C2": {
+    "p_two_sided": 0.0009995002498750624,
+    "holm_level": 0.016666666666666666,
+    "significant": true,
+    "direction": -1,
+    "adjusted_interval": [
+     -0.21867486930325855,
+     -0.10064695893630281
+    ]
+   },
+   "C1-C3": {
+    "p_two_sided": 0.0009995002498750624,
+    "holm_level": 0.025,
+    "significant": true,
+    "direction": -1,
+    "adjusted_interval": [
+     -0.21695882652071896,
+     -0.12129818958566717
+    ]
+   },
+   "C2-C3": {
+    "p_two_sided": 0.6736631684157921,
+    "holm_level": 0.05,
+    "significant": false,
+    "direction": 0,
+    "adjusted_interval": [
+     -0.056784693286335425,
+     0.037814156517809706
+    ]
+   }
+  },
+  "pairs_E2": {
+   "C1-C2": {
+    "p_two_sided": 0.0009995002498750624,
+    "holm_level": 0.016666666666666666,
+    "significant": true,
+    "direction": -1,
+    "adjusted_interval": [
+     -0.16285461129270007,
+     -0.05620680996843232
+    ]
+   },
+   "C1-C3": {
+    "p_two_sided": 0.0009995002498750624,
+    "holm_level": 0.025,
+    "significant": true,
+    "direction": -1,
+    "adjusted_interval": [
+     -0.15539995872154735,
+     -0.07320599578616571
+    ]
+   },
+   "C2-C3": {
+    "p_two_sided": 0.7636181909045477,
+    "holm_level": 0.05,
+    "significant": false,
+    "direction": 0,
+    "adjusted_interval": [
+     -0.043493232722481706,
+     0.03438789546079779
+    ]
+   }
+  }
  }
 }

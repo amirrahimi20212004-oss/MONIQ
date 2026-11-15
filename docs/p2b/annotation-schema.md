@@ -1,7 +1,10 @@
 # P2-B annotation data schema (v1)
 
-Validated by `second_sight_lab/p2b.py` (`validate_manifest`, `validate_phase1`, `validate_review`,
-`validate_phase2`). All coordinates are original-image pixels, `[x1, y1, x2, y2]`, with x2 > x1 and
+Validated by `second_sight_lab/p2b.py` (`validate_manifest`, `validate_participants`, `validate_phase1`,
+`validate_review`, `validate_phase2`, `validate_adjudication`, `validate_proposals`). Every raw export goes
+through `validate_export(raw_bytes, kind, ...)`, which returns `{"ok", "errors": [{"path", "error"}], "doc"}`
+and **fails closed**: non-JSON, wrong types, missing or unexpected fields, malformed arrays, NaN or boolean
+coordinates all give `ok: false` and no document (amendment P2-B.2, D3). All coordinates are original-image pixels, `[x1, y1, x2, y2]`, with x2 > x1 and
 y2 > y1. Every annotated or drawn box must be at least 8 × 8 px and inside the image.
 
 ## Manifest (`p2b-manifest-v1`), written at lock L-sel
@@ -12,10 +15,27 @@ y2 > y1. Every annotated or drawn box must be at least 8 × 8 px and inside the 
              "sha256": "<64 hex>", "licence": 4, "etag_md5": "<32 hex>", "part": "study"}]}
 ```
 
+## Participant registry (`p2b-participants-v1`), locked at L-sel (D6)
+
+```json
+{"schema": "p2b-participants-v1",
+ "participants": [{"participant_id": "P2B-K7M4QR", "role": "A"},
+                  {"participant_id": "P2B-W9T3HC", "role": "B"},
+                  {"participant_id": "P2B-N5FD8V", "role": "J"}]}
+```
+
+- Exactly one participant per role A, B and J, with three **distinct** pseudonymous IDs matching
+  `^P2B-[A-HJ-NP-Z2-9]{6}$` (no 0, 1, I or O). The IDs above are the synthetic test registry.
+- Placeholders (`P2B-XXXXXX`, `P2B-AAAAAA`, `P2B-ABCDEF`, `P2B-TESTAB`, `P2B-SAMPLE`, …) and IDs made of one repeated character are refused.
+- **No other field**: names, e-mails or other personal data are rejected. The mapping from ID to person is
+  kept by the owner outside the repository.
+- Every export carries `participant_id`; it must be registered for the export's role. The display label
+  (`annotator`, `adjudicator`) alone is never trusted.
+
 ## Phase 1, one file per annotator (`p2b-phase1-v1`), locked at L1
 
 ```json
-{"schema": "p2b-phase1-v1", "annotator": "A",
+{"schema": "p2b-phase1-v1", "annotator": "A", "participant_id": "P2B-K7M4QR",
  "images": [{"image_id": 123, "sha256": "<must equal the manifest>", "scene": "indoor|outdoor|mixed",
              "exhaustive": true, "note": "",
              "objects": [{"oid": "a1", "box": [x1, y1, x2, y2],
@@ -71,7 +91,7 @@ y2 > y1. Every annotated or drawn box must be at least 8 × 8 px and inside the 
 ## Phase 2, one file per annotator (`p2b-phase2-v1`), locked at L3
 
 ```json
-{"schema": "p2b-phase2-v1", "annotator": "B",
+{"schema": "p2b-phase2-v1", "annotator": "B", "participant_id": "P2B-W9T3HC",
  "labels": [{"review_id": "r3f9c0a1b2d4e", "category": "part"},
             {"review_id": "r7...", "category": "missed_object", "box": [x1, y1, x2, y2]}]}
 ```

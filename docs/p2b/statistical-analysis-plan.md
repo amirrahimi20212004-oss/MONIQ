@@ -35,8 +35,13 @@
 | 4 | Phase-2 category | One of `poor_fit`, `part`, `group`, `background_stuff`, `texture`, `reflection_shadow`, `depicted`, `unresolvable`, as adjudicated |
 
 **Precision.**
-- **Resolvable precision** = GENUINE ÷ (all − AMBIGUOUS − unresolvable).
-- **Strict precision** = GENUINE ÷ all.
+- ~~**Resolvable precision** = GENUINE ÷ (all − AMBIGUOUS − unresolvable).~~
+  *[SUPERSEDED as the PB3 measure by amendment B.1.1 / B.2.5 of the main
+  protocol. Kept only as sensitivity (a), unresolvable removed from the
+  denominator.]*
+- **Strict precision** = GENUINE ÷ all. *[This is the frozen **conservative
+  precision**, the PB3 measure, for each candidate separately. A zero
+  denominator gives an undefined value, which fails the gate (B.2.6).]*
 - **Unresolved regions never count as correct.**
 
 **Added-region yield (E1).**
@@ -54,7 +59,9 @@
 | E2 | Recall(U(C)+10) − Recall(U(B1)+10) on GT-P1 |
 
 **Secondary (reported; no gate unless listed in the decision table):**
-1. resolvable and strict precision of each arm at 10;
+1. conservative (= strict) precision of each arm at 10, with sensitivities
+   (a) unresolvable excluded and (b) unresolvable counted as genuine
+   *["resolvable" SUPERSEDED, B.2.5]*;
 2. the rate of every status category;
 3. additional genuine objects per image beyond B0;
 4. the precision–recall curve for K = 1–10;
@@ -132,7 +139,14 @@ are shown as counts only.
 - **PB0 thresholds** are point checks.
 - **PB4** is a per-image construction check.
 - **The no-winner rule:** pairwise C-versus-C differences in Y and E2 are
-  Holm-corrected over 3 pairs.
+  Holm-corrected over 3 pairs. *[Made exact by B.2.4: the family is always the
+  fixed pairs C1–C2, C1–C3, C2–C3, whichever candidates pass; two-sided
+  p = min(1, 2·min(p≤0, p≥0)) with p = (1 + count) ÷ 2,001; Holm step-down at
+  α = 0.05 over m = 3, levels α/3, α/2, α. A preferred candidate must beat
+  every other passing candidate significantly on both Y and E2.]*
+- **Undefined metrics (B.2.6):** a ratio with a zero denominator is undefined
+  (reported as `null`), never 0 or 1. In bootstrap resamples it is `NaN` and
+  is treated as −∞ for lower-bound gates, so it can only fail a gate.
 
 ## 8. One scoring run
 

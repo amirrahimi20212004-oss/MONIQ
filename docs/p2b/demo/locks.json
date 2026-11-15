@@ -2,48 +2,50 @@
  {
   "stage": "L0",
   "files": {
-   "protocol": "356e4a60a7272f591949f6562c0fd2c2d90af6c1ef804b1953d46234f33f31f9"
+   "protocol": "177d879fdd6e9090725594797b33dfec9f9b546c46927e9ab0a92a57d6217808"
   }
  },
  {
   "stage": "L-sel",
   "files": {
-   "manifest.json": "42b0e3905603cccc7c07e295c951fe1a0a0418b47a858ebac6d688d943529d6c"
+   "manifest.json": "f404d10e329aa239095c2a8e9ea4e7c5b670b63bed8c433880b7225ccfd89c07",
+   "participants.json": "0aec911ae8d777e1b3151df98582b33bf5691cbdab08ef2ad19ddae78693d9dc"
   }
  },
  {
   "stage": "L1",
   "files": {
-   "phase1_A.json": "84fc1b1d65666348865dcd21e95e4cebe32083893d3ea0d9a22b6e90a10fce58",
-   "phase1_B.json": "30b255365c8cd8c851110727702dc79b2d051b1d53b5d8a7160da627f7c681f2"
+   "phase1_A.json": "78898266a34cb95d164ab24be94d83e7695b9c88dbfa76a33546f942a70bc804",
+   "phase1_B.json": "cecdb187d6e9769ae20f97f3f57e8911dd72e7321310dee1952d0155076090ce"
   }
  },
  {
   "stage": "L2",
   "files": {
-   "adj1.json": "caf71ffb4665f115c70acd916297806c471ac18e81f9ca997234889d5a2bb769",
-   "gt_p1.json": "14f6b26088a2865f2973e2a221e47ea736e97ff15faa88c298f3351a99000f2b"
+   "adj1.json": "6a5c22801d52af6cdc6e1b2a6a44d69b2455b9ee3da7efc571d71934596a42c2",
+   "gt_p1.json": "35769a2fb1afb09746e6a3a35f0a2ec0d54ffd26381cb80187fe86a0aefb8068"
   }
  },
  {
   "stage": "L-inf",
   "files": {
-   "key.sha256-only": "df8aef66299f6d60277aec5c4ee3eaca5d5f8ab9f5ec0d4a32c97d676ba460bc",
-   "review.json": "e2a029da72d5901efb0b87fae4d3e53afb8cb9eacd95a89075f542be2fdceab0"
+   "key.json": "161a38eb970b47de5de71b009419cfc3ebb4926a22c06ca3cb227c74348e7faa",
+   "proposals.json": "8d5945a52f04ab5d0669e677c2a4cedf6b753f73e83fd1df919ee5a0c16c747d",
+   "review.json": "0af6455377cba53bcb4a0736ab7479c9bb378af8112fd8e976e63dbc1c748f38"
   }
  },
  {
   "stage": "L3",
   "files": {
-   "phase2_A.json": "560ca8cdc53150e74a6d5845a245637536191daf27200dc927b5f8bb56c569e2",
-   "phase2_B.json": "1bac2507e8bb4c3b227ac2ed4cdecc1713c9734add2f48bc4073e08ac55e7633"
+   "phase2_A.json": "a6c6fcd0c439d16537ffb67e08d78c783547a46fdf2c515ff3d42d7f811e52c2",
+   "phase2_B.json": "6dbc660f4ca1568e50c85f7ed51934497f15f54c5b6b4455fbb36d62e231fbc0"
   }
  },
  {
   "stage": "L4",
   "files": {
-   "gt_adj.json": "1e78e7aefe853b79d8525542f0ef54725cce898f881f1d4ae4df6e2008334d31",
-   "key.json": "df8aef66299f6d60277aec5c4ee3eaca5d5f8ab9f5ec0d4a32c97d676ba460bc"
+   "adj2.json": "acb0eb1a3e3012f0f983d7cc52c11be96659d58cabfd3cca8a39c83e972c5a41",
+   "gt_adj.json": "85a8e230eb82798b13a3f18694c649f113317211eb10bbb74548b49829e9cc7c"
   }
  }
 ]

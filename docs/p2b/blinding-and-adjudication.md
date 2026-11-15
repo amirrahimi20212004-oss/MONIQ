@@ -8,6 +8,15 @@
 | **J** | A **separate** adjudicator | Be A or B. An annotator never adjudicates their own disagreements |
 | **Operator** | The assistant | Annotate or adjudicate. Runs the selection, the inference after L2, pooling and scoring, and records the locks |
 
+**Identities (amendment P2-B.2, D6).** Each role has a pseudonymous ID in the participant registry locked
+at L-sel (`annotation-schema.md`). The scorer requires A ≠ B, J ≠ A and J ≠ B by ID, the same A and B IDs in
+Phase 1 and Phase 2, and the same J for both adjudications.
+
+**Locked entry points (D1).** `pool_regions(locks, files, proposals)` refuses without a valid L0 → L2
+history whose file bytes match the recorded SHA-256. `score(locks, files)` refuses without L0 → L4. Both
+recompute GT-P1 (and `score` also the pool and GT-ADJ) from the locked exports and decisions and refuse if
+the locked copies differ. A stage may not repeat, run out of order or re-lock a file locked earlier.
+
 ## Sequence (enforced by locks; see `reproducibility-and-integrity.md`)
 
 1. **L0.** Protocol, tool, scorer and tests committed.
@@ -15,7 +24,7 @@
    - Download `image_info_test2017.zip` and the 95 selected images.
    - Record their SHA-256 and ETag.
    - Run `independence_problems` against all 5,000 val2017 ids and hashes.
-   - Commit the manifest.
+   - Commit the manifest and the participant registry.
    - *Not approved yet.*
 3. **Pilot.** A and B annotate the 5 pilot images; J debriefs. Handbook
    clarifications are committed with a date, before any study image is

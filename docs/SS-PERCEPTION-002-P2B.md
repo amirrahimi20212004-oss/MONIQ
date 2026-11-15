@@ -75,6 +75,9 @@ points) is below what 80 images can resolve (SAP §6). Any statement would be
 
 Secondary endpoints are in SAP §3:
 - region precision of each arm's top 10 (strict and resolvable);
+  *[SUPERSEDED by B.1.1 and B.2.5: the primary precision is the conservative
+  precision (genuine ÷ all evaluated regions); "resolvable" is reported only
+  as sensitivity (a).]*
 - the duplicate, part, group, background, texture, reflection, depicted and
   poor-fit rates;
 - recall at K = 1–10;
@@ -92,7 +95,7 @@ candidates for each gate (one-sided α = 0.025), as in P2-A.
 | **PB0 validity** | (a) ≥ 72 of 80 images annotated by both annotators and adjudicated; (b) Phase-1 inter-annotator object F1 ≥ 0.75 (one-to-one, IoU ≥ 0.5); (c) Phase-2 category agreement Cohen's κ ≥ 0.60; (d) unresolvable ≤ 15% of each arm's reviewed regions | Without trustworthy ground truth nothing else is interpretable |
 | **PB1 more reliable additions** | Y(C) − Y(B1): Holm lower bound > 0 | Additions must be more often real than low-threshold YOLO11n's |
 | **PB2 more genuine objects** | E2: Holm lower bound > 0 | Discovery must beat lowering the threshold, on unbiased ground truth |
-| **PB3 acceptable precision** | Resolvable region precision of C@10: Holm lower bound ≥ **0.40** | At most 6 in 10 regions handed to a later identity stage may be non-objects. The P2-A proxy lower bound is 0.19–0.31 (SAP §6), so this is a real test, not a formality |
+| **PB3 acceptable precision** | ~~Resolvable region precision~~ *[SUPERSEDED by B.1.1 / B.2.5: **conservative precision** = genuine ÷ all evaluated regions]* of C@10, each candidate: Holm lower bound ≥ **0.40** | At most 6 in 10 regions handed to a later identity stage may be non-objects. The P2-A proxy lower bound is 0.19–0.31 (SAP §6), so this is a real test, not a formality |
 | **PB4 familiar retention** | Per image, familiar objects found by U(C)+10 ≥ by B0 (true by construction; checked), plus C@10 familiar recall reported against B1@10 | The union must never lose what YOLO11n found |
 
 **Outcome.**
@@ -108,7 +111,9 @@ candidates for each gate (one-sided α = 0.025), as in P2-A.
   10-region budget on this evidence.
 - **No winner by a negligible difference.** A single preferred candidate is
   named only if its Y and E2 both beat every other passing candidate with
-  Holm-adjusted paired intervals excluding 0. Otherwise the passing set is
+  Holm-adjusted paired intervals excluding 0. *[Clarified by B.2.4: the Holm
+  family is always the fixed three pairs C1–C2, C1–C3 and C2–C3, two-sided
+  α = 0.05, for each of Y and E2.]* Otherwise the passing set is
   reported as **tied**. Any choice among tied candidates (for example by
   latency) is an engineering decision, labelled non-evidential.
 - **No thresholds or definitions change after any P2-B annotation or output
@@ -178,7 +183,8 @@ Inference cost is about 95 images × about 1 s across all arms, under 5 min.
 P2-B passes, meaning a candidate:
 - passes PB0–PB4;
 - adds genuine objects beyond both YOLO11n and its low-threshold control;
-- has resolvable region precision whose lower bound is at least 40%.
+- has ~~resolvable~~ conservative region precision *[SUPERSEDED wording; see
+  B.2.5]* whose lower bound is at least 40%.
 
 **Even then,** the next test must be on Second Sight's own recordings, with
 independent annotation (SS-D1-style, private data local only), before any
@@ -302,3 +308,93 @@ ever displayed.
 | Compute and downloads | under 10 min of CPU; about 17 MB of downloads (cap 50 MB); $0 |
 | Calendar | about 2–4 weeks once volunteers are confirmed: 1 day for selection, 1–2 for the pilot, 1–2 weeks for Phase 1, about 1 week for adjudication, inference, Phase 2 and scoring |
 | 60-image alternative | consequences in `docs/p2b/volunteer-kit.md`. Not recommended |
+
+
+# Amendment P2-B.2 (2026-11-15): audit fixes D1–D7 (preparation only)
+
+The audit of commit `5174350` found seven defects. This amendment fixes them
+in code, documents and synthetic tests. **No gate value, threshold, sample
+size or arm changes.** Nothing was decided from synthetic outcomes. P2-B
+execution remains unapproved (`P2B_EXECUTION_APPROVED = False`).
+
+## B.2.1 D1: the lock sequence is enforced, not documented only
+
+- `p2b.LOCK_FILES` fixes the files of each stage:
+  - L0 protocol;
+  - L-sel manifest and participants;
+  - L1 both Phase-1 exports;
+  - L2 adjudication 1 and GT-P1;
+  - L-inf review, key and proposals;
+  - L3 both Phase-2 exports;
+  - L4 adjudication 2 and GT-ADJ;
+  - L5 result.
+- `check_locks` requires each stage once, in order, with its required files.
+  No file may be locked twice. Every locked file must be supplied, and its
+  SHA-256 must equal the record; otherwise the stage is invalidated and
+  execution stops.
+- `pool_regions` (and any future inference entry point) requires L0 → L2.
+  `score` requires L0 → L4.
+- Inputs are parsed from the locked bytes. GT-P1, the review pool, the key
+  and GT-ADJ are **recomputed** from the locked exports and decisions, and
+  must equal the locked copies. A tampered file is caught even if its lock
+  hash is rewritten.
+
+## B.2.2 D2: below-top-10 union regions
+
+- The union may take regions from ranks 11–50 of a candidate.
+- `score` recomputes the pool and refuses any omitted, duplicated or
+  wrongly-ranked key entry.
+- `_score_core` checks that every union-added region traces to its exact
+  source rank, and reports `union_added_traced`.
+- Tests use 50-region arms, with over 100 below-top-10 additions.
+
+## B.2.3 D3: malformed exports
+
+- `validate_export` returns structured errors (`path`, `error`) and fails
+  closed on:
+  - non-JSON;
+  - wrong top-level type;
+  - wrong field types;
+  - missing or unexpected fields;
+  - malformed arrays;
+  - non-finite or boolean coordinates;
+  - any internal exception.
+- Scoring accepts only validated documents.
+
+## B.2.4 D4: the no-winner rule uses all three comparisons
+
+- The Holm family is always the fixed pairs C1–C2, C1–C3 and C2–C3, for each
+  of Y and E2, at two-sided α = 0.05 (levels α/3, α/2, α).
+- The family does not shrink to the pairs involving one candidate.
+- PB0–PB4 and their Holm-over-candidates rule are unchanged.
+
+## B.2.5 D5: the precision measure
+
+- "Resolvable precision" in §2, §3, §8, SAP §3–§4 and the checklist is
+  **superseded**. Those passages are marked inline; the historical text is
+  kept.
+- The PB3 measure is the B.1.1 **conservative precision**: genuine ÷ all
+  evaluated regions, per candidate, with Holm lower bound ≥ 0.40.
+
+## B.2.6 D6 and D7
+
+**D6: identities.**
+- There is a pseudonymous participant registry at L-sel.
+- A, B and J must be distinct, registered for their role, and consistent
+  across phases.
+- Missing, duplicated, malformed or placeholder IDs are refused, as are
+  personal-data fields.
+- The tool refuses to export without a valid ID.
+
+**D7: empty cases.**
+- Images with no objects or no proposals are scored. They add no regions
+  and no recall credit.
+- A zero denominator gives an undefined metric (`null`), never 0 or 1.
+- A `NaN` bootstrap value is treated as −∞ for lower-bound gates, so an
+  undefined metric can only fail a gate.
+- An arm with no regions cannot pass PB1 or PB3.
+
+**Browser e2e.** 17 checks now pass, up from 13. The new checks cover:
+- participant-ID refusal;
+- active fetch, XHR, WebSocket, image and beacon attempts, all blocked by
+  CSP with no response.

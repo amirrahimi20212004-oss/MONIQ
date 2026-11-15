@@ -10,6 +10,10 @@ const path = require("path"), fs = require("fs");
   page.on("request", r => { if (!r.url().startsWith("file:") && !r.url().startsWith("blob:") && !r.url().startsWith("data:")) requests.push(r.url()); });
   const errors = []; page.on("pageerror", e => errors.push(String(e)));
   await page.goto("file://" + tool);
+  // export must be refused without a valid participant id
+  await page.click("#exportBtn");
+  const pidRefusal = await page.textContent("#msg");
+  await page.fill("#pid", "P2B-K7M4QR");
   // ---- Phase 1
   await page.setInputFiles("#manifestFile", path.join(dir, "manifest.json"));
   await page.setInputFiles("#imageFiles", fx.images.map(f => path.join(dir, f)).concat([path.join(dir, fx.tampered)]));
@@ -35,6 +39,7 @@ const path = require("path"), fs = require("fs");
   let dl = page.waitForEvent("download"); await page.click("#exportBtn"); await (await dl).saveAs(path.join(dir, "out_phase1.json"));
   // ---- Phase 2
   await page.selectOption("#mode", "phase2");
+  await page.fill("#pid", "P2B-K7M4QR");
   await page.setInputFiles("#reviewFile", path.join(dir, "review.json"));
   for (const lab of fx.phase2) {
     if (lab.box) await drag(lab.box, lab.width, lab.height);
@@ -42,6 +47,21 @@ const path = require("path"), fs = require("fs");
   }
   await page.screenshot({ path: path.join(dir, "phase2.png") });
   dl = page.waitForEvent("download"); await page.click("#exportBtn"); await (await dl).saveAs(path.join(dir, "out_phase2.json"));
-  fs.writeFileSync(path.join(dir, "browser_report.json"), JSON.stringify({ status, requests, errors }));
+  // ---- active attack: in-page network attempts must be blocked by the CSP before transmission
+  const blocked = [], answered = [];
+  page.on("requestfailed", r => { if (!/^(file|blob|data):/.test(r.url())) blocked.push([r.url(), r.failure() && r.failure().errorText]); });
+  page.on("response", r => { if (!/^(file|blob|data):/.test(r.url())) answered.push(r.url()); });
+  const attackRequests = requests.length;
+  await page.evaluate(async () => {
+    try { await fetch("https://example.com/a"); } catch (e) {}
+    try { const x = new XMLHttpRequest(); x.open("GET", "https://example.com/b"); x.send(); } catch (e) {}
+    try { new WebSocket("wss://example.com/c"); } catch (e) {}
+    const i = new Image(); i.src = "https://example.com/d.png";
+    try { navigator.sendBeacon("https://example.com/e", "x"); } catch (e) {}
+    await new Promise(r => setTimeout(r, 2500));
+  });
+  const attack = { attempted_request_events: requests.slice(attackRequests), blocked, answered };
+  requests.length = attackRequests;            // workflow-phase requests are reported separately (must be zero)
+  fs.writeFileSync(path.join(dir, "browser_report.json"), JSON.stringify({ status, requests, errors, pidRefusal, attack }));
   await browser.close();
 })().catch(e => { console.error(e); process.exit(1); });
