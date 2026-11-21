@@ -48,7 +48,8 @@ DEFAULTS: dict[str, Any] = {
     "reliability": {
         "target_precision": 0.98,     # lower confidence bound must reach this
         "confidence": 0.95,
-        "min_samples": 200,
+        "min_samples": 200,           # resolved cases (frames) in the scope
+        "min_sessions": 30,           # independent units: the bound is computed over sessions, not frames
         "max_age_days": 90,
         "max_ece_drift": 0.05,
     },
@@ -130,8 +131,9 @@ def validate(cfg: dict) -> dict:
     if not 0.0 <= d["medium_min_calibrated"] <= d["high_min_calibrated"] <= 1.0:
         raise EngineError("decision thresholds must satisfy 0 <= medium <= high <= 1")
     r = cfg["reliability"]
-    if not 0.5 < r["target_precision"] <= 1.0 or not 0.5 < r["confidence"] < 1.0 or r["min_samples"] < 30:
-        raise EngineError("reliability target, confidence or sample minimum out of range")
+    if (not 0.5 < r["target_precision"] <= 1.0 or not 0.5 < r["confidence"] < 1.0 or r["min_samples"] < 30
+            or r["min_sessions"] < 5):
+        raise EngineError("reliability target, confidence or sample/session minimum out of range")
     t = cfg["training"]
     if not 0.0 <= t["pseudo_weight"] < 1.0:
         raise EngineError("pseudo-labels must weigh less than human labels (pseudo_weight < 1)")

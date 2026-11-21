@@ -49,6 +49,9 @@ CREATE TABLE items(
 CREATE TABLE teacher_runs(
   run_id TEXT PRIMARY KEY, teacher_id TEXT NOT NULL, teacher_version TEXT NOT NULL, family TEXT NOT NULL,
   config_sha256 TEXT NOT NULL, weights_sha256 TEXT, details TEXT NOT NULL, created_utc TEXT NOT NULL);
+CREATE TABLE run_items(
+  run_id TEXT NOT NULL REFERENCES teacher_runs(run_id), item_id TEXT NOT NULL REFERENCES items(item_id),
+  proposals INTEGER NOT NULL, PRIMARY KEY(run_id, item_id));
 CREATE TABLE proposals(
   proposal_id TEXT PRIMARY KEY, item_id TEXT NOT NULL REFERENCES items(item_id),
   run_id TEXT NOT NULL REFERENCES teacher_runs(run_id), teacher_id TEXT NOT NULL, teacher_version TEXT NOT NULL,
@@ -157,7 +160,7 @@ CREATE INDEX jobs_state ON jobs(state, not_before_utc);
 """
 
 APPEND_ONLY = (
-    "sources", "source_revocations", "items", "teacher_runs", "proposals", "analyses", "hypotheses",
+    "sources", "source_revocations", "items", "teacher_runs", "run_items", "proposals", "analyses", "hypotheses",
     "decisions", "reviewers", "review_batches", "review_imports", "labels", "image_flags",
     "calibrations", "certificates", "certificate_events", "snapshots", "models", "model_events",
     "evaluations", "approvals", "configs", "config_activations", "job_events", "trigger_log", "audit",
@@ -165,6 +168,10 @@ APPEND_ONLY = (
 
 GUARD_TRIGGERS = """
 CREATE TRIGGER proposals_dev_sealed BEFORE INSERT ON proposals
+WHEN (SELECT role FROM items WHERE item_id = NEW.item_id) IN ('validation','sealed')
+BEGIN SELECT RAISE(ABORT, 'teachers never run on validation or sealed items'); END;
+
+CREATE TRIGGER run_items_dev_sealed BEFORE INSERT ON run_items
 WHEN (SELECT role FROM items WHERE item_id = NEW.item_id) IN ('validation','sealed')
 BEGIN SELECT RAISE(ABORT, 'teachers never run on validation or sealed items'); END;
 
