@@ -75,6 +75,12 @@ DEFAULTS: dict[str, Any] = {
         "min_new_verified_labels": 200,
         "replay_fraction": 0.5,        # incremental runs keep this share of earlier verified data
         "seed": 1729,
+        # exhaustive_only: only images a human marked exhaustive (no teacher blind spots taught as background).
+        # resolved_regions: also images whose every analysed region was resolved by a human or a certificate
+        # (teacher-bounded completeness; capped by max_pseudo_share; recall gates catch harm).
+        "image_policy": "exhaustive_only",
+        "max_per_cluster": 2,          # near-duplicate frames kept per dHash cluster
+        "synthetic_weight": 0.5,
     },
     "gates": {
         "critical_classes": [],        # e.g. person, chair, cup: non-inferiority is required per class
@@ -139,6 +145,10 @@ def validate(cfg: dict) -> dict:
         raise EngineError("pseudo-labels must weigh less than human labels (pseudo_weight < 1)")
     if not 0.0 <= t["max_pseudo_share"] <= 0.5:
         raise EngineError("max_pseudo_share must be at most 0.5")
+    if t["image_policy"] not in ("exhaustive_only", "resolved_regions"):
+        raise EngineError("training.image_policy must be exhaustive_only or resolved_regions")
+    if t["max_per_cluster"] < 1 or not 0.0 <= t["synthetic_weight"] < 1.0:
+        raise EngineError("max_per_cluster must be >= 1 and synthetic_weight in [0, 1)")
     o = cfg["orchestrator"]
     if o["max_attempts"] < 1 or o["max_attempts"] > 10:
         raise EngineError("max_attempts must be between 1 and 10 (bounded retries)")

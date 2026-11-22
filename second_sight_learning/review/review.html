@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: file: blob:; connect-src 'none'">
+<title>Second Sight Review</title>
+<style>
+:root { --bg:#f4f5f7; --panel:#fff; --text:#1b1f24; --muted:#5a6370; --line:#d9dde3; --accent:#0a6ed1; --warn:#b3261e; --ok:#1d7a46; }
+@media (prefers-color-scheme: dark) { :root { --bg:#111418; --panel:#1a1f26; --text:#e7eaef; --muted:#9aa5b3; --line:#2b333e; --accent:#5aa9ff; --warn:#ff8a80; --ok:#5fd38d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui, sans-serif; }
+header, main { padding: 12px 16px; }
+header { display:flex; flex-wrap:wrap; gap:10px; align-items:center; border-bottom:1px solid var(--line); background:var(--panel); }
+h1 { font-size:16px; margin:0 12px 0 0; }
+.muted { color:var(--muted); }
+button, input, select { font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:5px 10px; }
+button { cursor:pointer; }
+button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+button:focus-visible, input:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.layout { display:grid; grid-template-columns: minmax(0,1fr) 320px; gap:16px; }
+@media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+.stage { position:relative; background:#000; border-radius:8px; overflow:hidden; }
+canvas { display:block; width:100%; height:auto; cursor:crosshair; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px; display:grid; gap:10px; align-content:start; }
+.actions { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.objects li { margin:2px 0; }
+.err { color:var(--warn); white-space:pre-wrap; }
+.ok { color:var(--ok); }
+kbd { border:1px solid var(--line); border-radius:4px; padding:0 4px; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Second Sight review</h1>
+  <label>Batch file <input id="file" type="file" accept=".json,application/json"></label>
+  <label>Reviewer id <input id="reviewer" placeholder="SSR-XXXXXX" size="12" autocomplete="off"></label>
+  <span id="status" class="muted">Load a batch exported by <code>python -m second_sight_learning review export</code>. Nothing leaves this computer.</span>
+</header>
+<main>
+  <div class="layout">
+    <div class="stage"><canvas id="canvas" width="800" height="600" aria-label="Image under review"></canvas></div>
+    <section class="panel" aria-live="polite">
+      <div><strong id="title">No batch loaded</strong> <span id="progress" class="muted"></span></div>
+      <div id="prompt" class="muted"></div>
+      <div id="assisted" hidden>
+        <div class="actions">
+          <button data-act="confirm">Confirm <kbd>C</kbd></button>
+          <button data-act="reject">Not an object <kbd>R</kbd></button>
+          <button data-act="correct_class">Correct class <kbd>K</kbd></button>
+          <button data-act="adjust_box">Use drawn box <kbd>B</kbd></button>
+          <button data-act="mark_unknown">Unknown object <kbd>U</kbd></button>
+          <button data-act="ambiguous">Ambiguous <kbd>A</kbd></button>
+          <button data-act="poor_quality">Poor image <kbd>Q</kbd></button>
+          <button data-act="skip">Skip <kbd>S</kbd></button>
+        </div>
+      </div>
+      <label>Label <input id="label" list="labels" placeholder="e.g. cup, keys"></label>
+      <datalist id="labels"></datalist>
+      <div class="muted">Drag on the image to draw a box. In assisted mode a drawn box is a missed object unless you press “Use drawn box”.</div>
+      <div><button id="addObj">Add drawn box with label</button> <button id="undoObj">Undo last box</button></div>
+      <ul id="objects" class="objects"></ul>
+      <div id="blind" hidden>
+        <label><input id="exhaustive" type="checkbox"> Every object in this image is boxed</label>
+        <div class="actions"><button data-act="annotate" class="primary">Save annotation <kbd>Enter</kbd></button>
+          <button data-act="poor_quality">Poor image</button><button data-act="skip">Skip</button></div>
+      </div>
+      <div><button id="prev">Previous</button> <button id="next">Next</button></div>
+      <button id="export" class="primary">Export decisions</button>
+      <div id="msg"></div>
+    </section>
+  </div>
+</main>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+let batch = null, batchSha = "", index = 0, image = null, drag = null, drawn = null;
+const decisions = new Map();   // task_id -> decision
+const extra = new Map();       // task_id -> [{label, box}] drawn objects
+
+async function sha256(buffer) {
+  const digest = await crypto.subtle.digest("SHA-256", buffer);
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+$("file").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const buf = await f.arrayBuffer();
+  try {
+    const doc = JSON.parse(new TextDecoder().decode(buf));
+    if (doc.schema !== "ss-review-batch-v1") throw new Error("not a Second Sight review batch");
+    batch = doc; batchSha = await sha256(buf); index = 0; decisions.clear(); extra.clear();
+    $("labels").innerHTML = doc.known_labels.map((l) => `<option value="${l.replace(/"/g, "")}">`).join("");
+    $("assisted").hidden = doc.mode !== "assisted"; $("blind").hidden = doc.mode !== "blind";
+    $("status").textContent = `${doc.mode} batch ${doc.batch_id}, ${doc.tasks.length} tasks`;
+    show();
+  } catch (err) { $("msg").innerHTML = `<p class="err">${err.message}</p>`; }
+});
+function task() { return batch ? batch.tasks[index] : null; }
+function show() {
+  const t = task(); if (!t) return;
+  $("title").textContent = `Task ${index + 1} of ${batch.tasks.length}`;
+  $("progress").textContent = `${decisions.size} decided`;
+  drawn = null;
+  if (batch.mode === "assisted") {
+    const p = t.region.proposed_label;
+    $("prompt").textContent = p ? `Is the outlined region a “${p}”?` : "Something was found in the outlined region. What is it?";
+  } else {
+    $("prompt").textContent = "Box every physical object and name it (or type “unknown”). Shows no model output.";
+  }
+  const d = decisions.get(t.task_id);
+  $("exhaustive").checked = !!(d && d.exhaustive);
+  image = new Image(); image.onload = render; image.src = t.image.src;
+  listObjects();
+}
+function scale() { return task().image.scale || 1; }
+function render() {
+  const c = $("canvas"), ctx = c.getContext("2d");
+  c.width = image.naturalWidth; c.height = image.naturalHeight;
+  ctx.drawImage(image, 0, 0);
+  const s = scale(), t = task();
+  ctx.lineWidth = Math.max(2, c.width / 300);
+  if (batch.mode === "assisted") { ctx.strokeStyle = "#ffd400"; const b = t.region.box; ctx.strokeRect(b[0]*s, b[1]*s, (b[2]-b[0])*s, (b[3]-b[1])*s); }
+  ctx.strokeStyle = "#35c2ff";
+  for (const o of extra.get(t.task_id) || []) { const b = o.box; ctx.strokeRect(b[0]*s, b[1]*s, (b[2]-b[0])*s, (b[3]-b[1])*s); }
+  if (drawn) { ctx.setLineDash([6, 4]); ctx.strokeStyle = "#ff4fa3"; ctx.strokeRect(drawn[0]*s, drawn[1]*s, (drawn[2]-drawn[0])*s, (drawn[3]-drawn[1])*s); ctx.setLineDash([]); }
+}
+function toImage(ev) {
+  const c = $("canvas"), r = c.getBoundingClientRect(), s = scale();
+  return [(ev.clientX - r.left) * c.width / r.width / s, (ev.clientY - r.top) * c.height / r.height / s];
+}
+$("canvas").addEventListener("pointerdown", (ev) => { if (!batch) return; drag = toImage(ev); });
+$("canvas").addEventListener("pointermove", (ev) => { if (!drag) return; const p = toImage(ev);
+  drawn = [Math.min(drag[0], p[0]), Math.min(drag[1], p[1]), Math.max(drag[0], p[0]), Math.max(drag[1], p[1])].map((v) => Math.round(v * 10) / 10); render(); });
+window.addEventListener("pointerup", () => { drag = null; });
+function addObject() {
+  const t = task(), label = $("label").value.trim().toLowerCase();
+  if (!t || !drawn) return msg("Draw a box first.", true);
+  if (!label) return msg("Type a label (or “unknown”).", true);
+  if (drawn[2] - drawn[0] < 4 || drawn[3] - drawn[1] < 4) return msg("Box is too small.", true);
+  const list = extra.get(t.task_id) || []; list.push({ label, box: drawn }); extra.set(t.task_id, list);
+  drawn = null; listObjects(); render();
+}
+$("addObj").addEventListener("click", addObject);
+$("undoObj").addEventListener("click", () => { const t = task(); if (!t) return; (extra.get(t.task_id) || []).pop(); listObjects(); render(); });
+function listObjects() {
+  const t = task(); $("objects").innerHTML = (extra.get(t.task_id) || []).map((o) => `<li>${o.label} [${o.box.map(Math.round).join(", ")}]</li>`).join("");
+}
+function msg(text, bad) { $("msg").innerHTML = `<p class="${bad ? "err" : "ok"}">${text}</p>`; return false; }
+function decide(action) {
+  const t = task(); if (!t) return;
+  const d = { task_id: t.task_id, action };
+  const label = $("label").value.trim().toLowerCase();
+  if (action === "correct_class") { if (!label) return msg("Type the correct label first.", true); d.label = label; }
+  if (action === "adjust_box") { if (!drawn) return msg("Draw the corrected box first.", true); d.box = drawn; if (label) d.label = label; }
+  if (action === "mark_unknown" && drawn) d.box = drawn;
+  if (action === "annotate") { d.objects = extra.get(t.task_id) || []; d.exhaustive = $("exhaustive").checked; }
+  else if (batch.mode === "assisted" && (extra.get(t.task_id) || []).length) d.missed = extra.get(t.task_id);
+  decisions.set(t.task_id, d); $("label").value = "";
+  if (index < batch.tasks.length - 1) { index += 1; show(); } else { show(); msg("Last task decided. Export when ready."); }
+}
+document.querySelectorAll("[data-act]").forEach((b) => b.addEventListener("click", () => decide(b.dataset.act)));
+$("prev").addEventListener("click", () => { if (batch && index > 0) { index -= 1; show(); } });
+$("next").addEventListener("click", () => { if (batch && index < batch.tasks.length - 1) { index += 1; show(); } });
+document.addEventListener("keydown", (e) => {
+  if (!batch || e.target.tagName === "INPUT") return;
+  const map = { c: "confirm", r: "reject", k: "correct_class", b: "adjust_box", u: "mark_unknown", a: "ambiguous", q: "poor_quality", s: "skip" };
+  if (batch.mode === "assisted" && map[e.key.toLowerCase()]) decide(map[e.key.toLowerCase()]);
+  if (batch.mode === "blind" && e.key === "Enter") decide("annotate");
+});
+$("export").addEventListener("click", () => {
+  if (!batch) return msg("Load a batch first.", true);
+  const reviewer = $("reviewer").value.trim();
+  if (!/^SSR-[A-HJ-NP-Z2-9]{6}$/.test(reviewer)) return msg("Enter your pseudonymous reviewer id (SSR- plus 6 characters).", true);
+  if (!decisions.size) return msg("No decisions yet.", true);
+  const out = { schema: "ss-review-decisions-v1", batch_id: batch.batch_id, batch_sha256: batchSha, reviewer_id: reviewer,
+                tool: "ss-review-html v1", decisions: [...decisions.values()] };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: `decisions-${batch.batch_id}-${reviewer}.json` });
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+  msg(`Exported ${decisions.size} decisions. Import with: python -m second_sight_learning review import <file>`);
+});
+</script>
+</body>
+</html>
