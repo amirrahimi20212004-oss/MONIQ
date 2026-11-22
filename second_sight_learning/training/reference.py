@@ -8,9 +8,9 @@ never a candidate for the runtime.
   at least `min_run` long, joined into connected components; each component's
   bounding box is a region. (Synthetic objects are flat rectangles on a
   textured background.)
-- Classifier (learned): nearest centroid on features of the region interior
+- Classifier (learned): weighted k-nearest neighbours over training exemplars
   (brightness relative to the image median, stripe contrast, aspect),
-  fitted from the snapshot's labels with their weights. Labels it never saw
+  taken from the snapshot's labels with their weights. Labels it never saw
   cannot be predicted, so verified labels improve it and wrong pseudo-labels
   degrade it, which is what the governance gates need to see.
 """
@@ -80,53 +80,59 @@ def features(gray: np.ndarray, box) -> np.ndarray:
 
 
 class ReferenceStudent:
-    kind = "reference-nearest-centroid"
+    """Weighted k-nearest-neighbour classifier over stored training exemplars (handles multimodal appearance)."""
 
-    def __init__(self, centroids: dict, counts: dict, version: str = "1") -> None:
-        self.centroids = {k: np.asarray(v, dtype=float) for k, v in centroids.items()}
-        self.counts = counts
+    kind = "reference-nearest-centroid"  # registry kind name kept stable
+    K = 3
+    MAX_EXEMPLARS = 4000
+
+    def __init__(self, exemplars: list, version: str = "2") -> None:
+        self.exemplars = [(lab, np.asarray(f, dtype=float), float(w)) for lab, f, w in exemplars]
         self.version = version
+
+    @property
+    def classes(self) -> list:
+        return sorted({lab for lab, _, _ in self.exemplars})
 
     @classmethod
     def fit(cls, items: list, parent: "ReferenceStudent" = None, parent_weight: float = 0.0) -> "ReferenceStudent":
-        sums: dict = {}
-        weights: dict = {}
-        for it in items:
+        exemplars = []
+        for it in sorted(items, key=lambda it: it["item_id"]):
             gray = load_gray(Path(it["path"]))
             for o in it["objects"]:
-                f = features(gray, o["box"]) * o["weight"]
-                sums[o["label"]] = sums.get(o["label"], 0) + f
-                weights[o["label"]] = weights.get(o["label"], 0.0) + o["weight"]
-        if parent is not None and parent_weight > 0:
-            for label, c in parent.centroids.items():
-                n = parent.counts.get(label, 1.0) * parent_weight
-                sums[label] = sums.get(label, 0) + c * n
-                weights[label] = weights.get(label, 0.0) + n
-        centroids = {k: (sums[k] / weights[k]).tolist() for k in sorted(sums) if weights[k] > 0}
-        return cls(centroids, {k: round(weights[k], 4) for k in centroids})
+                exemplars.append((o["label"], features(gray, o["box"]), o["weight"]))
+        if parent is not None and parent_weight > 0:  # replay: keep a deterministic share of earlier knowledge
+            keep = parent.exemplars[::max(1, int(round(1 / parent_weight)))]
+            exemplars.extend(keep)
+        if len(exemplars) > cls.MAX_EXEMPLARS:
+            step = len(exemplars) / cls.MAX_EXEMPLARS
+            exemplars = [exemplars[int(i * step)] for i in range(cls.MAX_EXEMPLARS)]
+        return cls(exemplars)
 
     def predict(self, path: str) -> list:
-        gray = load_gray(Path(path))
-        if not self.centroids:
+        if not self.exemplars:
             return []
-        labels = sorted(self.centroids)
-        matrix = np.stack([self.centroids[k] for k in labels])
+        gray = load_gray(Path(path))
+        feats = np.stack([f for _, f, _ in self.exemplars])
+        labels = [lab for lab, _, _ in self.exemplars]
+        weights = np.array([w for _, _, w in self.exemplars])
         out = []
         for box in regions(gray):
-            d = np.linalg.norm(matrix - features(gray, box), axis=1)
-            logits = -d / 0.05
-            probs = np.exp(logits - logits.max())
-            probs /= probs.sum()
-            k = int(np.argmax(probs))
-            out.append((labels[k], list(box), float(min(1.0, probs[k]))))
+            d = np.linalg.norm(feats - features(gray, box), axis=1)
+            nearest = np.argsort(d, kind="mergesort")[: self.K]
+            votes: dict = {}
+            for i in nearest:
+                votes[labels[i]] = votes.get(labels[i], 0.0) + weights[i] / (1e-3 + d[i])
+            label = max(sorted(votes), key=lambda k: votes[k])
+            out.append((label, list(box), float(votes[label] / sum(votes.values()))))
         return out
 
     def to_json(self) -> str:
-        return json.dumps({"kind": self.kind, "version": self.version, "counts": self.counts,
-                           "centroids": {k: [round(float(x), 8) for x in v] for k, v in sorted(self.centroids.items())}},
-                          sort_keys=True, indent=1)
+        return json.dumps({"kind": self.kind, "version": self.version,
+                           "exemplars": [[lab, [round(float(x), 8) for x in f], w] for lab, f, w in self.exemplars]},
+                          sort_keys=True)
 
     @classmethod
     def from_json(cls, text: str) -> "ReferenceStudent":
         doc = json.loads(text)
-        return cls(doc["centroids"], doc["counts"], doc.get("version", "1"))
+        return cls(doc["exemplars"], doc.get("version", "2"))

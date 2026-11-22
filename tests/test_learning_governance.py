@@ -184,7 +184,8 @@ class OrchestratorTests(unittest.TestCase):
         self.assertTrue(all(o == "succeeded" for _, o in result["ran"]), result)
         self.assertGreater(self.env.store.scalar("SELECT COUNT(*) FROM trigger_log"), 0)
         second = [k for k, _ in self.orch.tick()["ran"]]
-        self.assertEqual(second, ["export_review"])  # one batch for the human, never two
+        self.assertEqual(second.count("export_review"), 1)  # one assisted batch for the human, never two
+        self.assertLessEqual(set(second), {"export_review", "export_exhaustive"})
         self.assertEqual(self.orch.tick()["ran"], [])  # batch awaiting the human: no duplicate work
 
     def test_pause_resume_and_resource_hold(self) -> None:

@@ -34,10 +34,24 @@ def evaluate(store, cfg: dict, teachers: list, chunk: int = 64) -> list:
 
     pending = store.scalar("SELECT COUNT(*) FROM review_tasks WHERE state = 'pending' AND mode = 'assisted'") or 0
     waiting = store.scalar("SELECT COUNT(*) FROM review_tasks WHERE state = 'exported'") or 0
-    fire = review_fired = pending >= cfg["selection"]["batch_size"] and waiting == 0
+    last_batch = store.scalar("SELECT MAX(created_utc) FROM review_batches WHERE mode = 'assisted'")
+    last_analysis = store.scalar("SELECT MAX(created_utc) FROM analyses")
+    stalled = bool(last_batch and last_analysis and last_analysis <= last_batch)  # queue no longer growing
+    fire = review_fired = waiting == 0 and pending > 0 and (pending >= cfg["selection"]["batch_size"] or stalled)
     if fire:
-        jobs.append(("export_review", {}, f"review:{store.clock.iso()[:13]}"))
-    log.append(("review", fire, {"pending": pending, "awaiting_human": waiting}))
+        jobs.append(("export_review", {}, f"review:{pending}:{last_batch}"))
+    log.append(("review", fire, {"pending": pending, "awaiting_human": waiting, "queue_stalled": stalled}))
+
+    # exhaustive (blind) annotation of the most valuable train images: the default training policy admits only these
+    blind_open = store.scalar("SELECT COUNT(*) FROM review_tasks WHERE mode = 'blind' AND state IN ('pending','exported')") or 0
+    candidates = store.scalar(
+        "SELECT COUNT(DISTINCT a.item_id) FROM analyses a JOIN items i ON i.item_id = a.item_id WHERE i.role = 'train' "
+        "AND NOT EXISTS (SELECT 1 FROM image_flags f WHERE f.item_id = a.item_id AND f.kind = 'exhaustive') "
+        "AND NOT EXISTS (SELECT 1 FROM review_tasks r WHERE r.item_id = a.item_id AND r.mode = 'blind')") or 0
+    fire = blind_open == 0 and candidates >= 10
+    if fire:
+        jobs.append(("export_exhaustive", {}, f"exhaustive:{candidates}:{store.scalar('SELECT COUNT(*) FROM review_batches')}"))
+    log.append(("exhaustive_annotation", fire, {"candidate_images": candidates, "open_blind_tasks": blind_open}))
 
     last_fit = store.scalar("SELECT MAX(created_utc) FROM calibrations")
     new_cal = store.scalar("SELECT COUNT(*) FROM labels l JOIN items i ON i.item_id = l.item_id WHERE i.role = 'calibration' "

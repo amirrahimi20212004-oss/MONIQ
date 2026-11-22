@@ -53,6 +53,29 @@ def export_review(ctx: Context, payload: dict):
     return {"batch": batch}, []
 
 
+def export_exhaustive(ctx: Context, payload: dict):
+    """Pick the most informative train images and ask for blind, exhaustive annotation (no model output shown)."""
+    rows = ctx.store.all(
+        "SELECT a.item_id, MAX(a.created_utc) AS t FROM analyses a JOIN items i ON i.item_id = a.item_id "
+        "WHERE i.role = 'train' AND NOT EXISTS (SELECT 1 FROM image_flags f WHERE f.item_id = a.item_id "
+        "AND f.kind = 'exhaustive') AND NOT EXISTS (SELECT 1 FROM review_tasks r WHERE r.item_id = a.item_id "
+        "AND r.mode = 'blind') GROUP BY a.item_id")
+    scored = []
+    for r in rows:
+        analysis = ctx.store.one("SELECT analysis_id FROM analyses WHERE item_id = ? ORDER BY created_utc DESC, rowid DESC "
+                                 "LIMIT 1", (r["item_id"],))
+        signals = [h["signals"] for h in ctx.store.all("SELECT signals FROM hypotheses WHERE analysis_id = ?",
+                                                        (analysis["analysis_id"],))]
+        value = sum(s["disagreement"] + s["novelty"] for s in signals)
+        value += 2 * (ctx.store.scalar("SELECT COUNT(*) FROM labels WHERE item_id = ? AND source_kind IN "
+                                       "('human_corrected','human_missed','human_rejected')", (r["item_id"],)) or 0)
+        scored.append((-value, r["item_id"]))
+    chosen = [i for _, i in sorted(scored)[:payload.get("limit", ctx.cfg["selection"]["batch_size"])]]
+    queue.create_blind_tasks(ctx.store, chosen)
+    batch = queue.export_blind(ctx.store, ctx.home, limit=len(chosen) or 1)
+    return {"images": len(chosen), "batch": batch}, []
+
+
 def fit_calibration(ctx: Context, payload: dict):
     fitted = calibration.fit_calibrations(ctx.store, ctx.cfg)
     cal_items = [r["item_id"] for r in ctx.store.all("SELECT item_id FROM items WHERE role = 'calibration'")]
@@ -110,5 +133,6 @@ def monitor_approved(ctx: Context, payload: dict):
 
 
 HANDLERS = {"teacher_inference": teacher_inference, "analyse": analyse, "export_review": export_review,
+            "export_exhaustive": export_exhaustive,
             "fit_calibration": fit_calibration, "certificates": certificates, "train_candidate": train_candidate,
             "evaluate_candidate": evaluate_candidate, "monitor_approved": monitor_approved}

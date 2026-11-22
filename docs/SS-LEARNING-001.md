@@ -364,3 +364,127 @@ real-world model performance.
 
 **Never automated:** promotion to production, deployment to user-facing
 assistive functionality, and changes to safety-critical thresholds.
+
+---
+
+## 10. Implementation status and evidence (Stages 2–10)
+
+All stages are implemented on `claude/fervent-einstein-2r9vy7`. The commits
+are listed in the git log, and every stage was committed separately with its
+tests.
+
+**Every result below is synthetic: engineering evidence that the pipeline
+behaves as specified, never real-world model performance** (directive §13).
+No real teacher was loaded, no real image was read, and nothing was
+downloaded.
+
+### 10.1 Test evidence
+
+[measured] Engine tests: **88 pass** on Python 3.13 in this container,
+including:
+
+| File | What it covers |
+|---|---|
+| `test_learning_isolation` | Only added files; the runtime and lab never import the engine; the engine never imports research modules |
+| `test_learning_foundation` | Append-only triggers; contamination triggers; the protected guard; provenance rules; config validation |
+| `test_learning_teachers` | Ingest roles by session; near-duplicate role inheritance; approvals for sources; teacher provenance; refusal on validation and sealed items; students never act as teachers; malformed outputs; adapter guards (digest, network) |
+| `test_learning_analysis` | Consensus; calibration (ECE falls on overconfident scores); Clopper–Pearson; routing; certificate lifecycle (no certificate means no pseudo-labels; approval needed; revocation on teacher change) |
+| `test_learning_review` | Approvals; selection priority and diversity; every review action; fail-closed imports; agreement and adjudication; blind ground truth; snapshots (admission, cluster cap, sealed access, tampering, YOLO export) |
+| `test_learning_governance` | Gates (a critical-class regression is rejected despite a better mean; thin evidence is rejected); reproducible training; no registration on failure; training on evaluation data refused; promotion and rollback need approval; sealed access once per decision; orchestrator lifecycle, recovery, bounded retries, circuit breaker; no approval path reachable from the orchestrator |
+| `test_learning_e2e` | A full cycle through the real orchestrator; contaminated candidate rejected; dashboard separation; a teacher crash mid-run leaves no partial run; worker death recovered; CLI confirmation; protected ingest refused |
+
+[measured] Full repository suite: 312 tests, **0 failures**. The 34 errors
+are identical to the pre-existing baseline (§0.2), all `ModuleNotFoundError`
+for ultralytics, cv2 or scipy.
+
+[observed] The offline review page was driven in headless Chromium:
+1. it loaded a batch;
+2. it answered 5 tasks by keyboard;
+3. it exported decisions whose `batch_sha256` matched the engine's;
+4. the fail-closed import accepted the file and wrote 5 records.
+
+### 10.2 Synthetic dry run
+
+The run used `python -m second_sight_learning demo`, with 60 sessions and 6
+cycles.
+
+[measured] The orchestrator ran the whole cycle:
+1. teacher inference, then calibration from blind labels, then analysis and
+   certificate proposals;
+2. an assisted review batch and a blind exhaustive batch, answered by the
+   simulated reviewer through the real file path;
+3. training, then gated evaluation, then simulated owner approval of the
+   first model.
+
+Later candidates (full and incremental) were **rejected by the gates**. They
+were not better than the approved model on the validation snapshot.
+
+The contaminated candidate was **rejected**. It was trained on labels from a
+reviewer who was wrong 60% of the time. Validation recall was 0.28 against
+0.33, and it failed precision, small-object recall, FP per image, ECE and F1.
+
+### 10.3 Findings during implementation (design changes made, with reasons)
+
+1. **Session-level certificates.** Frames of one session are near-duplicates,
+   so counting frames as independent made the Clopper–Pearson bound
+   optimistic. Certificates now bound precision over sessions; a session
+   counts as correct only if all its cases are correct. At the default 0.98
+   target, about 149 clean sessions per scope are needed. This is
+   deliberately strict and remains an experimental parameter that needs a
+   `change_thresholds` approval to change.
+2. **Training images must be complete.** An image with pseudo-labels but no
+   exhaustive human pass teaches the teachers' misses as background, which
+   is confirmation bias. The default policy is therefore `exhaustive_only`.
+   The orchestrator selects the most informative train images (disagreement,
+   novelty, past corrections) for blind exhaustive annotation.
+   `resolved_regions` is opt-in, capped, and checked by recall gates.
+3. **Review queue stall.** A batch-size-only trigger could wait forever. It
+   now also exports when the queue stops growing.
+4. **Gates are conservative by design.** Non-inferiority must be *shown*:
+   the lower bound of the paired session bootstrap must stay above −margin.
+   With few validation sessions, the approved model is kept. This is
+   expected behaviour. Real use needs enough blind validation sessions;
+   `min_eval_units` defaults to 10.
+5. **Reference student.** A per-class centroid could not represent
+   lighting-dependent appearance, so it was replaced by weighted k-nearest
+   neighbours. With clean labels its validation recall rises with data
+   (0.07 → 0.25 from 7 to 50 images) and then plateaus. It is a test
+   learner, never a runtime candidate.
+
+### 10.4 Operating it
+
+```
+python -m second_sight_learning demo                    # synthetic dry run, temporary home
+python -m second_sight_learning register SSR-XXXXXX --roles owner --by SSR-XXXXXX
+python -m second_sight_learning approve new_data_source kitchen-2026-12 --approver SSR-XXXXXX --reason "..."
+python -m second_sight_learning source kitchen-2026-12 --kind local_recording --title ... --licence private --privacy home --approval appr-...
+python -m second_sight_learning ingest <session folder> --source kitchen-2026-12 --session S11 --room kitchen
+python -m second_sight_learning orchestrator serve      # or: tick | pause | resume [--kind K] | cancel --job J
+python -m second_sight_learning review tool             # path of the offline review page
+python -m second_sight_learning review import decisions.json
+python -m second_sight_learning model list | promote <model> | rollback
+python -m second_sight_learning dashboard
+```
+
+Real teachers are listed in `<home>/teachers.json` as
+`[{"id": "yolo11n-coco", "weights": "/path/yolo11n.pt"}]`. Weights must
+match the catalogue's pinned size and SHA-256.
+
+### 10.5 Known limitations
+
+- **Real model paths are untested here.** The Ultralytics teacher adapter and
+  trainer are tested against a fake module only, because torch and
+  ultralytics are not installed in this container. They need one supervised
+  run in the devcontainer with owner-supplied weights.
+- **Scene understanding (§11).** Prepared but not built: session, sequence,
+  frame and track fields, a temporal-instability signal that never rewards
+  persistence, and region evidence lists. Tracking, relations and distance
+  are future work and need their own protocol.
+- **Approximate memory figure.** Memory in evaluation reports is a Python
+  heap peak (tracemalloc), not process RSS. Latency is from this machine,
+  not wearable hardware.
+- **Exports with Ultralytics.** Ultralytics cannot weight individual objects.
+  The approximations used are recorded in each export.
+- **Adjudication resolution.** Adjudication tasks are created and block
+  disputed images from datasets, but resolving them uses the normal review
+  flow; there is no dedicated adjudicator view yet.
