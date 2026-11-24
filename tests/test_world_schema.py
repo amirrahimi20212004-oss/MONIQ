@@ -46,11 +46,12 @@ class EstimateTests(unittest.TestCase):
 
 class RecordTests(unittest.TestCase):
     def test_freshness_rejects_invalid_timestamps(self) -> None:
-        good = dict(observed_at=1.0, first_seen=0.5, frame_time=1.0, snapshot_time=1.0, age_s=0.0, status="current",
+        good = dict(observed_at=1.0, first_seen=0.5, frame_time=1.0, snapshot_time=1.0, age_at_build_s=0.0,
+                    observation="observed_in_frame",
                     hits=3, tracking_confidence=1.0)
         Freshness(**good)
-        for override in (dict(observed_at=float("nan")), dict(age_s=-0.1), dict(first_seen=2.0),
-                         dict(status="fresh"), dict(tracking_confidence=1.5), dict(snapshot_time=None)):
+        for override in (dict(observed_at=float("nan")), dict(age_at_build_s=-0.1), dict(first_seen=2.0),
+                         dict(observation="current"), dict(tracking_confidence=1.5), dict(snapshot_time=None)):
             with self.subTest(override=override), self.assertRaises(ValidationError):
                 Freshness(**{**good, **override})
 
@@ -79,23 +80,23 @@ class SnapshotDictTests(unittest.TestCase):
             "missing field": mutate(lambda d: d.pop("health")),
             "unexpected field": mutate(lambda d: d.update(extra=1)),
             "wrong schema": mutate(lambda d: d.update(schema="ss.world/9")),
-            "missing object field": mutate(lambda d: d["objects"][0].pop("freshness")),
-            "confidence > 1": mutate(lambda d: d["objects"][0].update(detection_confidence=1.2)),
-            "confidence NaN": mutate(lambda d: d["objects"][0].update(detection_confidence=float("nan"))),
-            "confidence as text": mutate(lambda d: d["objects"][0].update(detection_confidence="0.8")),
-            "box outside frame": mutate(lambda d: d["objects"][0]["box"].update(x2=900)),
-            "box wrong unit": mutate(lambda d: d["objects"][0]["box"].update(unit="m")),
-            "angle out of range": mutate(lambda d: d["objects"][0]["direction"].update(azimuth=120)),
-            "angle in radians": mutate(lambda d: d["objects"][0]["direction"].update(unit="rad")),
-            "depth fabricated": mutate(lambda d: d["objects"][0]["depth"].update(value=2.0)),
-            "depth in feet": mutate(lambda d: d["objects"][0]["depth"].update(unit="ft")),
-            "3d without depth": mutate(lambda d: d["objects"][0].update(position_3d=[0, 0, 2])),
-            "negative age": mutate(lambda d: d["objects"][0]["freshness"].update(age_s=-1)),
-            "timestamp missing": mutate(lambda d: d["objects"][0]["freshness"].update(observed_at=None)),
+            "missing object field": mutate(lambda d: d["records"][0].pop("freshness")),
+            "confidence > 1": mutate(lambda d: d["records"][0].update(detection_confidence=1.2)),
+            "confidence NaN": mutate(lambda d: d["records"][0].update(detection_confidence=float("nan"))),
+            "confidence as text": mutate(lambda d: d["records"][0].update(detection_confidence="0.8")),
+            "box outside frame": mutate(lambda d: d["records"][0]["box"].update(x2=900)),
+            "box wrong unit": mutate(lambda d: d["records"][0]["box"].update(unit="m")),
+            "angle out of range": mutate(lambda d: d["records"][0]["direction"].update(azimuth=120)),
+            "angle in radians": mutate(lambda d: d["records"][0]["direction"].update(unit="rad")),
+            "depth fabricated": mutate(lambda d: d["records"][0]["depth"].update(value=2.0)),
+            "depth in feet": mutate(lambda d: d["records"][0]["depth"].update(unit="ft")),
+            "3d without depth": mutate(lambda d: d["records"][0].update(position_3d=[0, 0, 2])),
+            "negative age": mutate(lambda d: d["records"][0]["freshness"].update(age_at_build_s=-1)),
+            "timestamp missing": mutate(lambda d: d["records"][0]["freshness"].update(observed_at=None)),
             "expiry before frame": mutate(lambda d: d.update(valid_until=d["frame_time"] - 1)),
-            "physical relation": mutate(lambda d: d["relations"].append(
+            "physical relation": mutate(lambda d: d.update(relations=[
                 {"kind": "in_front_of", "subject": "a", "object": "b", "third": None, "frame": "image",
-                 "evidence": {}})),
+                 "evidence": {}}])),
         }
         for name, d in cases.items():
             with self.subTest(case=name), self.assertRaises(ValidationError):

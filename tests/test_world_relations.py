@@ -7,7 +7,7 @@ import unittest
 from second_sight_world import CoordinateFrameError, FrameSize, ImageBox, RelationConfig
 from second_sight_world.relations import pair_relations
 
-from tests.world_support import det, perception, run
+from tests.world_support import record, records, rel, unassessed, det, perception, run
 
 SIZE = FrameSize(640, 480)
 CFG = RelationConfig()
@@ -48,36 +48,36 @@ class PairTests(unittest.TestCase):
 class SnapshotRelationTests(unittest.TestCase):
     def test_between_and_depth_relations_unassessed(self) -> None:
         snap = run(perception(), [[det(80, tid=1), det(320, tid=2, label="cup"), det(560, tid=3, label="bag")]] * 4)[-1]
-        between = [r for r in snap.relations if r.kind == "between"]
+        between = [r for r in rel(snap) if r.kind == "between"]
         self.assertEqual([(r.subject_id, r.object_id, r.third_id) for r in between], [("bt:2", "bt:1", "bt:3")])
-        unassessed = dict(snap.unassessed_relations)
+        not_assessed = dict(unassessed(snap))
         for kind in ("in_front_of", "behind", "inside", "near", "far"):
-            self.assertIn(kind, unassessed)
-            self.assertIn("requires depth", unassessed[kind])
-        self.assertTrue(all(r.frame == "image" for r in snap.relations))
+            self.assertIn(kind, not_assessed)
+            self.assertIn("requires depth", not_assessed[kind])
+        self.assertTrue(all(r.frame == "image" for r in rel(snap)))
 
     def test_single_object_has_no_relations(self) -> None:
         snap = run(perception(), [[det(320)]] * 4)[-1]
-        self.assertEqual(snap.relations, ())
-        self.assertEqual(snap.unassessed_relations, ())
+        self.assertEqual(rel(snap), ())
+        self.assertEqual(unassessed(snap), ())
 
     def test_lost_objects_are_not_related_to_current_ones(self) -> None:
         frames = [[det(100, tid=1), det(500, tid=2)]] * 4 + [[det(500, tid=2)]] * 5  # LOST needs 2 frames AND 0.4 s
         snap = run(perception(), frames)[-1]
-        self.assertEqual(snap.object("bt:1").lifecycle, "lost")
-        self.assertEqual(snap.relations, ())
-        self.assertIn("*", dict(snap.unassessed_relations))
+        self.assertEqual(record(snap, "bt:1").lifecycle, "lost")
+        self.assertEqual(rel(snap), ())
+        self.assertIn("*", dict(unassessed(snap)))
 
     def test_between_skipped_and_reported_for_large_scenes(self) -> None:
         dets = [det(25 + 45 * k, tid=k, w=30, h=30) for k in range(14)]
         snap = run(perception(), [dets] * 4)[-1]
-        self.assertFalse(any(r.kind == "between" for r in snap.relations))
-        self.assertIn("between", dict(snap.unassessed_relations))
+        self.assertFalse(any(r.kind == "between" for r in rel(snap)))
+        self.assertIn("between", dict(unassessed(snap)))
 
     def test_relations_are_deterministically_ordered(self) -> None:
         a = run(perception(), [[det(80, tid=1), det(320, tid=2), det(560, tid=3)]] * 4)[-1]
         b = run(perception(), [[det(560, tid=3), det(80, tid=1), det(320, tid=2)]] * 4)[-1]
-        self.assertEqual([r.as_dict() for r in a.relations], [r.as_dict() for r in b.relations])
+        self.assertEqual([r.as_dict() for r in rel(a)], [r.as_dict() for r in rel(b)])
 
 
 if __name__ == "__main__":

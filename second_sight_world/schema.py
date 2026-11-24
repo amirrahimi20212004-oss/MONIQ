@@ -1,11 +1,24 @@
-"""World-model records (schema ss.world/0.1). Frozen dataclasses; every field validated on construction.
+"""World-model records (schema ss.world/0.2). Frozen dataclasses; every field validated on construction.
 
-Rules encoded here:
-- An Estimate with basis "unknown" has no value and no interval. A known
-  Estimate must carry an interval that contains its value. Precision is never
-  implied by a bare number.
-- Units are checked per quantity (depth and dimensions in metres, angles in degrees).
-- A snapshot is immutable: collections are tuples; as_dict() returns fresh copies.
+THE ACCESS RULE (SS-SPATIAL-002): a consumer that wants "what is there now" calls
+
+    view = snapshot.view(now)
+
+and reads `view.objects` (confirmed objects observed in the snapshot's frame) or
+`view.unconfirmed` (tentative tracks, kept apart). Both are EMPTY unless the
+snapshot is valid at `now`. There is no other current-object accessor: the
+snapshot does not expose `objects`, `object()` or `current_objects()`, and no
+object record carries a "current" flag. Records can only be read raw through
+`historical_records()`, whose records say what was observed and when, never
+that it is current.
+
+Other rules:
+- An Estimate with basis "unknown" has no value and no interval; a known one needs
+  an interval containing its value and a method.
+- Units are checked per quantity.
+- A snapshot is immutable: collections are tuples, the calibration summary is a
+  frozen record, as_dict() returns fresh copies. (Python can always be forced with
+  object.__setattr__; immutability here is by construction, not tamper-proofing.)
 """
 
 from __future__ import annotations
@@ -14,29 +27,27 @@ import hashlib
 import json
 import math
 from dataclasses import dataclass, field
-from typing import Optional
+from functools import cached_property
+from typing import Iterable, Optional
 
 from .coords import AngularExtent, AngularPosition, FrameSize, ImageBox, Interval, NormalisedBox, finite
 from .errors import ValidationError
+from .relations import DEPTH_RELATION_KINDS, RELATION_KINDS, Relation, RelationConfig, derive_relations, relations_of, unassessed
 
-SCHEMA = "ss.world/0.1"
+SCHEMA = "ss.world/0.2"
 
 BASES = ("measured", "estimated", "unknown")
-QUANTITY_UNITS = {
-    "depth": "m",
-    "width": "m",
-    "height": "m",
-    "length": "m",
-    "yaw": "deg",
-    "pitch": "deg",
-    "roll": "deg",
-}
+QUANTITY_UNITS = {"depth": "m", "width": "m", "height": "m", "length": "m", "yaw": "deg", "pitch": "deg", "roll": "deg"}
 LIFECYCLES = ("tentative", "active", "lost", "expired")
-FRESHNESS = ("current", "stale", "expired")
-VALIDITY = ("current", "stale", "unavailable", "invalid")
+OBSERVATION = ("observed_in_frame", "last_known")
+VALIDITY = ("current", "degraded", "stale", "unavailable", "invalid")
 DIRECTION_STATUS = ("available", "no_calibration", "calibration_mismatch", "calibration_invalid")
-RELATION_KINDS = ("left_of", "right_of", "above", "below", "overlapping", "adjacent_to", "contained_in", "between")
-DEPTH_RELATION_KINDS = ("in_front_of", "behind", "inside", "near", "far")
+FLAGS = ("tentative", "last_known_position", "identity_uncertain", "no_tracker_identity", "identity_adopted",
+         "box_clipped", "camera_motion_suspected", "direction_uncertainty_unknown", "motion_image_plane_only",
+         "synthetic_calibration")
+DIAGNOSTIC_KINDS = ("input_rejected", "input_irregular", "input_out_of_frame", "input_duplicate", "input_dropped_by_core",
+                    "object_excluded", "identity_renamed", "identity_note", "calibration_changed",
+                    "calibration_none", "calibration_mismatch", "calibration_invalid")
 
 
 def _confidence(value: object, name: str) -> float:
@@ -60,7 +71,7 @@ class Estimate:
     value: Optional[float] = None
     interval: Optional[Interval] = None
     method: Optional[str] = None
-    reason: Optional[str] = None  # required when basis == "unknown"
+    reason: Optional[str] = None
 
     def __post_init__(self) -> None:
         if self.quantity not in QUANTITY_UNITS:
@@ -95,45 +106,51 @@ class Estimate:
 
 @dataclass(frozen=True)
 class Freshness:
-    observed_at: float      # source timestamp of the object's last observation
+    """When the object was observed. Facts only: it never claims the object is current."""
+
+    observed_at: float          # source timestamp of the object's last observation
     first_seen: float
-    frame_time: float       # source timestamp of the frame this snapshot describes
-    snapshot_time: float    # builder clock when the snapshot was made
-    age_s: float            # snapshot_time - observed_at
-    status: str             # current | stale | expired
+    frame_time: float           # source timestamp of the frame the snapshot describes
+    snapshot_time: float        # builder clock when the snapshot was made
+    age_at_build_s: float       # snapshot_time - observed_at
+    observation: str            # observed_in_frame | last_known
     hits: int
     tracking_confidence: float
 
     def __post_init__(self) -> None:
-        for name in ("observed_at", "first_seen", "frame_time", "snapshot_time", "age_s"):
+        for name in ("observed_at", "first_seen", "frame_time", "snapshot_time", "age_at_build_s"):
             finite(getattr(self, name), name)
-        if self.age_s < 0:
-            raise ValidationError(f"observation age cannot be negative ({self.age_s})")
+        if self.age_at_build_s < 0:
+            raise ValidationError(f"observation age cannot be negative ({self.age_at_build_s})")
         if self.first_seen > self.observed_at:
             raise ValidationError("first_seen is later than the last observation")
-        if self.status not in FRESHNESS:
-            raise ValidationError(f"freshness status must be one of {FRESHNESS}")
+        if self.observation not in OBSERVATION:
+            raise ValidationError(f"observation must be one of {OBSERVATION}")
         if isinstance(self.hits, bool) or not isinstance(self.hits, int) or self.hits < 0:
             raise ValidationError("hits must be a non-negative integer")
         _confidence(self.tracking_confidence, "tracking_confidence")
 
+    def age_at(self, now: float) -> float:
+        return finite(now, "now") - self.observed_at
+
     def as_dict(self) -> dict:
         return {"observed_at": self.observed_at, "first_seen": self.first_seen, "frame_time": self.frame_time,
-                "snapshot_time": self.snapshot_time, "age_s": self.age_s, "status": self.status,
-                "hits": self.hits, "tracking_confidence": self.tracking_confidence}
+                "snapshot_time": self.snapshot_time, "age_at_build_s": self.age_at_build_s,
+                "observation": self.observation, "hits": self.hits,
+                "tracking_confidence": self.tracking_confidence}
 
 
 @dataclass(frozen=True)
 class Provenance:
-    source: str                     # producing component, e.g. "second_sight_core.TrackMemory"
-    track_id: str                   # TrackMemory record id
-    aliases: tuple                  # tracker ids the record has carried
-    frame_index: int                # frame of the last observation
-    raw_label: str                  # label of the last observation, verbatim
-    raw_confidence: float           # detector score of the last observation, verbatim
-    raw_bbox: tuple                 # detector box of the last observation, verbatim (pixels)
-    observation_digest: str         # sha256 of the verbatim observation
-    calibration_ref: Optional[str]  # calibration used for angles, or None
+    source: str
+    track_id: str
+    aliases: tuple
+    frame_index: int
+    raw_label: str
+    raw_confidence: float
+    raw_bbox: tuple
+    observation_digest: str
+    calibration_ref: Optional[str]
 
     def as_dict(self) -> dict:
         return {"source": self.source, "track_id": self.track_id, "aliases": list(self.aliases),
@@ -143,13 +160,40 @@ class Provenance:
 
 
 @dataclass(frozen=True)
+class Diagnostic:
+    kind: str
+    subject: str     # input index ("input[3]"), track id, or calibration ref
+    detail: str
+
+    def __post_init__(self) -> None:
+        if self.kind not in DIAGNOSTIC_KINDS:
+            raise ValidationError(f"diagnostic kind must be one of {DIAGNOSTIC_KINDS}")
+        _text(self.subject, "diagnostic subject")
+        _text(self.detail, "diagnostic detail")
+
+    def as_dict(self) -> dict:
+        return {"kind": self.kind, "subject": self.subject, "detail": self.detail}
+
+
+@dataclass(frozen=True)
+class CalibrationRef:
+    ref: str
+    digest: str
+    source: str
+
+    def as_dict(self) -> dict:
+        return {"ref": self.ref, "digest": self.digest, "source": self.source}
+
+
+@dataclass(frozen=True)
 class SpatialObject:
-    object_id: str
-    tracking_id: Optional[str]          # ByteTrack-derived id, None for fallback (IoU-matched) records
+    entity_id: str                      # stable identity across tracker adoption (see builder)
+    object_id: str                      # TrackMemory record id for this frame (may change on adoption)
+    tracking_id: Optional[str]          # ByteTrack-derived id; None for fallback (IoU-matched) records
     category: str
     detection_confidence: float         # raw detector score: NOT a calibrated probability
     lifecycle: str
-    observed_now: bool                  # observed in the frame this snapshot describes
+    confirmed: bool                     # the track reached ACTIVE (TrackMemory's confirmation rule)
     identity_uncertain: bool
     box: ImageBox
     box_normalised: NormalisedBox
@@ -157,20 +201,24 @@ class SpatialObject:
     direction_status: str
     angular_extent: Optional[AngularExtent]
     depth: Estimate
-    dimensions: tuple                   # (width, height) Estimates, metres
+    dimensions: tuple
     orientation: Estimate
-    motion_image: tuple                 # sorted (key, value) pairs of MotionEstimate.as_dict(); image frame only
+    motion_image: tuple
     freshness: Freshness
     provenance: Provenance
+    flags: tuple = ()
+    notes: tuple = ()
     segmentation_ref: Optional[str] = None
-    uncertainty_notes: tuple = field(default_factory=tuple)
 
     def __post_init__(self) -> None:
+        _text(self.entity_id, "entity_id")
         _text(self.object_id, "object_id")
         _text(self.category, "category")
         _confidence(self.detection_confidence, "detection_confidence")
-        if self.lifecycle not in LIFECYCLES:
-            raise ValidationError(f"lifecycle must be one of {LIFECYCLES}")
+        if self.lifecycle not in LIFECYCLES or self.lifecycle == "expired":
+            raise ValidationError(f"lifecycle must be one of tentative/active/lost, got {self.lifecycle!r}")
+        if self.confirmed != (self.lifecycle in ("active", "lost")):
+            raise ValidationError("confirmed must be True exactly for active and lost tracks")
         if self.direction_status not in DIRECTION_STATUS:
             raise ValidationError(f"direction_status must be one of {DIRECTION_STATUS}")
         if (self.direction is None) != (self.direction_status != "available"):
@@ -179,58 +227,43 @@ class SpatialObject:
             raise ValidationError("depth estimate has the wrong quantity")
         if len(self.dimensions) != 2 or [d.quantity for d in self.dimensions] != ["width", "height"]:
             raise ValidationError("dimensions must be (width, height) estimates")
-        if self.observed_now and self.freshness.status == "expired":
-            raise ValidationError("an expired object cannot be observed now")
+        bad = set(self.flags) - set(FLAGS)
+        if bad:
+            raise ValidationError(f"unknown flag(s) {sorted(bad)}")
+        if list(self.flags) != sorted(set(self.flags)):
+            raise ValidationError("flags must be sorted and unique")
+        if (self.lifecycle == "tentative") != ("tentative" in self.flags):
+            raise ValidationError("the 'tentative' flag must match the lifecycle")
+        if (self.freshness.observation == "last_known") != ("last_known_position" in self.flags):
+            raise ValidationError("the 'last_known_position' flag must match the observation")
 
     @property
-    def is_current(self) -> bool:
-        return self.freshness.status == "current"
+    def observed_in_frame(self) -> bool:
+        return self.freshness.observation == "observed_in_frame"
 
     def as_dict(self) -> dict:
         return {
-            "object_id": self.object_id, "tracking_id": self.tracking_id, "category": self.category,
-            "detection_confidence": self.detection_confidence,
+            "entity_id": self.entity_id, "object_id": self.object_id, "tracking_id": self.tracking_id,
+            "category": self.category, "detection_confidence": self.detection_confidence,
             "confidence_note": "raw detector score; not a calibrated probability",
-            "lifecycle": self.lifecycle, "observed_now": self.observed_now,
+            "lifecycle": self.lifecycle, "confirmed": self.confirmed,
             "identity_uncertain": self.identity_uncertain, "box": self.box.as_dict(),
             "box_normalised": self.box_normalised.as_dict(),
             "direction": self.direction.as_dict() if self.direction else None,
             "direction_status": self.direction_status,
             "angular_extent": self.angular_extent.as_dict() if self.angular_extent else None,
             "depth": self.depth.as_dict(), "position_3d": None,
-            "position_3d_reason": "requires depth" if not self.depth.known else "not computed in ss.world/0.1",
+            "position_3d_reason": "requires depth" if not self.depth.known else "not computed in ss.world/0.2",
             "dimensions": [d.as_dict() for d in self.dimensions], "orientation": self.orientation.as_dict(),
             "motion_image": dict(self.motion_image), "freshness": self.freshness.as_dict(),
-            "provenance": self.provenance.as_dict(), "segmentation_ref": self.segmentation_ref,
-            "uncertainty_notes": list(self.uncertainty_notes),
+            "provenance": self.provenance.as_dict(), "flags": list(self.flags), "notes": list(self.notes),
+            "segmentation_ref": self.segmentation_ref,
         }
 
 
 @dataclass(frozen=True)
-class Relation:
-    kind: str
-    subject_id: str
-    object_id: str
-    frame: str                       # "image": relationship between image regions, not physical space
-    evidence: tuple                  # sorted (key, value) pairs
-    third_id: Optional[str] = None   # for "between": subject lies between object_id and third_id
-
-    def __post_init__(self) -> None:
-        if self.kind not in RELATION_KINDS:
-            raise ValidationError(f"relation kind must be one of {RELATION_KINDS}")
-        if self.frame != "image":
-            raise ValidationError("only image-frame relations exist in ss.world/0.1")
-        if self.subject_id == self.object_id or (self.kind == "between") != (self.third_id is not None):
-            raise ValidationError(f"malformed {self.kind} relation")
-
-    def as_dict(self) -> dict:
-        return {"kind": self.kind, "subject": self.subject_id, "object": self.object_id, "third": self.third_id,
-                "frame": self.frame, "evidence": dict(self.evidence)}
-
-
-@dataclass(frozen=True)
 class Health:
-    validity: str            # current | stale | unavailable | invalid
+    validity: str            # current | degraded | stale | unavailable | invalid
     camera: str              # ok | disconnected | unknown
     calibration: str         # valid | none | mismatch | invalid
     input: str               # accepted | rejected | none
@@ -247,6 +280,114 @@ class Health:
                 "input": self.input, "reasons": list(self.reasons)}
 
 
+class SnapshotView:
+    """The ONLY current-scene accessor. Fail-closed: empty unless the snapshot is current at `now`."""
+
+    __slots__ = ("_snapshot", "_now", "_validity", "_objects", "_unconfirmed", "_cache")
+
+    def __init__(self, snapshot: "WorldSnapshot", now: float) -> None:
+        self._snapshot = snapshot
+        self._now = finite(now, "now")
+        self._validity = snapshot.validity_at(self._now)
+        if self._validity == "current":
+            records = snapshot.historical_records()
+            self._objects = tuple(o for o in records if o.observed_in_frame and o.confirmed)
+            self._unconfirmed = tuple(o for o in records if o.observed_in_frame and not o.confirmed)
+        else:
+            self._objects = self._unconfirmed = ()
+        self._cache: dict = {}
+
+    def __setattr__(self, name, value):  # read-only after construction
+        if hasattr(self, "_cache") and name != "_cache":
+            raise AttributeError("SnapshotView is read-only")
+        object.__setattr__(self, name, value)
+
+    @property
+    def evaluated_at(self) -> float:
+        return self._now
+
+    @property
+    def validity(self) -> str:
+        return self._validity
+
+    @property
+    def is_current(self) -> bool:
+        return self._validity == "current"
+
+    @property
+    def reasons(self) -> tuple:
+        reasons = self._snapshot.health.reasons
+        if self._validity == "stale" and self._snapshot.health.validity == "current":
+            reasons = reasons + (f"evaluated at {self._now}, after valid_until {self._snapshot.valid_until}",)
+        if self._validity == "invalid" and self._snapshot.health.validity == "current":
+            reasons = reasons + (f"evaluated at {self._now}, before the snapshot was made "
+                                 f"({self._snapshot.snapshot_time}): clocks are inconsistent",)
+        return reasons
+
+    @property
+    def objects(self) -> tuple:
+        """Confirmed objects observed in the snapshot's frame; empty unless current."""
+        return self._objects
+
+    @property
+    def unconfirmed(self) -> tuple:
+        """Tentative (not yet confirmed) tracks observed in the frame; empty unless current."""
+        return self._unconfirmed
+
+    @property
+    def diagnostics(self) -> tuple:
+        return self._snapshot.diagnostics
+
+    @property
+    def snapshot_digest(self) -> str:
+        return self._snapshot.digest
+
+    def get(self, entity_id: str):
+        for o in self._objects:
+            if o.entity_id == entity_id:
+                return o
+        raise KeyError(f"{entity_id} is not a confirmed object in this view (validity: {self._validity})")
+
+    def _pool(self, among: Optional[Iterable[str]], include_unconfirmed: bool) -> tuple:
+        pool = self._objects + (self._unconfirmed if include_unconfirmed else ())
+        if among is None:
+            return pool
+        wanted = set(among)
+        missing = wanted - {o.entity_id for o in pool}
+        if missing:
+            raise KeyError(f"not in this view: {sorted(missing)}")
+        return tuple(o for o in pool if o.entity_id in wanted)
+
+    def relations(self, *, kinds: Optional[Iterable[str]] = None, among: Optional[Iterable[str]] = None,
+                  include_unconfirmed: bool = False) -> tuple:
+        """Image-frame relations computed on demand among view objects (cached per query)."""
+        key = ("all", None if kinds is None else tuple(sorted(kinds)),
+               None if among is None else tuple(sorted(among)), include_unconfirmed)
+        if key not in self._cache:
+            self._cache[key] = derive_relations(self._pool(among, include_unconfirmed),
+                                                self._snapshot.relation_config, kinds)
+        return self._cache[key]
+
+    def relations_of(self, entity_id: str, *, kinds: Optional[Iterable[str]] = None,
+                     include_unconfirmed: bool = False) -> tuple:
+        """Pairwise relations involving one object: O(n)."""
+        pool = self._pool(None, include_unconfirmed)
+        target = next((o for o in pool if o.entity_id == entity_id), None)
+        if target is None:
+            raise KeyError(f"{entity_id} is not in this view")
+        return relations_of(target, pool, self._snapshot.relation_config, kinds)
+
+    def unassessed_relations(self) -> tuple:
+        excluded = len(self._snapshot.historical_records()) - len(self._objects)
+        return unassessed(self._objects, self._snapshot.relation_config, excluded)
+
+    def as_dict(self) -> dict:
+        return {"snapshot_digest": self._snapshot.digest, "evaluated_at": self._now, "validity": self._validity,
+                "reasons": list(self.reasons), "objects": [o.as_dict() for o in self._objects],
+                "unconfirmed": [o.as_dict() for o in self._unconfirmed],
+                "diagnostics": [d.as_dict() for d in self.diagnostics]}
+
+
 @dataclass(frozen=True)
 class WorldSnapshot:
     sequence: int
@@ -257,15 +398,14 @@ class WorldSnapshot:
     frame_time: Optional[float]
     frame_index: Optional[int]
     frame_size: Optional[FrameSize]
-    valid_until: Optional[float]   # after this builder-clock time the snapshot is stale for any consumer
-    calibration: Optional[dict]
+    valid_until: Optional[float]
+    calibration: Optional[CalibrationRef]
     health: Health
-    objects: tuple = ()
-    relations: tuple = ()
-    unassessed_relations: tuple = ()   # (kind, reason) pairs that the evidence cannot support
-    rejected_inputs: tuple = ()        # (index, reason) pairs from input validation
-    identity_changes: tuple = ()       # (kind, track_id, related, detail)
+    _records: tuple = field(default=(), repr=False)  # private: read via view(now) or historical_records()
+    diagnostics: tuple = ()
     expired_ids: tuple = ()
+    relation_config: RelationConfig = field(default_factory=RelationConfig)
+    clock_tolerance_s: float = 0.005     # a consumer clock this far behind the snapshot is tolerated
     schema: str = SCHEMA
 
     def __post_init__(self) -> None:
@@ -273,35 +413,35 @@ class WorldSnapshot:
         if self.health.validity == "current":
             if self.frame_time is None or self.valid_until is None:
                 raise ValidationError("a current snapshot needs a frame time and an expiry")
-        ids = [o.object_id for o in self.objects]
+        if self.calibration is not None and not isinstance(self.calibration, CalibrationRef):
+            raise ValidationError("calibration must be a CalibrationRef")
+        if any(not isinstance(d, Diagnostic) for d in self.diagnostics):
+            raise ValidationError("diagnostics must be Diagnostic records")
+        ids = [o.entity_id for o in self._records]
         if len(ids) != len(set(ids)):
-            raise ValidationError("duplicate object_id in snapshot")
+            raise ValidationError("duplicate entity_id in snapshot")
         if ids != sorted(ids):
-            raise ValidationError("objects must be ordered by object_id (determinism)")
+            raise ValidationError("records must be ordered by entity_id (determinism)")
 
     # ----------------------------------------------------------------- consumers
     def validity_at(self, now: float) -> str:
-        """Validity as seen by a consumer at builder-clock time `now`."""
         now = finite(now, "now")
         if self.health.validity != "current":
             return self.health.validity
-        if now < self.snapshot_time:
-            return "invalid"  # consumer clock is behind the producer: clocks are inconsistent
+        if now < self.snapshot_time - self.clock_tolerance_s:
+            return "invalid"
         if now > self.valid_until:
             return "stale"
         return "current"
 
-    def current_objects(self, now: float) -> tuple:
-        """The only safe way to read 'what is there now': empty unless the snapshot is current at `now`."""
-        if self.validity_at(now) != "current":
-            return ()
-        return tuple(o for o in self.objects if o.is_current)
+    def view(self, now: float) -> SnapshotView:
+        """The mandatory, time-aware access boundary for downstream consumers."""
+        return SnapshotView(self, now)
 
-    def object(self, object_id: str) -> SpatialObject:
-        for candidate in self.objects:
-            if candidate.object_id == object_id:
-                return candidate
-        raise KeyError(object_id)
+    def historical_records(self) -> tuple:
+        """Raw records for logging, replay and audit. NOT for rendering: they carry no validity;
+        use view(now) for anything that describes the present."""
+        return self._records
 
     # ---------------------------------------------------------------- serialise
     def content_dict(self) -> dict:
@@ -310,22 +450,31 @@ class WorldSnapshot:
             "config_digest": self.config_digest, "snapshot_time": self.snapshot_time,
             "frame_time": self.frame_time, "frame_index": self.frame_index,
             "frame_size": self.frame_size.as_dict() if self.frame_size else None,
-            "valid_until": self.valid_until, "calibration": self.calibration, "health": self.health.as_dict(),
-            "objects": [o.as_dict() for o in self.objects], "relations": [r.as_dict() for r in self.relations],
-            "unassessed_relations": [{"kind": k, "reason": r} for k, r in self.unassessed_relations],
-            "rejected_inputs": [{"index": i, "reason": r} for i, r in self.rejected_inputs],
-            "identity_changes": [{"kind": k, "track_id": t, "related": list(rel), "detail": d}
-                                 for k, t, rel, d in self.identity_changes],
-            "expired_ids": list(self.expired_ids),
+            "validity_at_build": self.health.validity, "valid_until": self.valid_until,
+            "calibration": self.calibration.as_dict() if self.calibration else None,
+            "health": self.health.as_dict(), "records": [o.as_dict() for o in self._records],
+            "diagnostics": [d.as_dict() for d in self.diagnostics], "expired_ids": list(self.expired_ids),
         }
 
-    @property
-    def digest(self) -> str:
-        """sha256 of the content (excludes the builder's sequence counter)."""
-        return hashlib.sha256(canonical_json(self.content_dict()).encode()).hexdigest()
+    @cached_property
+    def _content_json(self) -> str:
+        return canonical_json(self.content_dict())
 
-    def as_dict(self) -> dict:
-        return {"snapshot_id": f"snap-{self.digest[:20]}", "sequence": self.sequence, **self.content_dict()}
+    @cached_property
+    def digest(self) -> str:
+        """sha256 of the content (excludes the builder's sequence counter and any evaluation time)."""
+        return hashlib.sha256(self._content_json.encode()).hexdigest()
+
+    def as_dict(self, now: Optional[float] = None) -> dict:
+        """Serialise. Validity is explicit: `validity_at_build` and `valid_until` are always present, and
+        when `now` is given, `evaluation` states the validity at that time. Records are historical."""
+        out = {"snapshot_id": f"snap-{self.digest[:20]}", "sequence": self.sequence, **json.loads(self._content_json)}
+        if now is None:
+            out["evaluation"] = {"evaluated_at": None, "validity": None,
+                                 "note": "records are historical; evaluate validity with view(now) or validity_at(now)"}
+        else:
+            out["evaluation"] = {"evaluated_at": now, "validity": self.validity_at(now)}
+        return out
 
 
 def canonical_json(value: object) -> str:
@@ -334,13 +483,12 @@ def canonical_json(value: object) -> str:
 
 # --------------------------------------------------------------------- dict validation
 _SNAPSHOT_KEYS = {"snapshot_id", "sequence", "schema", "session_id", "builder_version", "config_digest",
-                  "snapshot_time", "frame_time", "frame_index", "frame_size", "valid_until", "calibration",
-                  "health", "objects", "relations", "unassessed_relations", "rejected_inputs",
-                  "identity_changes", "expired_ids"}
-_OBJECT_KEYS = {"object_id", "tracking_id", "category", "detection_confidence", "confidence_note", "lifecycle",
-                "observed_now", "identity_uncertain", "box", "box_normalised", "direction", "direction_status",
-                "angular_extent", "depth", "position_3d", "position_3d_reason", "dimensions", "orientation",
-                "motion_image", "freshness", "provenance", "segmentation_ref", "uncertainty_notes"}
+                  "snapshot_time", "frame_time", "frame_index", "frame_size", "validity_at_build", "valid_until",
+                  "calibration", "health", "records", "diagnostics", "expired_ids", "evaluation"}
+_OBJECT_KEYS = {"entity_id", "object_id", "tracking_id", "category", "detection_confidence", "confidence_note",
+                "lifecycle", "confirmed", "identity_uncertain", "box", "box_normalised", "direction",
+                "direction_status", "angular_extent", "depth", "position_3d", "position_3d_reason", "dimensions",
+                "orientation", "motion_image", "freshness", "provenance", "flags", "notes", "segmentation_ref"}
 
 
 def _number(value, where):
@@ -382,14 +530,18 @@ def validate_snapshot_dict(data: object) -> None:
     health = data["health"]
     if not isinstance(health, dict) or health.get("validity") not in VALIDITY:
         raise ValidationError("health.validity is missing or invalid")
+    if data["validity_at_build"] != health["validity"]:
+        raise ValidationError("validity_at_build disagrees with health.validity")
     if health["validity"] == "current":
         _number(data["frame_time"], "frame_time")
         _number(data["valid_until"], "valid_until")
         if data["valid_until"] < data["frame_time"]:
             raise ValidationError("valid_until precedes frame_time")
+    elif data["valid_until"] is not None:
+        raise ValidationError("only a current snapshot has a valid_until")
     size = data["frame_size"]
-    for k, obj in enumerate(data["objects"]):
-        where = f"objects[{k}]"
+    for k, obj in enumerate(data["records"]):
+        where = f"records[{k}]"
         if not isinstance(obj, dict):
             raise ValidationError(f"{where} must be an object")
         missing, extra = _OBJECT_KEYS - set(obj), set(obj) - _OBJECT_KEYS
@@ -398,8 +550,10 @@ def validate_snapshot_dict(data: object) -> None:
         conf = _number(obj["detection_confidence"], f"{where}.detection_confidence")
         if not 0.0 <= conf <= 1.0:
             raise ValidationError(f"{where}.detection_confidence must lie in [0, 1], got {conf}")
-        if obj["lifecycle"] not in LIFECYCLES:
+        if obj["lifecycle"] not in ("tentative", "active", "lost"):
             raise ValidationError(f"{where}.lifecycle invalid")
+        if obj["confirmed"] != (obj["lifecycle"] in ("active", "lost")):
+            raise ValidationError(f"{where}.confirmed disagrees with lifecycle")
         box = obj["box"]
         if box.get("frame") != "image" or box.get("unit") != "px":
             raise ValidationError(f"{where}.box must be in the image frame, in px")
@@ -420,12 +574,16 @@ def validate_snapshot_dict(data: object) -> None:
             _estimate_dict(d, f"{where}.dimensions")
         _estimate_dict(obj["orientation"], f"{where}.orientation")
         fresh = obj["freshness"]
-        for c in ("observed_at", "frame_time", "snapshot_time", "age_s"):
+        for c in ("observed_at", "frame_time", "snapshot_time", "age_at_build_s"):
             _number(fresh.get(c), f"{where}.freshness.{c}")
-        if fresh["age_s"] < 0:
-            raise ValidationError(f"{where}.freshness.age_s is negative")
-        if fresh.get("status") not in FRESHNESS:
-            raise ValidationError(f"{where}.freshness.status invalid")
-    for k, rel in enumerate(data["relations"]):
-        if rel.get("kind") not in RELATION_KINDS or rel.get("frame") != "image":
-            raise ValidationError(f"relations[{k}] is not a supported image-frame relation")
+        if fresh["age_at_build_s"] < 0:
+            raise ValidationError(f"{where}.freshness.age_at_build_s is negative")
+        if fresh.get("observation") not in OBSERVATION:
+            raise ValidationError(f"{where}.freshness.observation invalid")
+        if "status" in fresh or "current" in json.dumps(fresh):
+            raise ValidationError(f"{where}.freshness must not claim currency")
+        if set(obj["flags"]) - set(FLAGS):
+            raise ValidationError(f"{where}.flags contains unknown flags")
+    for k, d in enumerate(data["diagnostics"]):
+        if not isinstance(d, dict) or d.get("kind") not in DIAGNOSTIC_KINDS:
+            raise ValidationError(f"diagnostics[{k}] is malformed")

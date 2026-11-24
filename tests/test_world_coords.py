@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 import unittest
 
-from second_sight_world import (AngularPosition, CalibrationError, CalibrationUncertainty, CameraCalibration,
+from second_sight_world import (AngularPosition, CalibrationError, StreamTransform, CalibrationUncertainty, CameraCalibration,
                                 CoordinateFrameError, Frame, FrameSize, ImageBox, Interval, ValidationError)
 from second_sight_world.coords import to_normalised
 
@@ -33,8 +33,13 @@ class NormalisedTests(unittest.TestCase):
         self.assertTrue(box.clipped)
         self.assertEqual((box.x1, box.y2), (0.0, 480.0))
         self.assertFalse(ImageBox.from_detector((1, 1, 50, 50), SIZE).clipped)
+        # SS-SPATIAL-002: the core accepts boxes past the edge, so they are clipped AND flagged with the overshoot;
+        # only a box with no overlap with the frame is refused.
+        far = ImageBox.from_detector((-5, 10, 50, 50), SIZE)
+        self.assertTrue(far.clipped)
+        self.assertEqual(far.overshoot_px, 5.0)
         with self.assertRaises(ValidationError):
-            ImageBox.from_detector((-5, 10, 50, 50), SIZE)
+            ImageBox.from_detector((700, 10, 750, 50), SIZE)
         with self.assertRaises(ValidationError):
             ImageBox(10, 10, 10, 20, SIZE)  # zero width
 
@@ -87,10 +92,10 @@ class CalibrationTests(unittest.TestCase):
         cal = calibration()
         with self.assertRaises(CalibrationError):
             cal.pixel_to_angle(10, 10, FrameSize(1280, 960))
-        scaled = cal.scaled_to(1280, 960)
+        scaled = cal.transformed(StreamTransform("resize", 1280, 960, evidence="test: uniform 2x resize"))
         self.assertAlmostEqual(scaled.pixel_to_angle(1280, 480, FrameSize(1280, 960)).azimuth_deg, 30.0, places=9)
         with self.assertRaises(CalibrationError):
-            cal.scaled_to(1280, 720)  # aspect change = crop/letterbox, not a resize
+            cal.transformed(StreamTransform("resize", 1280, 720, evidence="x"))  # aspect change is not a resize
 
     def test_invalid_calibrations_are_refused(self) -> None:
         bad = [dict(hfov_deg=0), dict(hfov_deg=180), dict(hfov_deg=float("nan")), dict(width=0),

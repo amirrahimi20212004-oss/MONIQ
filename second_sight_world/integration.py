@@ -1,14 +1,12 @@
-"""Adapter from Second Sight's existing perception outputs to world snapshots.
+"""Adapter from Second Sight's existing perception outputs to world snapshots (SS-SPATIAL-002).
 
 It composes the EXISTING components in the same order as
-second_sight_v03.Pipeline.process (TrackMemory.update, then
-EventDetector.process). It adds input validation in front and the world-model
-builder behind. It does not reimplement detection, tracking or events, and it
-does not change Pipeline or any audio behaviour.
+second_sight_v03.Pipeline.process: TrackMemory.update, then EventDetector.process,
+on exactly the detections the original pipeline would pass (see ingest.py). The
+world model only observes and reports; it does not change what the core sees, so
+tracker lifecycle, events and their order are those of the original core.
 
-Wiring this into the live V0.3 runtime is NOT part of SS-SPATIAL-001
-(production integration is out of scope). The integration point is
-documented in docs/SS-SPATIAL-001-IMPLEMENTATION.md.
+Wiring this into the live V0.3 runtime is NOT part of SS-SPATIAL-002.
 """
 
 from __future__ import annotations
@@ -20,7 +18,7 @@ from second_sight_core import EventDetector, TemporalConfig, TrackMemory
 from .builder import WorldModelBuilder
 from .coords import FrameSize
 from .errors import ValidationError
-from .ingest import validate_detections
+from .ingest import inspect_detections
 
 
 class SpatialPerception:
@@ -31,7 +29,11 @@ class SpatialPerception:
 
     def step(self, detections: Iterable[object], *, frame_time: float, frame_index: int, width: int, height: int,
              now: Optional[float] = None, camera: str = "ok"):
-        """One frame: validate -> TrackMemory -> EventDetector -> WorldSnapshot. Returns (snapshot, events)."""
+        """One frame: inspect -> TrackMemory -> EventDetector -> WorldSnapshot. Returns (snapshot, events).
+
+        When the camera is disconnected there is no frame, so nothing is passed to the core
+        (the original pipeline would not call it either) and the snapshot is unavailable.
+        """
         now = frame_time if now is None else now
         if camera == "disconnected":
             return self.builder.unavailable(now, "camera disconnected"), []
@@ -39,9 +41,9 @@ class SpatialPerception:
             size = FrameSize(width, height)
         except ValidationError as error:
             return self.builder.unavailable(now, f"invalid frame size: {error}", camera="unknown"), []
-        accepted, rejected = validate_detections(detections, size)
-        update = self.memory.update(accepted, frame_time, frame_index, width, height)
+        passed, diagnostics = inspect_detections(detections, size)
+        update = self.memory.update(passed, frame_time, frame_index, width, height)
         events = self.detector.process(self.memory, update)
         snapshot = self.builder.build(self.memory, update, now=now, frame_size=size, camera=camera,
-                                      rejected_inputs=rejected)
+                                      diagnostics=diagnostics)
         return snapshot, events

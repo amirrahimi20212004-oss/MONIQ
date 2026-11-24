@@ -9,10 +9,12 @@ import unittest
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent.parent
-BASE_COMMIT = "6e68f36ab955e2a5e2e7e3378f453b52e4a5bd0c"  # main when SS-SPATIAL-001 began
+BASE_COMMIT = "6e68f36ab955e2a5e2e7e3378f453b52e4a5bd0c"  # main when SS-SPATIAL-001 began (also the base of 002)
 ALLOWED = (re.compile(r"^second_sight_world/"), re.compile(r"^tests/test_world_[a-z0-9_]+\.py$"),
            re.compile(r"^tests/world_support\.py$"), re.compile(r"^benchmarks/bench_world\.py$"),
-           re.compile(r"^docs/SS-SPATIAL-001-IMPLEMENTATION\.md$"))
+           re.compile(r"^docs/SS-SPATIAL-001-IMPLEMENTATION\.md$"),
+           re.compile(r"^docs/SS-SPATIAL-002-REMEDIATION\.md$"),
+           re.compile(r"^docs/IVP-SPATIAL-001-INDEPENDENT-AUDIT\.md$"))
 FORBIDDEN_IMPORTS = ("cv2", "ultralytics", "torch", "numpy", "requests", "urllib", "http", "socket",
                      "second_sight_lab", "second_sight_learning", "second_sight_diag", "second_sight_v03")
 

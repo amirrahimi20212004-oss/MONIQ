@@ -29,8 +29,10 @@ from typing import Optional
 
 from .errors import CoordinateFrameError, ValidationError
 
-#: Tolerance (pixels) for boxes that a detector reports marginally outside the frame.
+#: Overshoot (pixels) that input validation reports as "marginal" rather than "out of frame".
 EDGE_TOLERANCE_PX = 1.0
+#: The angular convention used by every AngularPosition and AngularExtent (see calibration.py).
+ANGLE_CONVENTION = "azimuth=atan2(dx,1); elevation=atan2(dy,sqrt(dx^2+1)) (spherical, azimuth first)"
 
 
 class Frame(str, Enum):
@@ -117,12 +119,15 @@ class ImageBox:
     x2: float
     y2: float
     size: FrameSize
-    clipped: bool = False  # True if a marginal out-of-frame box was clipped to the frame
+    clipped: bool = False      # True if the detector box extended past the frame and was clipped
+    overshoot_px: float = 0.0  # how far the detector box extended past the frame (0 if not clipped)
     frame: Frame = Frame.IMAGE
 
     def __post_init__(self) -> None:
         if self.frame is not Frame.IMAGE:
             raise CoordinateFrameError("ImageBox is always in the image frame")
+        if finite(self.overshoot_px, "overshoot_px") < 0 or (self.overshoot_px > 0) != bool(self.clipped):
+            raise ValidationError("overshoot_px must be > 0 exactly when the box is clipped")
         x1, y1, x2, y2 = (finite(getattr(self, k), f"box {k}") for k in ("x1", "y1", "x2", "y2"))
         if not (x2 > x1 and y2 > y1):
             raise ValidationError(f"box must have positive area: {(x1, y1, x2, y2)}")
@@ -134,19 +139,28 @@ class ImageBox:
 
     @classmethod
     def from_detector(cls, bbox, size: FrameSize, tolerance: float = EDGE_TOLERANCE_PX) -> "ImageBox":
-        """Accept a detector box. Marginal overshoot (<= tolerance px) is clipped AND flagged;
-        anything further outside the frame is refused."""
+        """Geometry for a detector box that second_sight_core accepted.
+
+        The core accepts any finite, positive-area box, including boxes that extend past
+        the frame. Such a box is CLIPPED to the frame for geometry and FLAGGED: `clipped`
+        is True and `overshoot_px` records how far it extended (the raw box is kept in
+        provenance). A box with no overlap with the frame at all is refused. `tolerance`
+        is kept for compatibility: overshoot up to it is still flagged, never hidden.
+        """
         try:
             x1, y1, x2, y2 = (finite(v, "box coordinate") for v in bbox)
         except (TypeError, ValueError) as error:
             if isinstance(error, ValidationError):
                 raise
             raise ValidationError(f"box must be four numbers, got {bbox!r}") from error
+        if not (x2 > x1 and y2 > y1):
+            raise ValidationError(f"box must have positive area: {(x1, y1, x2, y2)}")
         w, h = size.width, size.height
-        if x1 < -tolerance or y1 < -tolerance or x2 > w + tolerance or y2 > h + tolerance:
-            raise ValidationError(f"box {(x1, y1, x2, y2)} lies outside the {w}x{h} frame beyond {tolerance} px")
         cx1, cy1, cx2, cy2 = max(0.0, x1), max(0.0, y1), min(float(w), x2), min(float(h), y2)
-        return cls(cx1, cy1, cx2, cy2, size, clipped=(cx1, cy1, cx2, cy2) != (x1, y1, x2, y2))
+        if not (cx2 > cx1 and cy2 > cy1):
+            raise ValidationError(f"box {(x1, y1, x2, y2)} does not overlap the {w}x{h} frame")
+        overshoot = max(0.0, -x1, -y1, x2 - w, y2 - h)
+        return cls(cx1, cy1, cx2, cy2, size, clipped=overshoot > 0, overshoot_px=overshoot)
 
     @property
     def centre(self) -> tuple[float, float]:
@@ -166,7 +180,8 @@ class ImageBox:
 
     def as_dict(self) -> dict:
         return {"frame": self.frame.value, "unit": "px", "x1": self.x1, "y1": self.y1, "x2": self.x2,
-                "y2": self.y2, "frame_size": self.size.as_dict(), "clipped": self.clipped}
+                "y2": self.y2, "frame_size": self.size.as_dict(), "clipped": self.clipped,
+                "overshoot_px": self.overshoot_px}
 
 
 @dataclass(frozen=True)
@@ -203,11 +218,18 @@ class AngularPosition:
     azimuth_interval: Optional[Interval]   # None = uncertainty unknown
     elevation_interval: Optional[Interval]
     calibration_id: str
+    uncertainty_method: str = "unknown: not stated"   # how the intervals were obtained, or why they are unknown
     frame: Frame = Frame.ANGULAR
 
     def __post_init__(self) -> None:
         if self.frame is not Frame.ANGULAR:
             raise CoordinateFrameError("AngularPosition is always in the angular frame")
+        if not isinstance(self.uncertainty_method, str) or not self.uncertainty_method.strip():
+            raise ValidationError("uncertainty_method must be stated")
+        if (self.azimuth_interval is None) != (self.elevation_interval is None):
+            raise ValidationError("azimuth and elevation uncertainty must be both known or both unknown")
+        if (self.azimuth_interval is None) != self.uncertainty_method.startswith("unknown"):
+            raise ValidationError("uncertainty_method must start with 'unknown' exactly when intervals are absent")
         az = finite(self.azimuth_deg, "azimuth")
         el = finite(self.elevation_deg, "elevation")
         if not (-90.0 < az < 90.0 and -90.0 < el < 90.0):
@@ -226,12 +248,15 @@ class AngularPosition:
                 "azimuth_interval": self.azimuth_interval.as_dict() if self.azimuth_interval else None,
                 "elevation_interval": self.elevation_interval.as_dict() if self.elevation_interval else None,
                 "uncertainty": "bounded" if self.uncertainty_known else "unknown",
+                "uncertainty_method": self.uncertainty_method, "convention": ANGLE_CONVENTION,
                 "calibration_id": self.calibration_id}
 
 
 @dataclass(frozen=True)
 class AngularExtent:
-    """Angular span of a box: edges measured through the box centre row/column."""
+    """Angular span of a box: left/right azimuth through the box centre row, top/bottom
+    elevation through the box centre column (spherical convention). No uncertainty is
+    computed for extents; it is reported as unknown."""
 
     left_deg: float
     right_deg: float
@@ -256,7 +281,9 @@ class AngularExtent:
     def as_dict(self) -> dict:
         return {"frame": self.frame.value, "unit": "deg", "left": self.left_deg, "right": self.right_deg,
                 "top": self.top_deg, "bottom": self.bottom_deg, "width": self.width_deg,
-                "height": self.height_deg, "calibration_id": self.calibration_id}
+                "height": self.height_deg, "uncertainty": "unknown",
+                "uncertainty_reason": "extent bounds are not computed", "convention": ANGLE_CONVENTION,
+                "calibration_id": self.calibration_id}
 
 
 def to_normalised(x: float, y: float, size: FrameSize) -> tuple[float, float]:

@@ -37,3 +37,25 @@ def run(sp: SpatialPerception, frames: list, start: int = 0, dt: float = DT, wid
         snap, _ = sp.step(detections, frame_time=i * dt, frame_index=i, width=width, height=height)
         out.append(snap)
     return out
+
+
+# ---- SS-SPATIAL-002 accessors for tests (snapshots no longer expose .objects / .object() / .relations)
+def records(snapshot) -> tuple:
+    """Raw historical records (for assertions about what was built, never about 'now')."""
+    return snapshot.historical_records()
+
+
+def record(snapshot, entity_id: str):
+    for o in snapshot.historical_records():
+        if o.entity_id == entity_id:
+            return o
+    raise KeyError(entity_id)
+
+
+def rel(snapshot) -> tuple:
+    """All relations among the objects of the view at the snapshot's own time."""
+    return snapshot.view(snapshot.snapshot_time).relations()
+
+
+def unassessed(snapshot) -> tuple:
+    return snapshot.view(snapshot.snapshot_time).unassessed_relations()
