@@ -9,6 +9,7 @@
 | Relevant Git commit | `d2042f3cec061b705e8800c7a9a9bd5455d2ae94` (branch `moniq/research-document-handover`) |
 | Author of the analysis | An AI system (Claude), the same system that wrote all the source documents and the reconciled register. **Not independent human validation. Not legal advice.** |
 | MONIQ verdict | **REVISE.** This document authorises no invitation, data collection, pre-test or other research activity |
+| Revision | **Corrected 2026-12-06** (Pass 1 quality correction). First published in commit `6b028fc`. See "Change note" below. No disposition or conclusion was reversed |
 
 ### Document abbreviations
 
@@ -33,6 +34,19 @@ Citations of the form `LEGAL:39` are line numbers in the file at commit `d2042f3
 | **INFERENCE** | Reasoning by the AI author, not established by any source |
 | **CHATGPT** | ChatGPT's preliminary disposition, as supplied by the founder |
 | **OPEN** | Cannot be settled from the available material |
+
+### Change note (Pass 1 quality correction, 2026-12-06)
+
+The founder asked for four points to be checked and corrected. What changed, and why:
+
+| # | Where | Original wording (commit `6b028fc`) | Correction | Effect on conclusions |
+|---|---|---|---|---|
+| C1 | R03 3a; R10 interpreter row; §7 | "Whether a third party becomes a controller by determining purposes **or** means"; interpreters "may… determine some means"; "Art. 26 not read" | The test is purposes **and** means, alone or jointly (Art. 4(7)); joint control is two or more controllers that "jointly determine the purposes and means" (Art. 26(1), now read); Art. 28(10) applies the same test. Determining some means alone does not make a party a controller. The processor / independent controller / joint controller distinction is set out explicitly | **None reversed.** R03 stays "Partly agree"; R10 stays "Agree". The interpreter point is narrowed: a professional code alone is less likely to make an interpreter a controller than the original wording implied (INFERENCE) |
+| C2 | R07 table, 4, 5; §5.2 | The decision row was labelled "Founder safeguard… Before INV" without saying expressly that the gate is not law | The decision gate is labelled as a **project-imposed gate set by founder decision, not a legal requirement**. Seeking an opinion is not described as a statutory duty. Statutory approval appears only where a specific route requires it | **None reversed.** Stage unchanged; its basis is now stated explicitly |
+| C3 | R08 table and bullets; §5.2 | "The screening may well conclude that a DPIA is required"; screening record "Before PD" | States expressly that health data alone does **not** make a full DPIA mandatory; the legal test remains whether processing is "likely to result in a high risk" (Art. 35(1)). The screening timing is explained as following from Art. 35(1)'s "prior to the processing", not from the guidance itself | **None reversed.** Full DPIA remains conditional statutory; the "genuinely open" assessment is kept |
+| C4 | NI-2; §5.2 | "Nature: **Statutory**, provided health data is processed"; Art. 30(5) quoted as if the exemption simply "does not apply" | The exemption is lost only if one of Art. 30(5)'s conditions is **established**: processing likely to result in a risk, processing that is not occasional, or processing that includes special-category data. Whether hearing-related data is health data is itself an advice question (§6 Q2). Classified as **conditional statutory**. The "before first processing" timing stays a prudent recommendation, not a statutory rule | **Classification changed** from "Statutory" to "Conditional statutory". The recommendation to list NI-2 in any pre-test checklist is unchanged |
+
+Corrected passages are marked **[C1]**–**[C4]** in the text.
 
 ---
 
@@ -160,8 +174,12 @@ Each finding has the same eight elements: (1) issue; (2) source; (3) ChatGPT's d
 2. **Source.** LEGAL:25 (R1, "Open"; "joint-controller risk if a partner organisation shapes the study"). RECR:37 ("Partner on design"). LAW: Art. 4(7) controller "alone or jointly with others, determines the purposes and means"; Art. 13(1)(a) identity and contact details; Art. 30(1) "each controller".
 3. **ChatGPT:** Amend.
    - 3a. **Partly agree** (INFERENCE). Naming the controller is a founder decision. The amendment probably needed is to treat as **separate questions requiring advice**:
-     - **Joint control** if a Deaf-led organisation "partners on design" (RECR:37), because that could mean jointly determining purposes and means (Art. 4(7), Art. 26 not read).
-     - **Whether a third party becomes a controller** by determining purposes or means (Art. 28(10): "the processor shall be considered to be a controller in respect of that processing").
+     - **[C1] The legal test.** A controller is the person or body that, "alone or jointly with others, determines the purposes **and** means of the processing" (Art. 4(7), LAW). Three roles must be kept apart:
+       - **processor:** processes personal data "on behalf of the controller" (Art. 4(8));
+       - **independent controller:** determines the purposes and means of its own processing, separately from MONIQ;
+       - **joint controller:** "two or more controllers jointly determine the purposes and means of processing" (Art. 26(1), LAW, read 2026-12-06).
+     - **Joint control** is possible if a Deaf-led organisation "partners on design" (RECR:37), **only if** that partnership amounts to jointly determining the purposes and means of the processing. Advising on question wording alone may not (INFERENCE; ADVICE).
+     - **Whether a processor becomes a controller.** Art. 28(10) uses the same test: a processor that infringes the Regulation "by determining the purposes and means of processing" is "considered to be a controller in respect of that processing". Deciding some technical or practical means while acting on MONIQ's instructions does not, on that wording, make a party a controller (INFERENCE; ADVICE).
      - RFDR treated R03 as resolved simply by naming someone.
 4. **Nature.** **Statutory** (identity must be given). Identification itself is a **founder decision**.
 5. **Stage.** **INV** (the invitation must give "a contact", RECR:63, and the identity is needed in the Art. 13 notice at PD).
@@ -224,13 +242,13 @@ Each finding has the same eight elements: (1) issue; (2) source; (3) ChatGPT's d
 
 | Element | What it is | Nature | Stage |
 |---|---|---|---|
-| (a) Deciding **whether** to seek an ethics opinion, and for which stages | A founder decision | Founder safeguard | Before **INV**: an opinion, if sought, would usually review invitation materials (INFERENCE) |
-| (b) **Obtaining** an opinion, if (a) says yes | External review | Founder safeguard | The stage the founder designates |
-| (c) **Statutory** approval routes | MCA s. 30–31 approval for intrusive research involving people who lack capacity; HRA/NHS routes | Conditional statutory | Only if capacity-affected adults or NHS routes are involved. Both are currently intended to be avoided (RECR:44; R06 interim rule) |
+| (a) Deciding **whether** to seek an ethics opinion, and for which stages | A founder decision | **[C2] Project-imposed gate set by founder decision. Not a legal requirement** | Before **INV**, as a project gate: an opinion, if sought, would usually review invitation materials (INFERENCE). No law identified requires this decision to be made at any particular time |
+| (b) **Obtaining** an opinion, if (a) says yes | External review | Founder safeguard (**not** a statutory duty for private, non-NHS research with capacitous adults on current evidence; LEGAL:39, UNVERIFIED) | The stage the founder designates |
+| (c) **Statutory** approval, only where a specific route requires it | MCA 2005 s. 30(1) (intrusive research involving people who lack capacity is unlawful unless its conditions, including approval, are met); HRA/NHS routes (requirements UNVERIFIED) | Conditional statutory: applies only if that route is engaged | Only if capacity-affected adults or NHS routes are involved. Both are currently intended to be avoided (RECR:44; R06 interim rule) |
 | (d) Using an opinion as **evidence** for the RAS "scientific method" criterion | Supporting evidence | Guidance-based (ICO criteria) | Only if RAS is relied on (R01) |
 
-4. **Nature.** **Founder safeguard**, with **conditional statutory** triggers.
-5. **Stage.** The decision (a) blocks **INV**. Any approval (b) blocks only the stage it is designated for.
+4. **Nature.** **[C2]** Seeking an opinion is a **founder safeguard**, not a universal statutory requirement. Statutory approval arises only if a specific route in (c) is engaged.
+5. **Stage.** The decision (a) blocks **INV** as a **project gate chosen by the founder, not by law**. Any opinion obtained under (b) blocks only the stage the founder designates. Statutory approval under (c) blocks only the activity that engages that route.
 6. **Closing evidence.** A dated founder decision stating whether an opinion will be sought, from whom, and which stages it must precede. Confirmation that no NHS route and no capacity-affected participants are involved.
 7. **Unresolved.** HRA requirements (the HRA site could not be accessed from this environment); whether an opinion is needed to support RAS (OPEN).
 8. **Advice.** **Limited**: only on whether any statutory or HRA trigger applies.
@@ -252,13 +270,13 @@ Each finding has the same eight elements: (1) issue; (2) source; (3) ChatGPT's d
 |---|---|---|
 | What it is | A short, dated document asking whether the processing is likely high risk, and giving reasons | The full assessment under Art. 35(7) |
 | Basis | **Guidance** ("document your reasons") | **Statutory** if the screening concludes "likely high risk" (Art. 35(1)); otherwise a **founder safeguard** |
-| When | Before **PD** | "Prior to the processing", so before **PD** if required |
+| When | Before **PD**. **[C3]** The guidance sets no timing of its own; the timing follows from Art. 35(1): if a DPIA is required it must come "prior to the processing", so whether one is required has to be decided first (INFERENCE) | "Prior to the processing", so before **PD**, **if** required |
 
-   - The screening may well conclude that a DPIA is required (INFERENCE):
+   - **[C3]** Processing health data does **not**, by itself, make a full DPIA mandatory. The legal test is whether the processing is "likely to result in a high risk" (Art. 35(1)). ICO guidance treats a combination of factors as usually indicating that test is met, and says this "is not a strict rule". On that guidance, the screening could conclude either way (INFERENCE):
      - "Sensitive data or data of a highly personal nature" is present (health data).
      - A second ICO factor is arguable. The ICO describes vulnerability as arising where "circumstances may restrict their ability to freely consent or object… or to understand". Communication barriers *may* engage this. Being Deaf or having hearing loss does **not**, by itself, make someone vulnerable.
      - If automatic transcription or captioning is used (PROT:223), "innovative technology" may also be arguable.
-   - So the statutory status of a full DPIA is **genuinely open**, not merely optional.
+   - So the statutory status of a full DPIA is **genuinely open**: neither automatically mandatory nor merely optional. It depends on the high-risk judgement, which needs specialist input.
 4. **Nature.** **Guidance-based** (screening). **Conditional statutory** (full DPIA).
 5. **Stage.** **PD.**
 6. **Closing evidence.** A dated screening record with reasons. If the screening concludes high risk, or the founder adopts it anyway, a DPIA under Art. 35(7).
@@ -303,7 +321,7 @@ Each finding has the same eight elements: (1) issue; (2) source; (3) ChatGPT's d
 
 | Party | Likely role (INFERENCE; requires legal verification) | Pre-test relevance |
 |---|---|---|
-| BSL interpreter engaged and paid by MONIQ for a session | Probably a processor: interprets on MONIQ's behalf. Registered interpreters follow their own professional code, which **may** support an argument that they determine some means; whether that is enough for an independent controller role is OPEN | **Yes** if any pre-test participant uses BSL (PROT:63) |
+| BSL interpreter engaged and paid by MONIQ for a session | Probably a processor: interprets on MONIQ's behalf. **[C1]** Registered interpreters follow their own professional code, which governs **how** they work. On the Art. 4(7) test (purposes **and** means), a professional code alone is unlikely to make the interpreter a controller of the session data; an independent-controller role would require the interpreter to determine its own purposes, for example keeping records for its own professional or regulatory reasons (INFERENCE). OPEN; ADVICE | **Yes** if any pre-test participant uses BSL (PROT:63) |
 | Interpreting agency supplying the interpreter | Probably a processor; the interpreter is then its staff or a sub-processor (Art. 28(2), (4) not re-read) | As above |
 | BSL translator (materials) | Translating MONIQ's own materials involves **no participant data**, so no processor role | Yes, but not a data-protection matter |
 | BSL translator (participant video) | Processor (LEGAL:53) | Only if BSL responses are recorded |
@@ -416,9 +434,13 @@ O-B (PROT:55) contains no banned word.
 
 - **No ChatGPT disposition was supplied.** This section gives only this audit's view.
 - **Source.** LEGAL:17 (L5), LEGAL:34 (R10, "To prepare").
-- **LAW.** Art. 30(5): the exemption for organisations with fewer than 250 employees does not apply where "the processing includes special categories of data".
-- **Nature.** **Statutory**, provided health data is processed (LEGAL:13; INFERENCE, high confidence).
-- **Stage.** INFERENCE: **PD**. Art. 30(1) requires a record to be "maintained"; it states no start date, so "before first processing" is a prudent reading, not a quoted rule.
+- **LAW.** Art. 30(1): "Each controller… shall maintain a record of processing activities". Art. 30(5): that obligation does "not apply to an enterprise or an organisation employing fewer than 250 persons **unless** the processing it carries out is likely to result in a risk to the rights and freedoms of data subjects, the processing is not occasional, or the processing includes special categories of data".
+- **[C4] Conditional analysis.** If MONIQ's controller employs fewer than 250 people, the exemption is **lost only if at least one of those three conditions is established**:
+  - **Special categories:** applies if the data includes data concerning health. That is likely for hearing status, devices and health-care experiences (LEGAL:13), but it is **not yet established**; it is §6 Q2 and needs advice.
+  - **Not occasional:** arguable for a recruitment-and-interview programme over several months (INFERENCE).
+  - **Likely to result in a risk:** arguable, and linked to the R08 screening (INFERENCE).
+- **Nature.** **Conditional statutory.** The record is a legal requirement once any Art. 30(5) condition is established. Until then, keeping one is a prudent **founder safeguard**. The earlier wording ("Statutory, provided health data is processed") overstated certainty.
+- **Stage.** INFERENCE: **PD**. Art. 30(1) requires a record to be "maintained"; it states no start date, so "before first processing" is a **prudent timing recommendation, not a statutory rule**.
 - **Advice.** **No** for preparing it. A template from the regulator would suffice (not checked).
 - **Recommendation (INFERENCE).** It should appear in any pre-test checklist. Its absence from the set ChatGPT classified should be confirmed with the founder as either deliberate or an omission.
 
@@ -457,8 +479,8 @@ O-B (PROT:55) contains no banned word.
 | R04 | Statutory | Write | **Blocks** | — | Helpful |
 | R05 | Statutory, scope conditional | Design | **Blocks** | — | Yes |
 | R06 | Conditional statutory / advice | Eligibility text | **Blocks** if consent is used at screening | Blocks | Yes |
-| R07 | Founder safeguard (+ conditional triggers) | **Decision blocks** | — | Opinion if designated | Limited |
-| R08 | Guidance (screening) + conditional statutory (DPIA) | — | **Blocks** | — | Yes |
+| R07 | Founder safeguard (+ conditional statutory approval if a route is engaged) | **Decision blocks** (project gate, not law) [C2] | — | Opinion if designated | Limited |
+| R08 | Guidance (screening) + conditional statutory (DPIA, only if likely high risk) [C3] | — | **Blocks** | — | Yes |
 | R09 | Guidance + conditional statutory + ethics | — | **Blocks** if a screening consent is used | Blocks | Yes, if consent |
 | R10 | Conditional statutory | — | **Blocks** if tools are used | Blocks | Yes |
 | R12 | Founder fact + ethics | **Blocks** | — | — | No |
@@ -466,7 +488,7 @@ O-B (PROT:55) contains no banned word.
 | R14 | Operational | If named | — | **Blocks** | No |
 | R21 | Methodological | — | — | **Blocks** | No |
 | R22 | Founder decision + methodological | Affects wording | — | **Blocks** | No |
-| NI-2 | Statutory | — | **Blocks** (prudent reading) | — | No |
+| NI-2 | Conditional statutory (Art. 30(5)) [C4] | — | **Blocks** (prudent timing, not a statutory rule) | — | No |
 
 ---
 
@@ -486,7 +508,7 @@ None of these is settled by this document.
 
 ## 7. Limits of this audit
 
-- **Legal text.** Read on 2026-12-06: UK GDPR Arts 4, 5, 7, 9, 13, 14, 28, 30 and 35, and MCA 2005 s. 30. Arts 26, 29, 32 and Art. 28(2) and (4) were **not** read. The MCA (NI) 2016 s. 134, the HRA site and PECR were **not** read or could not be accessed.
+- **Legal text.** Read on 2026-12-06: UK GDPR Arts 4, 5, 7, 9, 13, 14, 28, 30 and 35, and MCA 2005 s. 30; Art. 26(1) was read during the [C1] correction. Arts 29, 32 and Art. 28(2) and (4) were **not** read. The MCA (NI) 2016 s. 134, the HRA site and PECR were **not** read or could not be accessed.
 - **ICO guidance currency.** ICO DPIA guidance shows an "under review" notice because of the DUAA. Its current form may change.
 - **Out-of-package facts.** R12's underlying facts rely on documents outside the published package (NI-5).
 - **No independence.** No human, legal or methodological expert has reviewed this document.
