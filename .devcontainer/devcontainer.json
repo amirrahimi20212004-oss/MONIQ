@@ -1,5 +1,5 @@
 {
-  "name": "Second Sight (Linux, CPU-only, headless)",
+  "name": "MONIQ (Second Sight codebase; Linux, CPU-only, headless)",
   // The digest-pinned base image, minus its broken Yarn apt source (see
   // Dockerfile), so features that run apt-get during the build succeed.
   "build": { "dockerfile": "Dockerfile" },

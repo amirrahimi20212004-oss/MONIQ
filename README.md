@@ -1,0 +1,63 @@
+# MONIQ
+
+MONIQ is the active project in this repository. Its working definition (not yet accepted by the owner): "an environmental-intelligence system for deaf and hard-of-hearing people. It perceives speech, speakers, sounds and visual surroundings. It works out what matters to the user at that moment. It communicates only that, through accessible visual, haptic and (where appropriate) hearing-device channels, honestly signalling its uncertainty and its limits." (`MONIQ/research/scratchpad/roadmap-archive/MONIQ-STRATEGIC-REASSESSMENT-2.0.md` §1). It is assistive, not a certified safety device.
+
+**Second Sight** is MONIQ's predecessor: a cautious macOS object-awareness prototype. Its code, studies and history are kept here unchanged. See [Second Sight (predecessor)](#second-sight-predecessor) below.
+
+## Where MONIQ stands
+
+| | |
+|---|---|
+| Roadmap of record | Strategic Reassessment 2.0 §10: Phase 0 audit → 1 problem validation → 2 value validation → 3 Conversation prototype → 4 technical validation → 5 independent user evaluation; later S, V, H, C+ |
+| Current position | **Phase 0, not exited.** No engineering phase is active. Every research gate is closed |
+| Rule | No phase automatically authorises the next. Each transition needs a written owner decision |
+| Restrictions in force | No participant recruitment, interviews, participant testing, deployment or external research |
+
+Details and evidence: `MONIQ/governance/MONIQ-REPOSITORY-TAKEOVER-RECORD.md`.
+
+## Repository layout
+
+| Path | Contents | Owner project |
+|---|---|---|
+| `MONIQ/governance/` | Owner decisions and the repository takeover record | MONIQ |
+| `MONIQ/migration/` | Component map (Second Sight → MONIQ), readiness checklist, migration log | MONIQ |
+| `MONIQ/research/phase-0/` | Phase 0 research documents | MONIQ |
+| `MONIQ/research/scratchpad/` | Working documents (not approved), including `roadmap-archive/` | MONIQ |
+| `second_sight.py`, `second_sight_v03.py` | Predecessor live runtime | Second Sight |
+| `second_sight_core/` | Track records, memory, events, motion, speech | Second Sight (MONIQ Core candidate) |
+| `second_sight_diag/` | Recorder, trace, probe | Second Sight |
+| `second_sight_lab/` | Evaluation lab: manifests, sealed splits, statistics, experiments | Second Sight (MONIQ Eval candidate) |
+| `tests/`, `test_second_sight_v03.py` | Test suite | Second Sight |
+| `tools/`, `benchmarks/`, `experiments/` | Lab tools and configuration | Second Sight |
+| `docs/` | Second Sight study records; `docs/second-sight/` holds the V0.3 user guide | Second Sight |
+
+MONIQ code will live in `moniq_*` packages (`moniq_core`, `moniq_conversation`, `moniq_vision`, `moniq_hearing`, `moniq_eval`; 2.0 §3.1) once a roadmap phase authorises building them. None exists yet, on purpose. Second Sight components that MONIQ adopts will move into those packages, with their history, at that point. `MONIQ/migration/SECOND-SIGHT-COMPONENT-MAP.md` lists which components are candidates.
+
+## Development environment
+
+The pinned environment is shared by all code in this repository.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt -r requirements-lab.txt pytest
+python -m pytest -q
+```
+
+A Linux CPU-only dev container is in `.devcontainer/` (see `docs/linux-codespaces.md`). Four tests skip without local model weights, COCO data or cache runs, which the repository does not contain.
+
+## Second Sight (predecessor)
+
+Second Sight V0.3 is a macOS object-awareness prototype (camera, YOLO11n, ByteTrack, spoken cues). **It is not a navigation or safety device.** Its user guide, unchanged, is `docs/second-sight/README-SECOND-SIGHT-V0.3.md`. Run it from the repository root:
+
+```bash
+python second_sight.py
+```
+
+Research lines that are not on this branch stay on their own branches, unmerged:
+
+| Branch | Contents |
+|---|---|
+| `ss-perception-002` (= `claude/serene-babbage-fzcllc`) | Pre-registered perception studies SS-PERCEPTION-001/002 |
+| `claude/fervent-einstein-2r9vy7` | SS-LEARNING-001 active-learning engine |
+| `ivp-spatial-002-docs` | SS-SPATIAL-001/002 spatial world model and its verification |
