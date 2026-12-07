@@ -29,6 +29,7 @@ A document moves into a formal documentation area (for example `MONIQ/research/p
 | `audits/` | Audits, reviews, challenges and reconciliations of published documents |
 | `decisions/` | Working decision registers and records of founder decisions |
 | `future-work/` | Research plans, proposals and drafts for later stages |
+| `roadmap-archive/` | Byte-identical copies of the 2026-12-03 to 2026-12-06 roadmap and Phase 0 planning documents that had existed only in temporary storage (see its README) |
 | Top level | Documents published before this structure existed, and this README |
 
 ## Required header for every document
