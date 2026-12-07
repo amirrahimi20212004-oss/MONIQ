@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import stat
 import tempfile
 import unittest
 from pathlib import Path
@@ -28,7 +29,9 @@ class ManifestTests(unittest.TestCase):
                 run.write_text("metrics.json", "again")
             run.finalise({"authoritative": True})
             self.assertEqual(1, mf.verify_run(run.path)["verified_files"])
-            self.assertFalse(os.access(run.path / "metrics.json", os.W_OK))
+            # Check the mode bits, not os.access: root may write a read-only file.
+            mode = (run.path / "metrics.json").stat().st_mode
+            self.assertEqual(0, mode & (stat.S_IWUSR | stat.S_IWGRP | stat.S_IWOTH))
             with self.assertRaises(ManifestError):
                 run.write_text("late.txt", "no")
 
