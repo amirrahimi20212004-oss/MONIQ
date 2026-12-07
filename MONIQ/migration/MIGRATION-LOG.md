@@ -26,12 +26,34 @@
 
 ## 2. Commits on `moniq/migration`
 
-1. Archive the local-only roadmap and Phase 0 planning documents (`MONIQ/research/scratchpad/roadmap-archive/`).
-2. Governance record, component map and this log (`MONIQ/governance/`, `MONIQ/migration/`).
-3. Repository identity: MONIQ `README.md`; the Second Sight README moved to `docs/second-sight/` with history; dev-container display name.
-4. Test robustness: the manifest read-only check uses the file mode.
-5. Retire the three unreferenced legacy backup scripts.
+| Commit | Change |
+|---|---|
+| `0f1d81d` | Archive the 11 local-only roadmap and Phase 0 planning documents (`MONIQ/research/scratchpad/roadmap-archive/`), byte-identical, with SHA-256 provenance |
+| `6535856` | Governance record, component map and this log (`MONIQ/governance/`, `MONIQ/migration/`) |
+| `4437218` | Pure rename: `README.md` → `docs/second-sight/README-SECOND-SIGHT-V0.3.md` (history follows) |
+| `12bfe01` | New MONIQ `README.md`; dev-container display name |
+| `21a3fe7` | `tests/test_lab_infra.py`: read-only check by mode bits (checklist C3) |
+| `3b2aec9` | Retire three unreferenced legacy backup scripts (restorable from `6e68f36`) |
+| this commit | Verification results below |
 
-## 3. Verification
+## 3. Verification (2026-12-07)
 
-Recorded in §4 after the final test run.
+Run on a fresh clone of `moniq/migration` @ `3b2aec9`, Python 3.13.18, pinned `requirements.txt` + `requirements-lab.txt` + pytest, as root.
+
+| Check | Result |
+|---|---|
+| Full suite (`python -m pytest -q`) | **368 passed, 0 failed**, 4 skipped, 4 xfailed, 6018 subtests passed (11.25 s). `main` baseline: 367 passed, 1 failed (the root-only manifest check) |
+| Skips (unchanged from `main`) | `test_diagnostics.py:188` and `test_lab_cache.py:65` need local `yolo11n.pt` and `camera1.jpg`; `test_lab_coco.py:72` needs COCO annotations and model; `test_lab_scientific.py:100` needs local Phase 0 cache-check runs. **Not run; not counted as passes** |
+| Runtime compiles | `python -m py_compile second_sight.py second_sight_v03.py`: OK |
+| C3 diagnosis | With `CAP_DAC_OVERRIDE` and `CAP_DAC_READ_SEARCH` dropped (`setpriv`), the **unchanged** `main` test also passes (16/16), confirming a root-capability artefact, not a code defect. The adapted test passes both ways and fails when `RunDirectory` skips its `chmod` (mutation killed) |
+| Archive integrity | `sha256sum -c` against the archive README: 11/11 OK |
+| Scope | Against `main` @ `6e68f36`, the only changed or removed `main` files are `README.md` (renamed), `.devcontainer/devcontainer.json` (one line), `tests/test_lab_infra.py` and the three retired backups. Every other `main` file is byte-identical |
+| Not verified | The live macOS runtime (camera, `say`, `afplay`): no macOS or camera in this environment. Not affected by this migration: no runtime file changed |
+
+## 4. Remaining migration actions (owner)
+
+1. Review `moniq/migration` and decide whether to merge it into `main`.
+2. After merge, decide whether to rename the GitHub repository (for example to `MONIQ`) and set its description and topics. GitHub redirects the old name, but local clones and the dev-container docs should be updated.
+3. Decide on the two untracked documents held back by explicit instruction (`docs/IVP-001-PHASE-1-REPORT.md`; the Phase 0.9 consolidated reconciliation register). They exist only in temporary storage.
+4. Commission the independent reviews that the spatial and learning branches require before any MONIQ use.
+5. Take the outstanding Phase 0 decisions (2.0 §12) before any phase transition.
