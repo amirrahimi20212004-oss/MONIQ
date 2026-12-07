@@ -40,9 +40,12 @@ The pinned environment is shared by all code in this repository.
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt -r requirements-lab.txt pytest
-python -m pytest -q
+pip install -r requirements.txt
+pip install --require-hashes --no-deps -r requirements-lab.txt
+python -m unittest discover
 ```
+
+These are the steps `.devcontainer/post-create.sh` runs. `requirements-lab.txt` is hash-pinned, so it must be installed on its own. On Linux without a GPU, add `--extra-index-url https://download.pytorch.org/whl/cpu` to the first install, as the dev container does, to get the smaller CPU-only PyTorch build.
 
 A Linux CPU-only dev container is in `.devcontainer/` (see `docs/linux-codespaces.md`). Four tests skip without local model weights, COCO data or cache runs, which the repository does not contain.
 

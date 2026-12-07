@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Date | 2026-12-07 |
-| Status | Migration branch prepared and verified; **not merged**. Finalisation (merge, default branch, repository name) is a separate owner action |
+| Status | Migration branch verified. On 2026-12-07 the owner authorised a fast-forward merge into `main` and renaming the repository to `MONIQ`, keeping `main` as the default branch. This file does not record whether the merge happened; check with `git merge-base --is-ancestor <commit> origin/main` |
 | Branch | `moniq/migration` from `2131a92` |
 
 ## 1. Readiness checklist
