@@ -45,7 +45,7 @@ pip install --require-hashes --no-deps -r requirements-lab.txt
 python -m unittest discover
 ```
 
-These are the steps `.devcontainer/post-create.sh` runs. `requirements-lab.txt` is hash-pinned, so it must be installed on its own. On Linux without a GPU, add `--extra-index-url https://download.pytorch.org/whl/cpu` to the first install, as the dev container does, to get the smaller CPU-only PyTorch build.
+These are the steps `.devcontainer/post-create.sh` runs. Run them in a Git clone, not an exported copy: two lab tests record the current commit and fail without a `.git` directory. `requirements-lab.txt` is hash-pinned, so it must be installed on its own. On Linux without a GPU, add `--extra-index-url https://download.pytorch.org/whl/cpu` to the first install, as the dev container does, to get the smaller CPU-only PyTorch build.
 
 A Linux CPU-only dev container is in `.devcontainer/` (see `docs/linux-codespaces.md`). Four tests skip without local model weights, COCO data or cache runs, which the repository does not contain.
 
