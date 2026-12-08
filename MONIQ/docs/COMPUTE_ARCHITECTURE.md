@@ -90,7 +90,7 @@ This placement makes loss of the nearby computer a visible context degradation, 
 
 | Gate | Evidence required | Result today |
 |---|---|---|
-| G-1: phone identified | Record model, iOS version, free storage and battery condition in HARDWARE_SPECIFICATION.md §1.4 | **Partial.** Primary candidate is iPhone 15 Pro Max with iOS 26.7.3 and 512 GB total capacity. Available storage and battery condition are pending. |
+| G-1: phone identified | Record model, iOS version, free storage and battery condition in HARDWARE_SPECIFICATION.md §1.4 | **Met (inventory).** iPhone 15 Pro Max, iOS 26.7.3, 512 GB total capacity, 92.19 GB available and 80% battery maximum capacity as of 2026-12-08. Runtime will be measured under G-6. |
 | G-2: native runtime path | A minimal local ASR or equivalent model runs with no network dependency using the candidate OS runtime | **Not run** |
 | G-3: sustained core feasibility | 30-minute core-path run with memory, thermal state, latency and crash/restart log | **Not run** |
 | G-4: audio-input compatibility | Selected receiver or link enumerates and delivers stable audio to the actual phone; permissions and background behaviour checked | **Partial.** Owner reports the brief tap-recording check worked before, during and after screen lock on the iPhone 15 Pro Max. Longer capture and audio routing, permissions and background behaviour in the MONIQ app still need verification. |
@@ -179,7 +179,7 @@ The framework has no “assumed pass” rows. It neither changes SR-PRIV-01 nor 
 
 | Item | Why it matters | Required next evidence |
 |---|---|---|
-| Sustained audio input and phone readiness | The owner reports the wireless mic with a plug-in USB-C receiver passed a brief screen-lock recording check on the iPhone 15 Pro Max. This matches transport category A. | Record the mic model if identifiable, available storage and battery condition. For G-4, verify sustained capture and background behaviour in the intended setup. |
+| Sustained audio input and phone readiness | The owner reports the wireless mic with a plug-in USB-C receiver passed a brief screen-lock recording check on the iPhone 15 Pro Max. This matches transport category A. | Record the mic model if identifiable. For G-4, verify sustained capture and background behaviour in the intended setup. |
 | Phone ASR/diarisation ability | Framework support is not a measured end-to-end capability | Stage 2 benchmark on the actual phone after AP-D model shortlist is approved |
 | Audio-link latency and resilience | Vendor battery/runtime data does not prove MONIQ latency, packet loss or reconnection | Stage 3 60-minute soak and timestamped end-to-end test |
 | Dedicated-host battery/thermal feasibility | Published supply / module ratings are not worn runtime | Instrumented power and thermal trace only if a dedicated-host proposal is approved |

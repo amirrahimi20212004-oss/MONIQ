@@ -1,5 +1,11 @@
 # MONIQ V1 — Development log
 
+## 2026-12-08 — Session 11 — Primary phone inventory completed
+
+The owner reports 92.19 GB free out of 512 GB and 80% battery maximum capacity on the iPhone 15 Pro Max. G-1 is met as an inventory check. G-6 still requires workload and runtime measurements. AP-C and CP-3 remain open pending portable-host feasibility evidence.
+
+---
+
 ## 2026-12-08 — Session 10 — Initial audio-input check
 
 The owner reported that the brief tap-recording check worked on the iPhone 15 Pro Max with the wireless mic and USB-C receiver, including across screen lock and unlock. The precise duration and app used were not reported. G-4 remains partial pending a longer capture and checks in the MONIQ app. AP-C and CP-3 retain their status.
