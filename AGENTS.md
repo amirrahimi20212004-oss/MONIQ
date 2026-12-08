@@ -1,6 +1,6 @@
 # Instructions for AI coding agents (Claude Code and Codex)
 
-This repository is worked on by **two AI agents in turn**: Claude Code and OpenAI Codex. Only one works at a time. When one stops (usage limit, end of session), the other takes over from the repository alone. Neither remembers the other's session. **Everything the next agent needs must be in Git.**
+This repository is worked on by **two AI agents in turn**: Claude Code and OpenAI Codex. Only one works at a time (owner decision, 2026-12-08: "keep it one at a time for now"; working in parallel may be revisited at the start of Stage 2, 18 Dec, and needs the owner's say-so). When one stops (usage limit, end of session), the other takes over from the repository alone. Neither remembers the other's session. **Everything the next agent needs must be in Git.**
 
 Owner: the repository owner (human). "Owner" in any document means them, never an agent. In task tables, an owner column saying "Claude" means "an AI agent": either agent may do the task.
 
