@@ -1,5 +1,15 @@
 # MONIQ V1 — Development log
 
+## 2026-12-08 — Session 12 — AP-D model shortlist and benchmark plan
+
+The owner authorised AP-D. The software specification now compares local candidates for voice activity, captions, anonymous speaker labels, environmental events, keyword cues and optional context. It records publisher artifact sizes, runtime choices to test and unresolved checkpoint or export terms. The testing protocol defines comparable runs on the M2 MacBook and iPhone 15 Pro Max, including USB-C receiver checks, mixed-workload measurements, offline operation and a selection rule. The owned wireless mic remains the first test candidate.
+
+**Verification:** all 30 requirements traced with zero undefined references. All 20 targeted unit tests passed using the existing tools, tests and documents retrieved from the branch. Candidate tables and requirement references also passed consistency checks. Device and model benchmarks have yet to run. £0 spent.
+
+**Status:** AP-D evidence is ready for owner review. AP-E remains at its prior gate. Actual host feasibility and final model selection depend on later runs.
+
+---
+
 ## 2026-12-08 — Session 11 — Primary phone inventory completed
 
 The owner reports 92.19 GB free out of 512 GB and 80% battery maximum capacity on the iPhone 15 Pro Max. G-1 is met as an inventory check. G-6 still requires workload and runtime measurements. AP-C and CP-3 remain open pending portable-host feasibility evidence.
