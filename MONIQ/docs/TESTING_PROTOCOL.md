@@ -83,3 +83,23 @@ Apply the owner-approved gates in [system requirements §10](SYSTEM_REQUIREMENTS
 | Documentary and governed checks (SR-ARCH-02, SR-PRIV-03, SR-SAFE-01/02, SR-HW-03/06) | Review the route to head-worn output and its dated costs. Inspect data permissions and retention records and review product claims and each alert class's false-positive and missed-event failure modes. Bench-check haptic outputs and enclosure properties. Reserve wearer and perception evidence for methods permitted under D-02 and standing restrictions. |
 
 A clean MacBook mic playback is setup evidence. It does not supply an AP-E accuracy, timing, memory, reliability or battery result.
+
+## 6. AP-F initial harness
+
+Run from the repository root with Python 3.11 or later on macOS or Linux. Replay is local and generates PCM in memory.
+
+~~~sh
+python3 tools/moniq_benchmark.py --scene noisy --seconds 1800
+python3 tools/moniq_benchmark.py --scene quiet --seconds 2 --paced
+python3 -m unittest tests.test_moniq_benchmark
+~~~
+
+The accelerated command processes 30 minutes of repeated synthetic input as fast as possible. The paced command releases each frame at the end of its nominal capture interval and reports input scheduling lateness separately from frame compute time. Both report aggregate activity counts, CPU time, process peak RSS and a SHA-256 fingerprint of the PCM frames and labels. The quiet and noisy names identify generated fixtures, distinct from the approved acoustic conditions. They exercise the measurement path before running any model. A timed reliability run requires the actual workload for the full elapsed duration.
+
+Score a local JSON export from a caption model using `python3 tools/moniq_benchmark.py --asr-results path/to/results.json`. Example layout with synthetic tokens:
+
+~~~json
+{"schema_version":1,"utterances":[{"id":"fixture-1","condition":"TC-Q","reference":["a","bell"],"hypothesis":["a","shell"]}]}
+~~~
+
+Provide each utterance exactly once against the frozen fixture manifest. Normalize reference and hypothesis using the same versioned routine from §3 before export. Use an empty hypothesis for missed utterances and empty references for annotated silence so false inserts count. The CLI reports corpus-weighted WER and operation counts by condition plus the input file hash. Keep the input outside Git. Check set coverage and run provenance against §4.3 before using a score for acceptance.

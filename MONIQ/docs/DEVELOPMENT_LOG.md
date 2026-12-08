@@ -1,5 +1,22 @@
 # MONIQ V1 — Development log
 
+## 2026-12-08 — Session 15 — AP-F started early
+
+The owner authorised work ahead of the scheduled Stage 2 start. Added the standard-library benchmark CLI and unit tests. Generated PCM validates frame activity scoring, pacing, timing and process measurements. The ASR scorer accumulates substitutions, deletions and insertions by condition for normalized tokens, without emitting transcript text.
+
+**MacBook evidence.** M2 MacBook Air, 8 GB RAM, Darwin 24.0.0 arm64, Python 3.13.5. Both runs used fixture version 1 and default RMS threshold 200. Tool SHA-256: `57a174d8a0403125a255d84b7e137031ea735131bfa1b62c54bddd0b154a5820`. Starting branch revision: `7954e0369447748f16a6a5e206f4c736e62f2759`.
+
+| Command | PCM and labels SHA-256 | Observed |
+|---|---|---|
+| `python3 tools/moniq_benchmark.py --scene noisy --seconds 1800` | `ec7d0428a5c37d9c2bc8fa6b1e7a7103b9259a4540ad85e2c133443fa716e220` | 90,000 generated frames processed in 1.03 s elapsed, 1.03 s CPU, 20.2 MiB peak process RSS. Activity F1 0.714, 14,400 false positives and 14,400 misses on repeated cues. |
+| `python3 tools/moniq_benchmark.py --scene quiet --seconds 2 --paced` | `f224cc7a1987484b03f9a92e3790830db08e8ea64ae876aedfbb8a942ea8b2f2` | All 100 frame labels matched. P95 frame compute 0.157 ms and input scheduling lateness 4.84 ms. |
+
+The first quiet-fixture test failed because its activity frames were below the default threshold. Fixed the fixture and retained the deliberate noisy-case errors. Re-ran the targeted suite: 28 passed. Traceability: 35/35, zero unknown references. The replay used synthetic tones and included no model, microphone, caption display or haptics. The 30 minutes is simulated input duration. AP-E verified results remain blank.
+
+**Next evidence.** About 14 GB free on the MacBook in this run (rounded decimal filesystem report). S0-11 remains open against the existing approximate 15 GB minimum for Stage 2 model setup. Use the approved disk plan before installing model runtimes and pin permitted speech fixtures before live model comparison. AP-F remains in progress. The official stage dates and M1 status are unchanged. £0 spent.
+
+---
+
 ## 2026-12-08 — Session 14 — AP-E criteria approved
 
 The owner approved the v0.2 requirements and benchmark gates. The approval is recorded in the requirements, test protocol, technical architecture, project plan and milestone register. The 35 requirement rows and all gate values are unchanged from the reviewed draft. Result cells remain blank pending evidence.
