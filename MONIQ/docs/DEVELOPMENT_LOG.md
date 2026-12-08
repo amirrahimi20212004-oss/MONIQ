@@ -1,5 +1,15 @@
 # MONIQ V1 — Development log
 
+## 2026-12-08 — Session 19 — Agent handoff protocol (Claude)
+
+The owner said Claude and Codex both work on code and benchmarks, one at a time: when Claude's usage limit runs out, Codex takes over, and the reverse. Neither agent sees the other's session, so the repository must carry the full state.
+
+Added `AGENTS.md` (shared rules: session start and end, commit and push often, agent labels, no force-push, checks, owner rules). Codex reads this file automatically. Added `CLAUDE.md`, which imports `AGENTS.md` so Claude Code loads the same rules. Added `MONIQ/docs/HANDOFF.md`, the current-state file each agent rewrites before stopping.
+
+**Verification:** `python3 -m unittest discover -s tests -p "test_moniq_*.py" -t .` OK, 2 skipped (container). `tools/moniq_trace_check.py` exit 0. Not yet verified: that Codex picks up `AGENTS.md` in its own session. The first Codex session should confirm this in its log entry.
+
+---
+
 ## 2026-12-08 — Session 18 — Schedule check (Claude)
 
 The owner asked to make sure the project is on schedule. The remote branch held 13 commits (14:22–16:45 UTC) that this session did not have: AP-C partial, AP-D and AP-E approved, AP-F started, inventory and microphone checks. A local, unpushed schedule plan written before seeing them was out of date and was **discarded**, kept only on the local branch `backup/session5-schedule-plan`.
