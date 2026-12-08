@@ -1,5 +1,13 @@
 # MONIQ V1 — Development log
 
+## 2026-12-08 — Session 17 — Matched Whisper comparison
+
+Whisper tiny.en and Zipformer INT8 decoded identical generated PCM on the M2 MacBook. Both Whisper repeats made zero errors across 48 words. Zipformer repeated its eight edits. Whisper ran whole clips, and Zipformer used streaming frame replay. The [comparison record](../../experiments/moniq/2026-12-08-whisper-comparison/README.md) separates timings by scope and records both configurations and fingerprints.
+
+**Verification:** 32 targeted unit tests passed, with all 35 requirements traceable. The iPhoneOS SDK and device deployment tool are unavailable in the selected Mac toolchain. The iPhone caption test still needs a compatible full Xcode installation and a signed local pilot. AP-F remains open. £0 spent.
+
+---
+
 ## 2026-12-08 — Session 16 — First speech model ran on the MacBook
 
 Storage was rechecked after the owner freed space. The workload drive showed about 23 GB available at entry and 22 GB after staging the pilot, above the approximate 15 GB minimum. The staged runtime stays in a separate local environment. Only the shortlisted Zipformer INT8 files were extracted for inference.

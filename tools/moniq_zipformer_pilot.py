@@ -34,6 +34,23 @@ def sha256_file(path):
         return hashlib.file_digest(file, "sha256").hexdigest()
 
 
+def make_fixture(folder, number, phrase):
+    name = f"synthetic-{number:02d}"
+    aiff = Path(folder) / f"{name}.aiff"
+    wav = Path(folder) / f"{name}.wav"
+    subprocess.run(["say", "-v", "Samantha", "-r", "175", "-o", str(aiff), phrase], check=True)
+    subprocess.run(["afconvert", "-f", "WAVE", "-d", "LEI16@16000", "-c", "1",
+                    str(aiff), str(wav)], check=True)
+    with wave.open(str(wav), "rb") as reader:
+        if (reader.getnchannels(), reader.getsampwidth(), reader.getframerate()) != (1, 2, 16000):
+            raise ValueError("expected 16 kHz mono signed 16-bit WAV")
+        sample_count = reader.getnframes()
+        pcm = reader.readframes(sample_count)
+    metadata = {"id": name, "pcm_sha256": hashlib.sha256(pcm).hexdigest(),
+                "frames": sample_count}
+    return wav, pcm, metadata
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model_dir", type=Path)
@@ -57,21 +74,10 @@ def main():
     total_input = total_decode = 0.0
     with tempfile.TemporaryDirectory(prefix="moniq-zipformer-") as folder:
         for number, phrase in enumerate(PHRASES, start=1):
-            name = f"synthetic-{number:02d}"
-            aiff = Path(folder) / f"{name}.aiff"
-            wav = Path(folder) / f"{name}.wav"
-            subprocess.run(["say", "-v", "Samantha", "-r", "175", "-o", str(aiff), phrase], check=True)
-            subprocess.run(["afconvert", "-f", "WAVE", "-d", "LEI16@16000", "-c", "1",
-                            str(aiff), str(wav)], check=True)
-            with wave.open(str(wav), "rb") as reader:
-                if (reader.getnchannels(), reader.getsampwidth(), reader.getframerate()) != (1, 2, 16000):
-                    raise ValueError("expected 16 kHz mono signed 16-bit WAV")
-                sample_count = reader.getnframes()
-                pcm = reader.readframes(sample_count)
+            _, pcm, metadata = make_fixture(folder, number, phrase)
             samples = [sample / 32768 for (sample,) in struct.iter_unpack("<h", pcm)]
-            fixtures.append({"id": name, "pcm_sha256": hashlib.sha256(pcm).hexdigest(),
-                             "frames": sample_count})
-            total_input += sample_count / 16000
+            fixtures.append(metadata)
+            total_input += metadata["frames"] / 16000
             start = time.perf_counter()
             stream = recognizer.create_stream()
             for offset in range(0, len(samples), 320):
@@ -84,7 +90,7 @@ def main():
                 recognizer.decode_stream(stream)
             hypothesis = recognizer.get_result(stream)
             total_decode += time.perf_counter() - start
-            records.append({"id": name, "condition": "TC-Q",
+            records.append({"id": metadata["id"], "condition": "TC-Q",
                             "reference": tokens(phrase), "hypothesis": tokens(hypothesis)})
     scores = score_asr({"schema_version": 1, "utterances": records})["conditions"]["TC-Q"]
     print(json.dumps({
