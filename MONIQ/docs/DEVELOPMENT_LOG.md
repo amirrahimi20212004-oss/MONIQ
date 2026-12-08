@@ -1,5 +1,15 @@
 # MONIQ V1 — Development log
 
+## 2026-12-08 — Session 16 — First speech model ran on the MacBook
+
+Storage was rechecked after the owner freed space. The workload drive showed about 23 GB available at entry and 22 GB after staging the pilot, above the approximate 15 GB minimum. The staged runtime stays in a separate local environment. Only the shortlisted Zipformer INT8 files were extracted for inference.
+
+The first model run decoded 6 generated utterances on the M2 MacBook Air. Both runs scored 8 edits over 48 reference words (16.7% WER). The first run decoded about 12.8 seconds of input in 0.46 seconds after load. See the [pilot record](../../experiments/moniq/2026-12-08-zipformer-pilot/README.md) for timing, input and model fingerprints and scope. This is a clean synthetic pilot, with AP-E results awaiting the declared held-out tests.
+
+**Verification:** 30 targeted tests passed. All 35 requirements remain traceable. No participant recordings were used. AP-F is in progress. £0 spent.
+
+---
+
 ## 2026-12-08 — Session 15 — AP-F started early
 
 The owner authorised work ahead of the scheduled Stage 2 start. Added the standard-library benchmark CLI and unit tests. Generated PCM validates frame activity scoring, pacing, timing and process measurements. The ASR scorer accumulates substitutions, deletions and insertions by condition for normalized tokens, without emitting transcript text.
