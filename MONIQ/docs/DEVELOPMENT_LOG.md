@@ -1,5 +1,24 @@
 # MONIQ V1 — Development log
 
+## 2026-12-08 — Session 18 — Schedule check (Claude)
+
+The owner asked to make sure the project is on schedule. The remote branch held 13 commits (14:22–16:45 UTC) that this session did not have: AP-C partial, AP-D and AP-E approved, AP-F started, inventory and microphone checks. A local, unpushed schedule plan written before seeing them was out of date and was **discarded**, kept only on the local branch `backup/session5-schedule-plan`.
+
+**Findings:**
+
+1. Stage 1 documents are ahead of baseline.
+2. Stage 0 still needs owner items due 12-10: workshop inventory, environment check and unit tests run inside the MacBook venv, and decisions D-01, D-04, D-06, D-07, D-08.
+3. **The iOS toolchain is absent, but D-11 chose phone-first.** Its feasibility and disk cost are unknown, so new task S1-01 is due 12-11.
+4. There is no BOM and no workshop electronics are recorded, while the order deadline is 12-18 (CP-2).
+
+The remaining work is sequenced in `MILESTONE_REGISTER.md` §3b.
+
+**Verification:** 32 tests across the six MONIQ test modules: 30 passed, 2 skipped, 0 failed (container). `tools/moniq_trace_check.py` exit 0, 35/35 requirements traced.
+
+**Schedule:** ON TRACK. CP-2 (hardware order) and S1-01 (iOS toolchain) are AT RISK if not started by 12-11.
+
+---
+
 ## 2026-12-08 — Session 17 — Matched Whisper comparison
 
 Whisper tiny.en and Zipformer INT8 decoded identical generated PCM on the M2 MacBook. Both Whisper repeats made zero errors across 48 words. Zipformer repeated its eight edits. Whisper ran whole clips, and Zipformer used streaming frame replay. The [comparison record](../../experiments/moniq/2026-12-08-whisper-comparison/README.md) separates timings by scope and records both configurations and fingerprints.
