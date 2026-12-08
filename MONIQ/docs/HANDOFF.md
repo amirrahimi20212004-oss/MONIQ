@@ -6,8 +6,8 @@
 |---|---|
 | Updated | 2026-12-08 ~21:00 UTC |
 | Written by | Claude (Session 19) |
-| Branch | `claude/brave-galileo-6dguw0` (shared by both agents; one at a time) |
-| Last commit before this handoff | `376f8f2` (schedule check). This file ships in the commit after it |
+| Branch | `claude/brave-galileo-6dguw0` (shared by both agents; one at a time). `main` receives it by pull request at stage exits |
+| Last merge to `main` | 2026-12-08: https://github.com/amirrahimi20212004-oss/MONIQ/pull/1 (merge commit `472a4ca`), owner-requested ("okay merge please"). Working branch fast-forwarded to it |
 | Working tree | Clean after the handoff commit |
 
 ## 1. Where the project is

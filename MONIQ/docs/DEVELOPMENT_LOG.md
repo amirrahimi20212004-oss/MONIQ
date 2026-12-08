@@ -1,5 +1,13 @@
 # MONIQ V1 — Development log
 
+## 2026-12-08 — Session 20 — First merge to main (Claude)
+
+The owner asked to merge the working branch into `main` ("okay merge please"). Pull request https://github.com/amirrahimi20212004-oss/MONIQ/pull/1 was opened and merged (merge commit `472a4ca`, 20 commits, fast-forwardable). Before merging, the MONIQ tests passed (2 skipped) and the traceability check returned exit 0 in the container. The working branch was fast-forwarded to `main`. `AGENTS.md`, `CLAUDE.md` and `HANDOFF.md` are now on the default branch.
+
+Not verified: the full Second Sight suite (container lacks its packages; no Second Sight file changed); second-agent review of Codex-authored documents and code.
+
+---
+
 ## 2026-12-08 — Session 19 — Agent handoff protocol (Claude)
 
 The owner said Claude and Codex both work on code and benchmarks, one at a time: when Claude's usage limit runs out, Codex takes over, and the reverse. Neither agent sees the other's session, so the repository must carry the full state.
