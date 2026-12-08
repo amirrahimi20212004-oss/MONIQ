@@ -1,0 +1,64 @@
+
+ For organisations
+ UK GDPR guidance and resources
+ Accountability and governance
+ Data Protection Impact Assessments (DPIAs)
+ When do we need to do a DPIA?
+ When do we need to do a DPIA?
+Due to changes made by the Data (Use and Access) Act, this guidance is under review and may be subject to change. The Plans for new and updated guidance page will tell you about which guidance will be updated and when this will happen.
+ Contents
+ Search this document
+ Data Protection Impact Assessments (DPIAs)
+ What is a DPIA?
+ When do we need to do a DPIA?
+ How do we do a DPIA?
+ Do we need to consult the ICO?
+ Examples of processing ‘likely to result in high risk’
+ In detail
+What is the general rule?
+What does ‘high risk’ mean?
+What does ‘likely to result in a high risk’ mean?
+What types of processing automatically require a DPIA?
+What other factors might indicate likely high risk?
+What does the ICO consider likely to result in high risk?
+What does ‘innovative technologies’ mean?
+What does ‘systematic and extensive’ mean?
+What does ‘significantly affect’ mean?
+What does ‘invisible processing’ mean?
+What does ‘vulnerable individual’ mean?
+What does ‘large scale’ mean?
+Are there any exemptions?
+What is the general rule?
+Article 35(1) says that you must do a DPIA where a type of processing is likely to result in a high risk to the rights and freedoms of individuals:
+“Where a type of processing in particular using new technologies, and taking into account the nature, scope, context and purposes of the processing, is likely to result in a high risk to the rights and freedoms of natural persons, the controller shall, prior to the processing, carry out an assessment of the impact of the envisaged processing operations on the protection of personal data. A single assessment may address a set of similar processing operations that present similar high risks.”
+What does ‘high risk’ mean?
+Risk in this context is about the potential for any significant physical, material or non-material harm to individuals. See What is a DPIA? for more information on the nature of the risk.
+To assess whether something is ‘high risk’, the UK GDPR is clear that you need to consider both the likelihood and severity of any potential harm to individuals. ‘Risk’ implies a more than remote chance of some harm. ‘High risk’ implies a higher threshold, either because the harm is more likely, or because the potential harm is more severe, or a combination of the two. Assessing the likelihood of risk in that sense is part of the job of a DPIA.
+However, the question for these initial screening purposes is whether the processing is of a type likely to result in a high risk.
+What does ‘likely to result in a high risk’ mean?
+The UK GDPR doesn’t define ‘likely to result in high risk’. However, the important point here is not whether the processing is actually high risk or likely to result in harm – that is the job of the DPIA itself to assess in detail. Instead, the question is a more high-level screening test: are there features which point to the potential for high risk? You are screening for any red flags which indicate that you need to do a DPIA to look at the risk (including the likelihood and severity of potential harm) in more detail.
+Article 35(3) lists three examples of types of processing that automatically requires a DPIA, and the ICO has published a list under Article 35(4) setting out ten more. There are also European guidelines with some criteria to help you identify other likely high risk processing.
+This does not mean that these types of processing are always high risk, or are always likely to cause harm – just that there is a reasonable chance they may be high risk and so a DPIA is required to assess the level of risk in more detail.
+If your intended processing is not described under UK GDPR, Article 35(3) the ICO list or European guidelines then ultimately, it’s up to you to decide whether your processing is of a type likely to result in high risk, taking into account the nature, scope, context and purposes of the processing. If in any doubt, we would always recommend that you do a DPIA to ensure compliance and encourage best practice.
+What types of processing automatically require a DPIA?
+Article 35(3) sets out three types of processing which always require a DPIA:
+Systematic and extensive profiling with significant effects:
+“(a) any systematic and extensive evaluation of personal aspects relating to natural persons which is based on automated processing, including profiling, and on which decisions are based that produce legal effects concerning the natural person or similarly significantly affect the natural person.”
+Large scale use of sensitive data:
+“(b) processing on a large scale of special categories of data referred to in Article 9(1), or of personal data relating to criminal convictions and offences referred to in Article 10.”
+Public monitoring:
+“(c) a systematic monitoring of a publicly accessible area on a large scale.”
+What other factors might indicate likely high risk?
+The Article 29 working party of EU data protection authorities (WP29) published guidelines with nine criteria which may act as indicators of likely high risk processing:
+Evaluation or scoring.
+Automated decision-making with legal or similar significant effect.
+Systematic monitoring.
+Sensitive data or data of a highly personal nature.
+Data processed on a large scale.
+Matching or combining datasets.
+Data concerning vulnerable data subjects.
+Innovative use or applying new technological or organisational solutions.
+Preventing data subjects from exercising a right or using a service or contract.
+For more guidance on these factors, read the WP29 guidelines (WP248). They give background on the reasoning for the high-risk indicators, and examples of processing likely to result in high risk.
+In most cases, a combination of two of these factors indicates the need for a DPIA. However, this is not a strict rule.
+You may be able to justify a decision not to carry ou

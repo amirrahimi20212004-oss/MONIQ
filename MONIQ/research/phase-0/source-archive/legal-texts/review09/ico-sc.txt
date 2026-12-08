@@ -1,0 +1,316 @@
+
+ For organisations
+ UK GDPR guidance and resources
+ Lawful basis, special category data and criminal offence data
+ Special category data
+ What are the conditions for processing?
+ What are the conditions for processing?
+ Download options
+ (Opens download panel)
+ Pages
+ All pages
+ This page
+ Format
+ PDF
+ Download
+ Contents
+ Search this document
+ Special category data
+ What is special category data?
+ What are the rules on special category data?
+ What are the conditions for processing?
+ What are the substantial public interest conditions?
+ In detail
+(a) Explicit consent
+(b) Employment, social security and social protection law
+(c) Vital interests
+(d) Not-for-profit bodies
+(e) Made public by the data subject
+(f) Legal claims and judicial acts
+(g) Substantial public interest
+(h) Health or social care
+(i) Public health
+(j) Archiving, research and statistics
+ (a) Explicit consent
+Article 9(2)(a) permits you to process special category data if:
+"the data subject has given explicit consent to the processing of those personal data for one or more specified purposes".
+The UK GDPR doesn't define 'explicit consent', though it's likely to be similar to the usual high standard of consent as a lawful basis. In particular, it must be freely given, specific, affirmative (opt-in) and unambiguous, and able to be withdrawn at any time. In practice, the extra requirements for consent to be 'explicit' include:
+explicit consent must be confirmed by the person in a clear statement (whether oral or written), rather than by any other type of affirmative action; and
+it must specify the nature of the special category data.
+In general, you should ensure explicit consent is separate from any other consents you're seeking.
+Explicit consent is the only condition that can apply to a wide range of circumstances. In some cases, it may be your only option. If so, you must make sure that you offer people genuine choice over whether you use their information and how you use it.
+You should be particularly careful if you ask for consent as a condition of your services, or you're in a position of power over the person (for example, if you're a public authority or their employer).
+If you need to process special category data to provide a contractual service to a person, explicit consent may be available as your condition for processing that data, even if it's a condition of service. But you must demonstrate consent is still freely given. In particular, that the processing is objectively necessary to perform the contractual service and not just included in your terms for broader business purposes.
+Example
+A gym introduces a facial recognition system to allow members access to the facilities. It requires all members to agree to facial recognition as a condition of entry. There is no other way to access the gym. This isn't valid consent, as the members are not being given a real choice. If they don't consent, they can't access the gym. Although facial recognition might have some security and convenience benefits, it isn't objectively necessary to provide access to gym facilities, so consent is not freely given.
+However, if the gym provides an alternative, such as a choice between access via facial recognition and access via a membership card, consent may be considered freely given. The gym may then rely on explicit consent for processing the biometric facial scans of the members who clearly indicate they prefer that option.
+Further reading – ICO guidance
+We have produced separate detailed guidance on how to obtain, record and manage valid consent, including explicit consent. This also includes further detail on the meaning of "freely given" consent.
+ (b) Employment, social security and social protection law
+Article 9(2)(b) permits you to process special category data if:
+"processing is necessary for the purposes of carrying out the obligations and exercising specific rights of the controller or of the data subject in the field of employment and social security and social protection law in so far as it is authorised by domestic law or a collective agreement pursuant to domestic law providing for appropriate safeguards for the fundamental rights and the interests of the data subject".
+The DPA sets out the relevant legal authorisation in schedule 1 condition 1. This condition says you must have an appropriate policy document in place. (For more information on this, see What is an appropriate policy document?)
+This condition is particularly relevant for employers if you're:
+checking if people are entitled to work in the UK;
+ensuring employees' health, safety and welfare;
+maintaining records of statutory sick pay and maternity pay; or
+deducting trade union subscriptions from payroll.
+It also applies to public authorities involved in providing social services and benefits. Social security and social protection covers benefits, social support or other interventions designed to assist individuals with:
+sickness;
+maternity and paternity;
+invalidity or disability;
+old age;
+death and survivorship;
+accidents at work or occupational diseases;
+unemployment;
+housing;
+family life and children; or
+other forms of social exclusion.
+Your purpose must be to comply with employment law or social security and social protection law.
+You must be able to identify the legal obligation or right in question, either by:
+referring to the specific legal provision; or
+pointing to an appropriate source of advice or guidance that sets it out clearly.
+For example, you could refer to a government website or to industry guidance that explains generally applicable employment obligations or rights.
+This condition doesn't cover processing to meet purely contractual employment rights or obligations.
+You must be able to justify why processing of this specific data is 'necessary'. It has to be a reasonable and proportionate way of meeting specific rights or obligations and you must not have more data than you need.
+Example
+A coach company wants to do random drug and alcohol testing of its drivers. As an employer, it has a health and safety obligation to ensure its drivers are not under the influence of alcohol or drugs while working. It relies on the employment, social security and social protection condition for this processing.
+If the company widens the test to include those staff who don't have a safety-critical role, it can't justify that the processing of these people's data is necessary.
+If you're providing social care, or managing social care services, you may find that the condition for health or social care is more appropriate. (See (h) Health or social care.)
+ (c) Vital interests
+Article 9(2)(c) permits you to process special category data if:
+"processing is necessary to protect the vital interests of the data subject or of another natural person where the data subject is physically or legally incapable of giving consent".
+Recital 46 provides some further guidance:
+"The processing of personal data should also be regarded as lawful where it is necessary to protect an interest which is essential for the life of the data subject or that of another natural person…".
+Vital interests are intended to cover only interests that are essential for someone's life. So, this condition is very limited in its scope and generally only applies to matters of life and death.
+If you have asked for explicit consent, but the person has refused, you can't rely on vital interests as a fallback condition unless they are not legally competent to make that decision. This is because the vital interests condition only applies if someone is physically or legally incapable of giving consent.
+This condition is likely to be most relevant where there is an urgent need to use a person's personal data for emergency medical care, but they are unconscious or incapable of giving consent.
+Example
+A staff member has had an accident at work, sustained serious injuries and is unconscious. Their employer has called for an ambulance. But it also knows the employee is allergic to certain medications. The employer can't obtain the employee's consent to provide details of their allergies to the ambulance crew, so it relies on the vital interests condition for the processing.
+You don't need a DPA schedule 1 condition to rely on vital interests or an appropriate policy document.
+Further reading – ICO guidance
+A guide to lawful basis – Vital interests
+ (d) Not-for-profit bodies
+Article 9(2)(d) permits you to process special category data if:
+"processing is carried out in the course of its legitimate activities with appropriate safeguards by a foundation, association or any other not-for-profit body with a political, philosophical, religious or trade union aim and on condition that the processing relates solely to the members or to former members of the body or to persons who have regular contact with it in connection with its purposes and that the personal data are not disclosed outside that body without the consent of the data subjects".
+This condition is one of the few that isn't purpose-based. Instead, it applies to some specified activities of not-for-profit bodies. Because it isn't purpose-based, there is no necessity test. But this doesn't mean it's a blanket condition for all processing by not-for-profit bodies. You must still demonstrate how you meet the specific requirements of the condition and consider your data minimisation obligations.
+You can only rely on this condition if you:
+are a not-for-profit body, for example:
+charities;
+clubs;
+political parties;
+churches;
+trade unions; and
+other associations if they have a political, philosophical or religious aim;
+are processing special category data as part of your legitimate activities – this is fairly broad and covers most of what you do, as long as it doesn't stray outside the purposes and powers set out in your constitution or governing documents and isn't unlawful or unethical in any way;
+are only processing the special category data of members, former members or other people in regular contact with you 'in connection with your purposes', such as partners, supporters or beneficiaries. It doesn't apply to the processing of data of employees, prospective members or other people who have not had any prior contact with your organisation;
+have appropriate safeguards in place, such as restricting access to the special category data, applying shorter retention periods or providing people with an opt-out; and
+don't disclose this special category data to a third party without the person's consent. You must get consent for any disclosures, unless you have a compelling reason why you need to share the data without their consent. If you have a compelling reason why you need to disclose the data to a third party without consent, you need to rely on a different condition other than article 9(2)(d) for this disclosure.
+Example
+A church processes the personal data of its members and supporters to run church activities and provide pastoral care. The church can rely on the not-for-profit condition to process the data which reveals members' religious belief.
+The church publishes an annual report, which is available to third parties. The church must seek consent before naming any of their members in the annual report. If there are requirements for certain church officials to be named, the church can't rely on this condition. Instead, it must rely on an alternative article 9 condition to publish the officials' names.
+You could conduct a legitimate interests assessment to assess appropriate safeguards and document your reliance on this basis. There's no requirement to do this, but it can help you demonstrate your compliance in line with the accountability principle.
+You don't need a DPA schedule 1 condition to rely on this condition or an appropriate policy document.
+Further reading – ICO guidance
+A guide to lawful basis – Legitimate interests
+A guide to the data protection principles – Accountability principle
+ (e) Made public by the data subject
+Article 9(2)(e) permits you to process special category data if:
+"processing relates to personal data which are manifestly made public by the data subject".
+This condition doesn't cover all special category data in the public domain. It only covers personal data that a person themselves has made public.
+The UK GDPR doesn't define the term 'manifestly made public'. But it clearly assumes a deliberate act by that person. It's not enough that the information is already in the public domain – it has to be the person concerned who took the steps that made it public.
+Example
+A security breach means that information about a person's health condition is publicly available from an organisation's website. Clearly, that person didn't deliberately make their special category data public. Therefore, this condition wouldn't apply to any processing of health data obtained from the website.
+Example
+The political affiliations of a member of parliament are technically special category data (these are 'political beliefs'). But these are clearly a matter of public knowledge, and the person has actively chosen to make these details public by standing for election as a member of parliament.
+You must be confident that:
+the person actively chose to make their special category data public; and
+this was unmistakably a deliberate act on their part.
+There is a difference between someone agreeing to, or being aware of, publication and them actively making special category data available. For example, they may have blogged about their health condition or political views. But you might find it hard to show that someone has manifestly made information public if, for example, they made a social media post for their family and friends but the default audience settings made this post public. You should therefore be very cautious about using this condition to justify your use of special category data obtained from social media posts.
+To manifestly make the data public, the data also has to be realistically accessible to a member of the public. The question isn't whether it's theoretically in the public domain (eg in a publication in a specialist library or mentioned in court), but whether it's publicly available in practice.
+Disclosures to a limited audience are not necessarily 'manifestly public' for these purposes. In particular, information isn't necessarily public just because you have access to it. For example, if someone sent an email to an organisation and revealed they have a particular medical condition, this isn't manifestly making their medical condition public. The question is whether any hypothetical interested member of the public can access the information.
+You can't use this condition to justify publication of previously unpublished special category data. It only applies to information which is already public.
+So, to use this condition, you should consider some specific questions:
+Is the special category data already in the public domain? Can a member of the public realistically access it in practice?
+Who made the data public? Was it the person themselves, or was it someone else? In what context was it made public? For example, was it because they gave an interview, stood for public office or wrote a book, blog or social media post?
+Did the person deliberately take the steps that made this special category data public or was it accidental or unintentional? Did they make a clear decision? Is the person likely to have understood that their action meant their special category data would be in the public domain?
+For accountability and transparency purposes, you must keep a record of the source of the special category data. This will help you demonstrate that person manifestly made it public.
+Remember that once you start processing this special category data, you become the controller for it. This condition doesn't exempt you from your other obligations under the UK GDPR. You must always be able to demonstrate that:
+your processing is lawful, fair and transparent; and
+you have a valid lawful basis.
+To ensure your processing is fair, you should consider the person's reasonable expectations for further use of the data.
+You must also respect people's rights and ensure you tell them that you're processing their special category data. There is no automatic exemption from transparency obligations just because information is in the public domain. In fact, when providing privacy information to people whose personal data you didn't obtain directly from them, you must tell them where you obtained their data and, if applicable, whether it came from a publicly accessible source.
+You don't need a DPA schedule 1 condition to rely on this condition or an appropriate policy document.
+Further reading – ICO guidance
+Principle (a): Lawfulness, fairness and transparency
+A guide to lawful basis
+Right to be informed
+Documentation
+More explanation on what counts as being 'in the public domain' is available as part of our freedom of information guidance on Information in the public domain.
+ (f) Legal claims and judicial acts
+Article 9(2)(f) permits you to process special category data if:
+"processing is necessary for the establishment, exercise or defence of legal claims or whenever courts or tribunals are acting in their judicial capacity".
+You don't need a DPA schedule 1 condition to rely on this condition or an appropriate policy document.
+Legal claims
+You must show that the purpose of the processing is to establish, exercise or defend legal claims. 'Legal claims' in this context isn't limited to current legal proceedings. It includes processing necessary for:
+actual or prospective court proceedings;
+obtaining legal advice; or
+establishing, exercising or defending legal rights in any other way.
+Example
+An employer is being sued by an employee following an accident at work. The employer wants to pass the details of the accident to its solicitors to obtain legal advice on its position and potentially to defend the claim. The information about the accident includes details of the employee's injuries, which qualify as health data. The purpose of the disclosure is to establish the employer's legal position and to defend the claim.
+Example
+A professional trust and estate practitioner advises a client on setting up a trust to provide for a disabled family member. The adviser processes the health data of the beneficiary for this purpose. Although there is no active legal claim before the courts, this is still for the purpose of establishing the legal claims of the trust beneficiary for the purposes of this condition.
+Example
+A hairdresser conducts a patch test on a client to check that they won't have an allergic reaction to a hair dye. The hairdresser records when their client took the test and the results. The hairdresser is therefore processing health data about the client's allergies. Although there is no actual or expected court claim, the purpose is to establish that the hairdresser is fulfilling their duty of care to the client and to defend against any potential personal injury claims in the event of an adverse reaction.
+You must be able to justify why processing of this specific data is 'necessary' to establish, exercise or defend the legal claim. The use of this data has to be relevant and proportionate, and you must only collect the data you need.
+Judicial acts
+This condition also applies whenever a court (or tribunal) is acting in its judicial capacity.
+If you are a court, you may apply this condition whenever you're processing special category data in your judicial capacity. If the processing isn't part of your judicial duties, this condition doesn't apply. Instead, you need to look for an alternative condition to be able to process special category data.
+ (g) Substantial public interest
+Article 9(2)(g) permits you to process special category data if:
+"processing is necessary for reasons of substantial public interest, on the basis of domestic law, or relevant international law, which shall be proportionate to the aim pursued, respect the essence of the right to data protection and provide for suitable and specific measures to safeguard the fundamental rights and the interests of the data subject".
+Section 10(3) of the DPA sets out the relevant basis in UK law. This means that you must meet one of the 23 specific substantial public interest conditions set out in schedule 1 (at paragraphs 6 to 28). You must also have an appropriate policy document in place for almost all these conditions. (For more information, see What are the substantial public interest conditions?)
+Section 9A of the DPA sets out the basis in relevant international law. This means that you must ensure your processing meets a condition in schedule A1 of the DPA. Currently, there is only one condition in schedule A1 (although the Secretary of State has the power to add more conditions). This condition allows certain organisations to respond to a request to share personal information, including special category data, to the US authorities to counter serious crime.
+ (h) Health or social care
+Article 9(2)(h) permits you to process special category data if:
+"processing is necessary for the purposes of preventive or occupational medicine, for the assessment of the working capacity of the employee, medical diagnosis, the provision of health or social care or treatment or the management of health or social care systems and services on the basis of domestic law or pursuant to contract with a health professional and subject to the conditions and safeguards referred to in paragraph 3".
+The DPA sets out the relevant basis in UK law in schedule 1 condition 2. This condition covers the following purposes:
+preventive or occupational medicine;
+the assessment of an employee's working capacity;
+medical diagnosis;
+the provision of health care or treatment;
+the provision of social care, which likely includes social work, personal care and social support services;
+the management of health care systems or services; or
+the management of social care systems or services.
+You must be able to justify why processing of this specific data is necessary. It has to be a reasonable and proportionate way of achieving one of these purposes. You must not have more data than you need.
+Article 9(3) of the UK GDPR contains an additional safeguard. To rely on this condition, you must ensure the personal data is being processed by (or under the responsibility of) a professional who is subject to an obligation of professional secrecy. Section 11 of the DPA makes it clear that, in the UK, this includes:
+a health professional or a social work professional; or
+another person who in the circumstances owes a duty of confidentiality under an enactment or rule of law.
+Section 204 of the DPA defines the terms 'health professional' and 'social work professional'. As a guide these terms include:
+doctors;
+nurses or midwives;
+dentists;
+opticians or optometrists;
+osteopaths;
+chiropractors;
+arts therapists;
+chiropodists;
+clinical scientists;
+dietitians;
+medical laboratory technicians;
+occupational therapists;
+orthoptists;
+paramedics;
+physiotherapists;
+prosthetists or orthotists;
+radiographers;
+speech and language therapists;
+pharmacists or pharmacy technicians;
+child psychotherapists; and
+social workers.
+Example
+A care home provides regular personal care to several of its residents. To do so, it needs to process the residents' health information. To provide appropriate levels of care there will be times when staff members who aren't healthcare professionals need to handle this information.
+In such circumstances, the care home will be able to use the health and social care condition for processing, as long as its staff are health or social care professionals or are non-healthcare professionals with a duty of confidence to the residents.
+A duty of confidence exists when someone has given their personal information with the understanding that it will be kept confidential. Any care home staff who are directly involved in providing care to a resident will have a legitimate relationship with that person. It's therefore acceptable for them to view confidential information to support the provision of care.
+Care homes should be able to demonstrate that their staff have a duty of confidence in place in several ways, including from:
+health or social care statutory provisions;
+the provisions of any employment contracts with staff; or
+the common law duty of confidence.
+Care home providers should ensure that staff understand their responsibility to keep the personal information they use confidential.
+Example
+Several GP surgeries want to use a workforce and workload planning tool for their practices. The tool analyses patients' health data to supply information about current activity levels and identifies opportunities to improve the effectiveness and efficiency of healthcare provision. The GP surgeries can rely on the health and social care condition, if they can demonstrate that the processing is necessary for the provision of health care or treatment. However, they should still consider any other obligations outside data protection, such as the common law duty of confidentiality.
+If you're not subject to a duty of confidentiality to the person, but you're under a legal obligation in connection with the provision of social services, the condition for employment, social security and social protection law may be more appropriate. (See (b) Employment, social security and social protection law.)
+You don't need an appropriate policy document in place for this condition.
+Where this condition applies, the person doesn't have a right to erasure.
+Further reading – ICO guidance
+A guide to individual rights – Right to erasure
+ (i) Public health
+Article 9(2)(i) permits you to process special category data if:
+"processing is necessary for reasons of public interest in the area of public health, such as protecting against serious cross-border threats to health or ensuring high standards of quality and safety of health care and of medicinal products or medical devices, on the basis of domestic law which provides for suitable and specific measures to safeguard the rights and freedoms of the data subject, in particular professional secrecy".
+The DPA sets out the relevant basis in UK law in schedule 1 condition 3. To rely on this condition the processing must be carried out either:
+by, or under the responsibility of, a health professional; or
+by someone else who in the circumstances owes a legal duty of confidentiality.
+Recital 54 of the UK GDPR gives more guidance on what 'public health' means:
+"all elements related to health, namely health status, including morbidity and disability, the determinants having an effect on that health status, health care needs, resources allocated to health care, the provision of, and universal access to, health care as well as health care expenditure and financing, and the causes of mortality".
+You must be able to demonstrate that the processing is necessary for reasons of public interest in the area of public health. The UK GDPR doesn't define the term 'public interest'. But you need to point to a benefit to the wider public or society as a whole, rather than to your own interests or the interests of the particular person.
+In particular, recital 54 makes clear this condition:
+"…should not enable processing for other purposes by employers, or by insurance or banking companies".
+This condition may, for example, apply where the processing is necessary for:
+public health monitoring and statistics;
+NHS resource planning;
+public vaccination programmes;
+responding to new threats to public health, such as epidemics, pandemics or new research findings;
+clinical trials of drugs or medical devices;
+regulatory approval of drugs or medical devices; or
+reviewing standards of clinical practice.
+Example
+A local health authority detects an outbreak of an infectious disease in its area, with large numbers of people admitted to several hospitals. The health authority collects the medical data of the affected patients to understand and track the spread of the disease. The authority also uses this data to help plan a response to this emerging threat to public health and relies on the public health condition as its article 9 condition.
+You don't need an appropriate policy document in place.
+Where this condition applies, the person doesn't have a right to erasure.
+Further reading – ICO guidance
+A guide to individual rights – Right to erasure
+ (j) Archiving, research and statistics
+Article 9(2)(j) permits you to process special category data if:
+"processing is necessary for archiving purposes in the public interest, scientific or historical research purposes or statistical purposes, is carried out in accordance with Article 84B and is based on domestic law which shall be proportionate to the aim pursued and provide for suitable and specific measures to safeguard the fundamental rights and the interests of the data subject".
+The DPA sets out the relevant basis in UK law in schedule 1 condition 4. This condition requires you to:
+demonstrate that the processing is necessary for archiving, research or statistical purposes – it must be a reasonable and proportionate way of achieving one of these purposes and you must not have more data than you need;
+comply with the safeguards and restrictions set out in articles 84B and 84C of the UK GDPR; and
+demonstrate that the processing is in the public interest. The UK GDPR doesn't define the term 'public interest' but you need to point to a benefit to the wider public or society as a whole. It's not enough to refer to your own interests or the interests of the particular person.
+This condition doesn't cover all research. You must demonstrate that your research is either scientific or historical in nature and in the public interest.
+This applies to both public sector and private sector research. It can include, for example, technological development and demonstration, fundamental research and applied research and privately funded research.
+It may, therefore, cover commercial scientific research, but you need to demonstrate that the research uses rigorous scientific methods and furthers a general public interest.
+Article 84B(2) says that you must have appropriate safeguards in place to protect people. Article 84C explains what safeguards you must put in place for this requirement to be satisfied. You must:
+demonstrate that the processing isn't likely to cause substantial damage or distress to the people whose information you're processing;
+not use the data to take any action or make decisions about the people concerned, unless you're carrying out approved medical research as defined in article 84C(5); and
+put in place safeguards that include technological and organisational measures to ensure data minimisation, such as pseudonymisation.
+You don't need an appropriate policy document in place.
+Example
+A hospital asks several patients for their informed consent to take part in a series of clinical trials for a new medication, in line with clinical trials regulations.
+However, for the purposes of the UK GDPR, the hospital doesn't wish to rely on explicit consent as its condition for processing the participants' health data. The hospital needs to continue to process the research data already collected, even if the patient withdraws their consent and drops out of the trial. It also considers that in the context of a clinical trial, consent doesn't match the 'freely given' standard of the UK GDPR. This is because of the imbalance of power between the patient and the hospital clinicians.
+Instead, the hospital relies upon article 9(2)(j) – processing for scientific research purposes – as its condition for processing the participants' special category data. The hospital ensures it has addressed the safeguards and restrictions set out in articles 84B and 84C of the UK GDPR.
+The hospital's lawful basis for processing is article 6(1)(e) – the performance of a task carried out in the public interest.
+Further reading – ICO guidance
+The research provisions
+Other ICO resources
+We have produced an interactive tool to help you decide which special category data condition may apply to your intended processing.
+ Previous
+ What are the rules on special category data?
+ Next
+ What are the substantial public interest conditions?
+ Back to top
+ Print this page
+ For the public
+ Official information
+ Nuisance calls
+ For organisations
+ UK GDPR guidance and resources
+ Freedom of information
+ EIR and access to information
+ Direct marketing
+ Advice and services
+ Action we've taken
+ Enforcement action
+ Decision notices
+ Audits and overview reports
+ About the ICO
+ Download registration certificate
+ Who we are
+ What we do
+ Media centre
+ Careers
+ Modern slavery statement
+ Follow us
+ LinkedIn
+ Facebook
+ X
+ YouTube
+ The ICO exists to empower you through information.
+ Contact us
+ Privacy notice
+ Cookies
+ Accessibility
+ Cymraeg
+ Disclaimer
+ © Copyright
+ All text content is available under the Open Government Licence v3.0, except where otherwise stated.
+

@@ -1,0 +1,80 @@
+viewLegSnippet">
+ Regulation 2(1)
+SCHEDULEU.K.EXEMPT PROCESSING
+This schedule has no associated Explanatory Memorandum
+InterpretationU.K.
+1.  In this Schedule—
+[F1“elected representative” has the meaning given in paragraph 23(3)(a) to (d) and (f) to (m) of Schedule 1 to the Data Protection Act 2018;] 
+“judge” includes—
+(a)
+a justice of the peace (or, in Northern Ireland, a lay magistrate),
+(b)
+a member of a tribunal, and
+(c)
+a clerk or other officer entitled to exercise the jurisdiction of a court or tribunal;
+“public register” means any register which, pursuant to a requirement imposed—
+(a)
+by or under any enactment, or
+(b)
+in pursuance of any international agreement,
+is open to public inspection or open to any inspection by any person having a legitimate interest.
+Textual Amendments
+F1Words in Sch. para. 1 inserted (1.4.2019) by The Data Protection (Charges and Information) (Amendment) Regulations 2019 (S.I. 2019/478), regs. 1, 2(2)
+Exempt processingU.K.
+2.—(1) For the purposes of regulation 2(1), processing of personal data is exempt processing if it—
+(a)falls within one or more of the descriptions of processing set out in sub-paragraph (2), or
+(b)does not fall within one or more of those descriptions solely by virtue of the fact that disclosure of the personal data is made for one of the reasons set out in sub-paragraph (3).
+(2) The processing is—
+(a)of personal data which is not being processed wholly or partly by automated means or recorded with the intention that it should be processed wholly or partly by automated means;
+(b)undertaken by a data controller for the purposes of their personal, family or household affairs, including—
+(i)the processing of personal data for recreational purposes, and
+(ii)the capturing of images, in a public space, containing personal data;
+(c)for the purpose of the maintenance of a public register;
+(d)for the purposes of matters of administration in relation to the members of staff and volunteers of, or persons working under any contract for services provided to, the data controller;
+(e)for the purposes of advertising, marketing and public relations in respect of the data controller's business, activity, goods or services;
+(f)subject to sub-paragraph (4), for the purposes of—
+(i)keeping accounts, or records of purchases, sales or other transactions,
+(ii)deciding whether to accept any person as a customer or supplier, or
+(iii)making financial or financial management forecasts,
+in relation to any activity carried on by the data controller;
+(g)carried out by a body or association which is not established or conducted for profit and which carries out the processing for the purposes of establishing or maintaining membership or support for the body or association, or providing or administering activities for individuals who are either a member of the body or association or who have regular contact with it; F2...
+(h)carried out by—
+(i)a judge, or
+(ii)a person acting on the instructions, or on behalf, of a judge,
+for the purposes of exercising judicial functions including the functions of appointment, discipline, administration or leadership of judges; [F3or] 
+[F4(i)carried out by—
+(i)a member of the House of Lords who is entitled to receive writs of summons to attend that House, or
+(ii)a person acting on the instructions, or on behalf, of such a member,
+for the purposes of exercising the member’s functions as such;
+(j)carried out by—
+(i)an elected representative, or
+(ii)a person acting on the instructions, or on behalf, of such a representative,
+for the purposes of exercising the elected representative’s functions as such;
+(k)carried out by—
+(i)a person seeking to become (or remain) an elected representative (a “prospective representative”), or
+(ii)a person acting on the instructions, or on behalf, of a prospective representative,
+in connection with any activity which can be reasonably regarded as intended to promote or procure the election (or re-election) of the prospective representative.]
+(3) The disclosure is—
+(a)required by or under any enactment, by any rule of law or by the order of a court;
+(b)made for the purposes of—
+(i)the prevention or detection of crime,
+(ii)the apprehension or prosecution of offenders, or
+(iii)the assessment or collection of any tax or duty or of any imposition of a similar nature,
+and not otherwise being able to make the disclosure would be likely to prejudice any of the matters in (i) to (iii) above;
+(c)necessary—
+(i)for the purpose of, or in connection with, any legal proceedings (including prospective legal proceedings), or
+(ii)for the purposes of obtaining legal advice,
+or is otherwise necessary for the purposes of establishing, exercising or defending legal rights; or
+(d)required for the purpose of avoiding an infringement of the privileges of either House of Parliament.
+(4) The processing of personal data by or obtained from a credit reference agency (within the meaning of section 145(8) of the Consumer Credit Act 1974 M1) does not fall within the description of processing set out in sub-paragraph (2)(f).
+Textual Amendments
+F2Word in Sch. para. 2(2)(g) omitted (1.4.2019) by virtue of The Data Protection (Charges and Information) (Amendment) Regulations 2019 (S.I. 2019/478), regs. 1, 2(3)(a)
+F3Word in Sch. para. 2(2)(h) inserted (1.4.2019) by The Data Protection (Charges and Information) (Amendment) Regulations 2019 (S.I. 2019/478), regs. 1, 2(3)(b)
+F4Sch. para. 2(2)(i)-(k) inserted (1.4.2019) by The Data Protection (Charges and Information) (Amendment) Regulations 2019 (S.I. 2019/478), regs. 1, 2(3)(c)
+Marginal Citations
+M11974 c. 39. Section 145(8) was substituted by S.I 2013/1881, art. 20(1) and (41)(g).
+Previous:
+ Signature
+Next:
+ Explanatory Note
+

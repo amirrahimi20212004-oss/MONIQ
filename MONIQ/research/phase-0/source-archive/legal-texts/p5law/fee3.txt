@@ -1,0 +1,42 @@
+viewLegSnippet">Amount of charge payable under regulation 2U.K.
+This section has no associated Explanatory Memorandum
+3.—(1) For the purposes of regulation 2(2), the charge payable by a data controller in—
+(a)tier 1 (micro organisations), is [F1£52];
+(b)tier 2 (small and medium organisations), is [F2£78];
+(c)tier 3 (large organisations), is [F3£3,763].
+(2) For the purposes of this regulation, a data controller is, subject to paragraph (3)—
+(a)in tier 1 if—
+(i)it has a turnover of less than or equal to £632,000 for the data controller's financial year,
+(ii)the number of members of staff of the data controller is less than or equal to 10,
+(iii)it is a charity, or
+(iv)it is a small occupational pension scheme;
+(b)in tier 2 if it is not in tier 1 and—
+(i)it has a turnover of less than or equal to £36 million for the data controller's financial year, or
+(ii)the number of members of staff of the data controller is less than or equal to 250;
+(c)in tier 3 if it is not in tier 1 or tier 2.
+(3) Paragraphs (2)(a)(i) and (2)(b)(i) are to be disregarded in relation to a public authority.
+(4) For the purposes of regulation 3(2), the turnover and number of members of staff is determined on the first day of the charge period to which the charge relates.
+(5) The applicable charge in paragraph (1) is reduced by £5.00 for a data controller that makes payment of the charge by direct debit.
+(6) In this regulation—
+“charity”—
+(i)
+in relation to England and Wales, has the meaning given in section 1 of the Charities Act 2011 M1,
+(ii)
+in relation to Scotland, means a body entered in the Scottish Charity Register maintained under section 3 of the Charity and Trustee Investment (Scotland) Act 2005 M2, and
+(iii)
+in relation to Northern Ireland, has the meaning given in section 1 of the Charities Act (Northern Ireland) 2008 M3;
+“small occupational pension scheme” has the meaning given in regulation 4 of the Occupational and Personal Pension Schemes (Consultation by Employers and Miscellaneous Amendment) Regulations 2006 M4.
+Textual Amendments
+F1Sum in reg. 3(1)(a) substituted (17.2.2025) by The Data Protection (Charges and Information) (Amendment) Regulations 2025 (S.I. 2025/63), regs. 1(1), 2(a) (with reg. 3)
+F2Sum in reg. 3(1)(b) substituted (17.2.2025) by The Data Protection (Charges and Information) (Amendment) Regulations 2025 (S.I. 2025/63), regs. 1(1), 2(b) (with reg. 3)
+F3Sum in reg. 3(1)(c) substituted (17.2.2025) by The Data Protection (Charges and Information) (Amendment) Regulations 2025 (S.I. 2025/63), regs. 1(1), 2(c) (with reg. 3)
+Marginal Citations
+M12011 c. 25.
+M22005 asp 10.
+M32008 c. 12. Section 1 is modified for certain purposes by S.R. 2013 No. 211, art. 2.
+M4S.I. 2006/349.
+Previous:
+ Provision
+Next:
+ Provision
+

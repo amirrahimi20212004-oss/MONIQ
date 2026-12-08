@@ -1,0 +1,108 @@
+
+ For organisations
+ UK GDPR guidance and resources
+ The research, archiving and statistics provisions
+ The research, archiving and statistics provisions
+ Contents
+ Search this document
+ The research, archiving and statistics provisions
+ What are the RAS provisions?
+ What is processing for RAS purposes?
+ What requirements and safeguards must we have in place?
+ How do the RAS provisions affect the principles and grounds for processing?
+ What are the exemptions for research?
+Click to toggle details
+ Latest updates - 18 November 2026
+ 18 November 2026 - changes introduced by the Data (Use and Access) Act 2025 (DUAA) now give greater clarity to university or research organisations, research or archiving bodies, civil society groups, local authorities and healthcare organisations.
+DUAA: 
+gives more detail about 'scientific research', covering research reasonably described as scientific whether publicly or privately funded, and whether commercial or non-commercial.
+explains when consent can cover broader areas of related research, where relevant ethical and methodological standards are followed.
+clarifies the safeguards organisations must have in place to protect people’s rights and freedoms when conducting research using personal information.
+ About this guidance
+This guidance discusses the research, archiving and statistics (RAS) provisions in UK data protection law in detail. We're aiming this guidance at data protection officers (DPOs) and those with specific data protection responsibilities in organisations doing research, archiving or processing for statistical purposes.
+This guidance:
+describes how these provisions work;
+sets out our understanding of the provisions' key terms;
+explains how the RAS provisions relate to the data protection principles and grounds for processing;
+details the exemptions set out in the provisions;
+summarises the key points you need to know; and
+answers frequently asked questions.
+In places, the guidance provides examples to illustrate how a specific provision might apply. These aren't fully worked case studies. They don't address every aspect of regulatory compliance that organisations are subject to.
+Many research projects are very complex, involving multiple organisations, often in different countries. You're likely subject to a range of regulatory requirements, depending on your sector and your type of research. This guidance doesn't cover all these issues.
+This guidance focuses specifically on the use of the RAS provisions. We aren't presenting this guidance as a comprehensive guide to data protection compliance for researchers. Read this guidance in conjunction with our other guidance, as well as sectoral guidance, where available.
+For broader guidance on data protection compliance, see our resources on data protection.
+ Contents
+What are the RAS provisions?
+What are the RAS provisions?
+What changes did the DUAA make to the RAS provisions?
+ What is processing for RAS purposes?
+What is processing for RAS purposes?
+What is archiving in the public interest?
+What is scientific research?
+What is historical research?
+What is processing for statistical purposes?
+ What requirements and safeguards must we have in place?
+What does the law say?
+What is anonymisation?
+What is pseudonymisation?
+When is processing likely to cause substantial damage or substantial distress?
+What does ‘not used for measures or decisions about the people whose information you’re using’ mean?
+What other safeguards do we need to have in place?
+ How do the RAS provisions affect the principles and grounds for processing?
+What do the data protection principles say about research?
+What does the purpose limitation principle say about research?
+Do we need a new lawful basis?
+What if our original processing was based on consent?
+What does the storage limitation principle say about research?
+What lawful basis applies to processing personal information for RAS purposes?
+What about consent?
+What is the research condition for processing special category information?
+What is the research condition for processing criminal offence information?
+ What are the exemptions for research?
+What should we consider when applying these exemptions?
+What is the exception to the right to be informed?
+What is the exemption from the right of access?
+What is the exemption from the right to rectification?
+What is the exception from the right to erasure?
+What is the exemption from the right to restrict processing?
+What is the archiving exemption from the right to data portability?
+What is the exemption from the right to object?
+ Next
+ What are the RAS provisions?
+ Back to top
+ Print this page
+ For the public
+ Official information
+ Nuisance calls
+ For organisations
+ UK GDPR guidance and resources
+ Freedom of information
+ EIR and access to information
+ Direct marketing
+ Advice and services
+ Action we've taken
+ Enforcement action
+ Decision notices
+ Audits and overview reports
+ About the ICO
+ Download registration certificate
+ Who we are
+ What we do
+ Media centre
+ Careers
+ Modern slavery statement
+ Follow us
+ LinkedIn
+ Facebook
+ X
+ YouTube
+ The ICO exists to empower you through information.
+ Contact us
+ Privacy notice
+ Cookies
+ Accessibility
+ Cymraeg
+ Disclaimer
+ © Copyright
+ All text content is available under the Open Government Licence v3.0, except where otherwise stated.
+

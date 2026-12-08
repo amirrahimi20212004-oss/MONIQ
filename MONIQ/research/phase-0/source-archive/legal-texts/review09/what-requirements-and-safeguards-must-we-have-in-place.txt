@@ -1,0 +1,134 @@
+
+ For organisations
+ UK GDPR guidance and resources
+ The research, archiving and statistics provisions
+ What requirements and safeguards must we have in place?
+ What requirements and safeguards must we have in place?
+ Contents
+ Search this document
+ The research, archiving and statistics provisions
+ What are the RAS provisions?
+ What is processing for RAS purposes?
+ What requirements and safeguards must we have in place?
+ How do the RAS provisions affect the principles and grounds for processing?
+ What are the exemptions for research?
+ At a glance
+The UK GDPR sets out some specific requirements for processing carried out for RAS purposes.
+You must be able to show that any processing for RAS purposes, apart from data collection or anonymisation, is essential to your research purposes.
+You must have in place:
+appropriate safeguards to protect the rights and freedoms of the people whose personal information you’re processing; and
+technical and organisational measures to ensure respect for the principle of data minimisation.
+Where possible, you must carry out your research using anonymous information. This isn’t personal information, so data protection law doesn’t apply.
+Where it isn’t possible to use anonymous information, you must consider whether it’s possible to pseudonymise the information. Pseudonymous information is still personal information, and data protection law applies.
+You must not use the RAS provisions if:
+the processing is likely to cause someone substantial damage or substantial distress; or
+you’re carrying out the processing for the purposes of measures or decisions about particular people, unless the research is approved medical research.
+In detail
+What does the law say?
+What is anonymisation?
+What is pseudonymisation?
+When is processing likely to cause substantial damage or substantial distress?
+What does ‘not used for measures or decisions about the people whose information you’re using’ mean?
+What other safeguards do we need to have in place?
+What does the law say?
+Article 84B of the UK GDPR sets out some additional requirements if you’re processing for RAS purposes. It says:
+“Personal data may only be processed for RAS purposes if—
+(a)the processing consists of the collection of the personal data (whether from the data subject or otherwise),
+(b)the processing is carried out in order to convert the personal data into information which can be processed in a manner which does not permit the identification of a data subject, or
+(c)without the processing, the RAS purposes cannot be fulfilled.
+2.Processing of personal data for RAS purposes must be carried out subject to appropriate safeguards for the rights and freedoms of the data subject.”
+This means you can collect or anonymise personal information for RAS purposes. For anything else, you must be able to show that you couldn’t fulfil your RAS purposes without using personal information.
+Article 84C gives more detail about the safeguards you must have in place for people’s rights and freedoms:
+You must not carry out processing likely to cause substantial damage or substantial distress to the people whose personal information you’re using.
+You must not carry out processing to inform measures or decisions about the people whose information you’re using (except in the case of approved medical research).
+You must have technical and organisational measures in place to ensure respect for the principle of data minimisation. This may involve anonymising or pseudonymising information where possible.
+ What is anonymisation?
+Article 84B of the UK GDPR states that you can only process personal information for RAS purposes if you can’t fulfil your purposes without it. If you can carry out your research using anonymised information, you don’t need to process personal information. Therefore, before beginning your research, you must consider whether you can anonymise the information.
+Anonymisation refers to the techniques and approaches that aim to make sure the information:
+isn’t about an identified or identifiable person; or
+is anonymous in such a way that people aren’t (or are no longer) identifiable.
+Anonymous information isn’t personal information. Data protection law doesn’t apply.
+Even if you intend information to be anonymous, you must assess whether people are identifiable. You should consider all the means reasonably likely to be used for identification, including:
+the information itself;
+any additional information that could be combined with it;
+who will receive or access it; and
+the technical, organisational and legal controls that apply.
+You should assess identifiability in the relevant processing context. Information may present different identification risks depending on who holds it and what means they are reasonably likely to use. Information isn’t necessarily anonymous just because one person or team doesn’t hold the additional information needed to identify people.
+In collaborative research, you should consider:
+each organisation’s role, including whether the parties are:
+joint controllers; or
+a controller and processor; and
+what information and means are available across the arrangement.
+Access through a Trusted Research Environment (TRE) or another controlled setting can reduce identification risk. However, this doesn’t automatically make information anonymous.
+You should consider how and to whom you make the information available. Information made publicly available may require stronger anonymisation than information made available only to authorised recipients in a controlled setting.
+Anonymised information may not always fulfil your research purposes. For example, if you’re tracking people in a study that takes place over multiple time points, aggregated or anonymous information might make the research impossible.
+What is pseudonymisation?
+Where you cannot use anonymised information, you must consider whether you could pseudonymise the information.
+Pseudonymisation is the processing of personal information so you can no longer attribute it to a person without using additional information.
+Pseudonymised information is still personal information, so data protection law applies. You must:
+keep this additional information separately; and
+protect it with appropriate technical and organisational measures.
+You should anonymise or pseudonymise personal information at the earliest possible opportunity. Ideally, you should do this before using the information for research purposes.
+Further reading – ICO guidance
+Anonymisation
+Privacy-enhancing technologies (PETs)
+Pseudonymisation
+When is processing likely to cause substantial damage or substantial distress?
+Article 84C says that you must not use the RAS provisions if the processing is likely to cause substantial damage or distress to the person whose information you’re using.
+The legislation doesn’t define what it means by ‘substantial damage or distress’.
+But in most cases, substantial damage can include both material and non-material harms, such as:
+financial loss;
+economic or social disadvantage;
+physical harm;
+damage to reputation;
+loss of confidentiality; or
+deprivation of rights.
+Substantial distress goes beyond annoyance, irritation or strong dislike. It can include:
+severe upset; and
+emotional or mental pain.
+If your processing is likely to cause any of these harms at a substantial level, you must not rely on the RAS provisions.
+What does ‘not used for measures or decisions about the people whose information you’re using’ mean?
+Most research has some influence on how organisations take future measures and decisions. It does this by:
+generating new insights that inform policy-making; or
+producing new techniques and processes that change how organisations offer services.
+These are legitimate objectives for research to pursue. Processing that aims to change how organisations take future measures and decisions often relies on the RAS provisions.
+However, article 84C of the UK GDPR says that you must not use the RAS provisions if you’re carrying out processing for measures or decisions about the people whose information you’re using, unless the research is approved medical research. This means you must not rely on the RAS provisions if you intend to use the information you’re processing, and the results of your research, to:
+make specific decisions about the people involved; or
+inform the services you provide to them.
+It also means that if you rely on the RAS provisions to justify keeping personal information past your normal operational retention periods:
+you can’t later decide to reuse that information to make decisions about the people involved; and
+you can only use that information for research.
+But you can still do research that aims to change how organisations make future decisions. Many research projects have practical applications or aim to influence how we treat people. But you must not use the findings of your research to:
+provide specific, personalised services to any subject of your research; or
+make specific decisions about those people.
+The only exception to this is approved medical research. This means medical research approved by a research committee that’s been recognised or established to assess the ethics of research involving people by:
+the Health Research Authority; or
+another body appointed by:
+the Secretary of State, the Scottish Ministers, the Welsh Ministers or a Northern Ireland Department;
+in England, an NHS trust or NHS foundation trust;
+in Wales, an NHS trust or Local Health Board;
+in Scotland, a Health Board, Special Health Board or the Common Services Agency for the Scottish Health Service;
+in Northern Ireland, a Health and Care social body as defined by section 1(5) paragraphs (a) to (e) of the Health and Social Care (Reform) Act (Northern Ireland) 2009;
+United Kingdom Research and Innovation or one of the research councils; or
+a research institution as defined by chapter 4A of part 7 of the Income Tax (Earnings and Pensions) Act 2003.
+ What other safeguards do we need to have in place?
+Article 84C of the UK GDPR explicitly mentions data minimisation, including anonymisation and pseudonymisation, as appropriate safeguards. You must have these in place when you’re processing personal information for RAS purposes. However, these aren’t the only measures you need to consider.
+What counts as an ‘appropriate’ measure depends on the purposes of your processing. For example, you may find data minimisation and anonymisation inappropriate when processing for archiving purposes in the public interest. This is because such measures risk compromising the records’ integrity and authenticity. You should adopt the appropriate technical and organisational measures for your context and purposes.
+The range of technical and organisational measures you could use include:
+taking a ‘data protection by design and default’ approach to your processing activities;
+implementing appropriate security measures;
+carrying out data protection impact assessments (DPIAs), where necessary;
+appointing a DPO, where necessary;
+providing appropriate levels of staff training;
+using privacy-improving technologies (eg TREs); and
+using accountability frameworks, such as the Five safes framework.
+Further reading – ICO guidance
+Data protection by design and default
+Security, including cyber security
+Data protection impact assessments (DPIAs)
+Privacy-enhancing technologies (PETs)
+ Previous
+ What is processing for RAS purposes?
+ Next
+ How do the RAS provisions affect the principles and grounds for processing?
+ 
