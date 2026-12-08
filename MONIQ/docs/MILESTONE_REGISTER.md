@@ -74,6 +74,24 @@ Source: `MONIQ/governance/MONIQ-V1-ARCHITECTURE-PRESERVATION-DIRECTIVE-2026-12-0
 
 The owner resolved D-11 on 2026-12-08 with **option A**. The cited comparison and review are recorded. AP-C remains partially complete until CP-3 has an evidence-backed portable route. Identify the phone and validate the compatibility and feasibility checks (G-1…G-6).
 
+## 3b. Schedule check and remaining Stage 1 work (written 2026-12-08 20:45 UTC)
+
+**Position:** day −1. Stage 1 content is ahead of baseline (AP-B, AP-D, AP-E done; AP-C partial; AP-F started). Stage 0 closes on owner tasks. Two items threaten later deadlines and are scheduled first.
+
+| ID | Task | Owner | Depends on | Due | Status | Why it is on the critical path |
+|---|---|---|---|---|---|---|
+| S1-01 | **iOS toolchain feasibility**: install Xcode + iOS platform, build and run a trivial app on the iPhone 15 Pro Max with a free signing team; log disk before/after | Owner (Claude guides) | Disk check | **12-11** | Not started | D-11 option A (phone-first) depends on it. Xcode with the iOS platform needs on the order of 10–20 GB [EST, measure]; ≈ 22 GB is free, so it may consume the Stage 2 benchmark space (S0-11). If it cannot fit or deploy, D-11 must be revisited **before** the BOM |
+| S1-02 | Workshop electronics inventory (MCUs, haptic actuators/drivers, batteries, chargers, buttons, test equipment) | Owner | — | **12-10** | Not started | The BOM needs it; unrecorded parts get bought twice |
+| S1-03 | Initial BOM for the wearable unit + purchase approval request | Claude | S1-01, S1-02 | **12-15** | Not started | Order must be placed by 12-18 (CP-2) before Christmas post |
+| S1-04 | Approve or amend BOM; place order | Owner | S1-03 | **12-16 / 12-18** | Not started | CP-2 |
+| S1-05 | Close AP-C: G-1…G-6 evidence for CP-3 | Claude + Owner | S1-01 | 12-16 | In progress | M1 needs a justified portable host |
+| S1-06 | Competitor and assistive-technology research (gaps in `COMPETITOR_RESEARCH.md`) | Claude | — | 12-14 | Not started | M1 deliverable |
+| S1-07 | User problem definition + initial user requirements, desk-based only | Claude | D-01 | 12-14 | Not started | M1 deliverable; no participant contact |
+| S1-08 | Decisions D-01, D-04, D-06, D-07, D-08 (Stage 0) and D-02, D-03 (Stage 1) | Owner | — | 12-10 / 12-17 | Open | D-02 decides whether Stage 5 user testing is possible at all |
+| S1-09 | Risk refresh, scope freeze, M1 exit review | Claude | all above | 12-17 | Not started | M1 |
+
+**Rule while ahead:** AP-F benchmarking may continue, but not at the expense of S1-01 to S1-04. Early Stage 2 work does not count towards M1.
+
 ## 4. Future development backlog
 
 Items here are **not scheduled**. Format: idea · relevance · est. time · est. cost · dependencies · deadline impact if pulled into V1.
