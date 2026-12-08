@@ -22,11 +22,16 @@
 | File | Purpose | Requirement |
 |---|---|---|
 | `tools/moniq_env_check.py` | Stage 0: report the development machine's chip, memory, OS, Python and audio inputs without serials or personal paths | Stage 0 A0.2 |
+| `tools/moniq_mic_check.py` | Stage 0: record a clip, report peak/RMS dBFS, detect digital silence (macOS permission failure) and clipping, play back. Saves nothing unless `--save` | Stage 0 A0.2 |
 
 ## 3. Dependency and model register
 
 | Name | Version | Licence | Used for | Added | Reason |
 |---|---|---|---|---|---|
+| numpy | as installed (record in S0-06) | BSD-3-Clause | Audio arrays | 2026-12-08 | Already a repository dependency |
+| sounddevice | as installed (record in S0-06) | MIT (bundles PortAudio, MIT) | Microphone capture and playback | 2026-12-08 | Smallest maintained PortAudio binding; no compiler needed on macOS |
+
+**MacBook environment rule (8 GB RAM, low disk):** the MONIQ `.venv` gets only MONIQ dependencies. Do **not** install the Second Sight `requirements.txt` (PyTorch, Ultralytics, OpenCV: several GB) on the MacBook unless a MONIQ task needs it.
 
 ## 4. To be produced in Stage 1
 

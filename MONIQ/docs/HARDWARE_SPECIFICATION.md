@@ -13,9 +13,42 @@ Nothing in this section may be filled in from assumption. Record only what physi
 
 Paste the output of `python3 tools/moniq_env_check.py` (run on the MacBook from the repository root) below. The tool omits serial numbers and hardware UUIDs and replaces your home path and the possessive in device names.
 
+Recorded 2026-12-08 11:37 UTC by the owner (task S0-03). One device name was user-chosen and is replaced below; the shell prompt was not recorded.
+
 ```
-(not yet recorded)
+OS: Darwin 15.0.1 (Darwin 24.0.0)
+Architecture (Python build): arm64
+Running under Rosetta: no
+CPU: Apple M2
+Logical CPUs: 8
+machine_name: MacBook Air
+machine_model: Mac14,2
+chip_type: Apple M2
+number_processors: proc 8:4:4
+physical_memory: 8 GB
+Disk free (home volume): 10.1 GB
+Python: 3.13.5 at /Library/Frameworks/Python.framework/Versions/3.13/bin/python3
+In virtualenv: no
+
+Tools on PATH: git=yes, brew=yes, ffmpeg=no, cmake=no, code=yes, pycharm=no
+Python packages: numpy=2.4.6, sounddevice=absent, torch=absent, onnxruntime=absent
+
+Audio input devices:
+  - <user-named device> Microphone | 1 ch | 48000 Hz | unknown
+  - MacBook Air Microphone | 1 ch | 48000 Hz | builtin | DEFAULT
 ```
+
+**Engineering reading**
+
+| Fact | Consequence |
+|---|---|
+| Apple M2 (4 performance + 4 efficiency cores), native arm64 Python | On-device ASR is plausible with Metal/Core ML-accelerated runtimes (to be measured, not assumed) |
+| **8 GB unified memory** | The binding constraint. ASR + diarisation + sound classifier + IDE + browser must fit in ~8 GB shared with the GPU. Model choice is limited to small/quantised models; large Whisper-class models are ruled out for live use (R-02) |
+| **10.1 GB free disk** | **Blocker** for Stage 2. With 8 GB RAM macOS swaps to disk, and low free space degrades the whole machine. Target ≥ 30 GB free before installing ML tooling (task S0-11, risk R-14) |
+| Python 3.13.5 (python.org build) | Meets the ≥ 3.11 rule. Some ML wheels may lag on 3.13; check per package in Stage 1 |
+| No `ffmpeg`, no `cmake` | Needed in Stage 2 (audio conversion; building native ASR runtimes). Install via Homebrew **after** S0-11 |
+| Second input, transport "unknown", user-named | Probably an iPhone Continuity microphone. Owner to confirm. Not to be used for tests: its availability and processing are outside our control |
+
 
 ### 1.2 Electronics
 

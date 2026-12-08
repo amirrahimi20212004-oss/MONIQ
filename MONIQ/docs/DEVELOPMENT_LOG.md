@@ -4,6 +4,36 @@ One entry per working session, newest first. Each entry: stage, objective, work 
 
 ---
 
+## 2026-12-08 (day −1) — Session 2
+
+| Item | Value |
+|---|---|
+| Stage | Pre-start; Stage 0 tasks |
+| Objective | Record the MacBook environment report (S0-03); prepare the microphone check (S0-06) |
+| Where | Owner's MacBook (env check); cloud container (new tool and tests) |
+
+**Work done**
+
+- Owner ran `tools/moniq_env_check.py` on the MacBook. Recorded in `HARDWARE_SPECIFICATION.md` §1.1 with one user-chosen device name replaced. **CP-1 met.**
+- Findings: Apple M2, native arm64 Python 3.13.5, **8 GB RAM**, **10.1 GB free disk**, no ffmpeg/cmake. Risk R-02 raised to 15 (memory); new risk R-14 (disk, 15). New owner task S0-11 (free ≥ 30 GB).
+- Tool limitation found: the env check redacts possessive device names ("X's AirPods") but not other user-chosen names. Handled by manual replacement in the record; not worth more code now.
+- Wrote `tools/moniq_mic_check.py` and `tests/test_moniq_mic_check.py` (S0-12). It detects digital silence, which is how macOS reports a missing microphone permission.
+
+**Files changed:** `tools/moniq_mic_check.py` (new), `tests/test_moniq_mic_check.py` (new), `MONIQ/docs/HARDWARE_SPECIFICATION.md`, `MILESTONE_REGISTER.md`, `RISK_REGISTER.md`, `SOFTWARE_SPECIFICATION.md`, `DEVELOPMENT_LOG.md`
+
+**Test results**
+
+| Command | Where | Result |
+|---|---|---|
+| `python3 tools/moniq_env_check.py` | **Owner's MacBook** | Report above; 3 findings |
+| `python3 -m unittest tests.test_moniq_mic_check tests.test_moniq_env_check` | Cloud container | 13 passed. Mic tests use synthetic signals only; **no real microphone tested yet** |
+
+**Schedule status:** ON TRACK. Stage 0 acceptance: A0.1 met; A0.2 partial; A0.3 not met; A0.4 partial.
+
+**Next task:** S0-11 (free disk), then S0-06 (venv + mic check).
+
+---
+
 ## 2026-12-08 (day −1, before the baseline start) — Session 1
 
 | Item | Value |
