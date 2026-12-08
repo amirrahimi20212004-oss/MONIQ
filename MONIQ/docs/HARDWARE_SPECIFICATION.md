@@ -2,8 +2,8 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.1 (2026-12-08) |
-| Status | §1 inventory: **template, owner to fill (tasks S0-03, S0-05)**. §2: Stage 0 working hypothesis, **not a decision**. Hardware architecture is decided in Stage 1 (M1) |
+| Version | 0.2 (2026-12-08) |
+| Status | §1 inventory: **template, owner to fill (tasks S0-03, S0-05)**. §2 is a Stage 0 hypothesis; §3 records AP-C evidence and a proposed direction only. **No hardware is selected, bought or ordered.** Owner D-11 / CP-3 review remains open. |
 
 ## 1. Existing equipment inventory (Stage 0 deliverable)
 
@@ -108,6 +108,29 @@ The block diagram below exists to expose decisions, not to make them.
 
 **Engineering view at day 0:** Option A or B for V1; C only as a stretch once A/B works. Building a custom low-latency BLE audio stream is a common way to lose a month. Stage 1 must decide with a measured or cited justification.
 
-## 3. Specification (Stage 1 onwards)
+## 3. AP-C deployment and transport assessment (review gate)
 
-Not started. Will hold: final block diagram, part numbers, pinout, power budget, link budget, enclosure drawings, and measured power consumption (Stage 3).
+The detailed cited assessment is in COMPUTE_ARCHITECTURE.md. It adds no part number, BOM line or purchase request.
+
+| Area | AP-C evidence / proposed direction | Status |
+|---|---|---|
+| Portable core host | Phone-first hybrid is proposed because an already-owned compatible phone would avoid a new host purchase and can keep the core local. It is conditional on identification and measured G-1…G-6 compatibility gates. | **Owner D-11 review required** |
+| Dedicated compute | Raspberry Pi 5 and Jetson Orin Nano Super were compared as Linux / edge-AI alternatives. Neither is selected or approved to buy; power, thermal and cost make them research / fallback options only. | No action |
+| Audio transport | Validate a pre-certified wireless microphone with USB receiver as a **candidate class**; use BLE only for haptic, button, battery and heartbeat control. Custom Wi-Fi / BLE audio remains future engineering. | No product selected |
+| Smart glasses | XREAL, Vuzix and Meta display paths were evaluated on paper. Phone/laptop display stays the working V1 assumption until D-03. | No purchase / no SDK work |
+| Cloud | Not approved, not used. A privacy/security/latency/cost/availability assessment framework exists in COMPUTE_ARCHITECTURE.md §6. | D-05 remains open |
+
+### 3.1 AP-C physical boundary (proposed, not an implementation)
+
+~~~text
+wearable microphone -> audio transport -> portable host
+wearable button / battery / heartbeat <-> BLE control <-> portable host
+wearable haptic <- pattern ID <- portable host
+nearby computer (temporary context only, D-09 Option B)
+~~~
+
+The final hardware specification cannot be written until the owner completes the physical inventory and D-11 is resolved. Any battery, enclosure, link budget or part-number claim before that point would be an unverified assumption.
+
+## 4. Specification (Stage 1 onwards)
+
+Not started. After owner review, this section may hold a final block diagram, part numbers, pinout, power budget, link budget, enclosure drawings and Stage 3 measured power consumption. No entry is added without evidence and any purchase needs its own written approval.

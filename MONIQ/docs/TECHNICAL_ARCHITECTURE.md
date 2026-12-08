@@ -2,10 +2,10 @@
 
 | Item | Value |
 |---|---|
-| Version | **0.1 — AP-B logical architecture** (2026-12-08) |
-| Status | Proposed. Frozen at M1 (2026-12-17) together with AP-C (deployment hosts), AP-D (model shortlist) and AP-E (performance gates) |
+| Version | **0.2 — AP-B logical architecture + AP-C deployment assessment** (2026-12-08) |
+| Status | Proposed. AP-C evidence/recommendation is ready but awaits owner D-11 review; no portable host, transport or glasses purchase is selected. Frozen at M1 (2026-12-17) together with approved AP-C placement, AP-D model shortlist and AP-E performance gates |
 | Governs | Module boundaries, event contracts, execution model, resource strategy, failure model |
-| Does not decide | Which device is the portable host (AP-C), which models (AP-D, final choice by benchmark in Stage 2, CR-005), numeric gates (AP-E) |
+| Does not decide | Exact portable host / audio product / glasses platform (owner D-11 and later purchase approval); models (AP-D, final choice by benchmark in Stage 2, CR-005); numeric gates (AP-E) |
 | Owner conditions | `MASTER_PROJECT_PLAN.md` §9. In particular: development-host limits are not product limits; the nearby computer is never a permanent dependency |
 
 **Tags:** **[EST]** engineering estimate, not measured · **[SRC]** cited · **[MEAS]** measured (none yet). Every [EST] number becomes a Stage 2 measurement.
@@ -175,10 +175,14 @@ Latency, staleness and loss are therefore measurable from logs without extra ins
 
 | Direction | Messages |
 |---|---|
-| Wearable → host | Audio frames (link option decided in AP-C), button events, battery level, firmware heartbeat |
-| Host → wearable | Haptic pattern ID + intensity, status LED state, time sync ping |
+| Wearable → host | Audio frames via a separately evaluated transport; button events, battery level and firmware heartbeat over the low-rate control link. AP-C proposes validation of a pre-certified USB-receiver wireless-mic category; it selects no product and does not approve a purchase (COMPUTE_ARCHITECTURE.md §4) |
+| Host → wearable | Haptic pattern ID + intensity, status LED state, time sync ping over paired BLE control; this channel does not carry the audio stream |
 
 Physical transport and framing are AP-C decisions.
+
+### 3.3 AP-C deployment boundary (proposed, pending D-11)
+
+The compute assessment is recorded in COMPUTE_ARCHITECTURE.md. It proposes a phone-first hybrid: the portable core path lives on the phone; wearable I/O is microphone, haptic, button and health; a nearby computer may implement only the temporary, location-transparent heavy context interface authorised by D-09 Option B. The core is explicitly testable with that computer absent. A Pi-class or Jetson-class host is a research/fallback candidate only, not a V1 selection. Cloud is not approved.
 
 ## 4. Execution model
 
@@ -231,7 +235,7 @@ Each subsystem may have a different model on each host. The **vision requirement
 | Host | Role | Constraint |
 |---|---|---|
 | Development (M2, 8 GB) | Build, benchmark, debug; may run everything with scheduling | Shares RAM with IDE and browser. Limits here are not product limits (CR-001) |
-| Portable (AP-C) | V1 core path on 8 March (D-09) | Battery, thermal, OS memory limits |
+| Portable (AP-C) | V1 core path on 8 March (D-09) | Proposed phone-first hybrid pending D-11 and measured compatibility gates; battery, thermal, OS memory and audio-input limits must be measured (COMPUTE_ARCHITECTURE.md §3) |
 | Nearby computer (temporary, D-09) | V1 heavy context only | Must be removable (§6) |
 | Future wearable | Sensing, haptics, display; compute later | Future-engineering tier |
 
@@ -318,17 +322,17 @@ Every requirement in `SYSTEM_REQUIREMENTS.md` maps to the component that satisfi
 | SR-ENV-03 | §4.1 alert budget |
 | SR-ENV-04 | L5a dedup, suppression, priority |
 | SR-ENV-05 | L3 output language; L6 alert view |
-| SR-HW-01 | Wearable unit → L0 input |
-| SR-HW-02 | §3.2 protocol; §8 link-loss handling |
+| SR-HW-01 | Wearable unit → L0 input; AP-C capture/host boundary (COMPUTE_ARCHITECTURE.md §4) |
+| SR-HW-02 | §3.2 protocol; §8 link-loss handling; AP-C transport evidence and soak-test gates (COMPUTE_ARCHITECTURE.md §4) |
 | SR-HW-03 | L6 haptic pattern IDs; wearable pattern library |
 | SR-HW-04 | L6 controls → L5 |
-| SR-HW-05 | Wearable unit (AP-C power design) |
+| SR-HW-05 | Wearable unit; AP-C documents host/transport power uncertainty, but no runtime is claimed until measured (COMPUTE_ARCHITECTURE.md §§3–4) |
 | SR-HW-06 | Wearable unit (AP-C, Stage 4 enclosure) |
 | SR-HW-07 | Wearable unit (AP-C power design) |
 | SR-UI-01 | L6 caption view |
 | SR-UI-02 | L0 health, L5c watchdog, §5.5, §8 |
 | SR-UI-03 | L6 status |
-| SR-PRIV-01 | §7 network: none by default |
+| SR-PRIV-01 | §7 network: none by default; cloud assessment framework and explicit non-approval (COMPUTE_ARCHITECTURE.md §6) |
 | SR-PRIV-02 | §7 RAM-only audio and transcripts |
 | SR-PRIV-03 | §7 consented test recordings |
 | SR-SAFE-01 | L3 language rules; L6 strings (reviewed per release) |
@@ -341,8 +345,8 @@ Every requirement in `SYSTEM_REQUIREMENTS.md` maps to the component that satisfi
 
 | Question | Package |
 |---|---|
-| Which device is the portable host; does the wearable stream audio itself (link options A–D, `HARDWARE_SPECIFICATION.md` §2.1) | AP-C |
-| Glasses platforms: display SDK, audio access, cost, power | AP-C |
+| Owner D-11: approve/reject phone-first hybrid subject to compatibility gates; exact portable host and transport product remain unselected | AP-C review gate |
+| Any glasses platform after D-03: SDK terms, UK availability, display readability, audio/data route, fit and power | Future engineering; AP-C paper evaluation completed |
 | Candidate models and runtimes per layer; whether one runtime family can serve all layers on all hosts | AP-D |
 | Numeric gates for every subsystem (accuracy, latency, memory, reliability, offline, resource use) | AP-E |
-| Whether the always-on set fits the portable host's energy budget for ⟨4 h⟩ | AP-C estimate, Stage 3/5 measurement |
+| Whether the always-on set fits the portable host's energy budget for ⟨4 h⟩ | Stage 3/5 measurement; AP-C deliberately supplies no runtime claim |

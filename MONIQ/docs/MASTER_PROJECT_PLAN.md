@@ -86,7 +86,7 @@ The repository already holds MONIQ Phase 0 research (`MONIQ/research/`) and a go
 |---|---|---|---|
 | CP-1 | MacBook chip, RAM and OS known (Stage 0 inventory) | 2026-12-10 | Decides whether on-device ASR/diarisation is real-time. An Intel MacBook changes the architecture |
 | CP-2 | Hardware BOM approved and **first order placed** | **≈ 2026-12-18** | Stage 3 starts 8 Jan. UK Christmas post (≈ 19 Dec–2 Jan) delays deliveries. Ordering after ~21 Dec risks starting Stage 3 with no parts |
-| CP-3 | Portable compute host chosen (phone, Raspberry Pi, or laptop-in-bag) | 2026-12-17 (Stage 1) | Stage 4 "portable operation" is impossible without it, and it changes which models can run |
+| CP-3 | Portable compute host chosen (phone, Raspberry Pi, or laptop-in-bag) | 2026-12-17 (Stage 1) | **AP-C evidence/recommendation ready; D-11 owner review pending. Not met.** |
 | CP-4 | Decision on who may take part in Stage 5 testing (D-02) and, if anyone other than the owner, legal prerequisites cleared | Decision by **2026-12-17**; prerequisites by **2027-02-04** | Lawful basis, DPIA and consent material take weeks, not days. Leaving it to February guarantees Stage 5 user testing fails |
 | CP-5 | Recorded speech/sound test sets exist before models are compared | 2026-12-24 (inside Stage 2) | Without fixed test data, Stage 2 results are not reproducible |
 | CP-6 | Owner availability 24 Dec–1 Jan | Stage 2 | Stage 2 spans Christmas. 30 h/week assumed; confirm (D-07) |
@@ -125,6 +125,7 @@ The repository already holds MONIQ Phase 0 research (`MONIQ/research/`) and a go
 | D-07 | Owner availability 24 Dec–1 Jan | Needed to plan Stage 2 | 2026-12-11 | Open |
 | D-09 | Final-demo dependency on the MacBook (CR-003): (A) demo fully on portable host + wearable, or (B) core path on portable host, context may use a nearby host | Recommend **B**, with A attempted if Stage 3 runs ahead | 2026-12-11 | **Decided 2026-12-08: Option B** (with owner conditions, §9) |
 | D-10 | Approve or reject change records CR-001 … CR-008 (`MONIQ/governance/MONIQ-V1-CHANGE-RECORD.md`) | — | 2026-12-10 | **Decided 2026-12-08: all approved**; CR-002 with tiering qualification |
+| D-11 | AP-C portable deployment direction (CP-3) | (A) approve phone-first hybrid conditional on measured G-1…G-6, no procurement; (B) retain research-only, no host choice; (C) request a separately costed dedicated-host trial, no order. **Recommend A.** See COMPUTE_ARCHITECTURE.md §8 | 2026-12-17 | **Open — AP-C review gate** |
 | D-08 | Confirm the supersessions in §3 (build-first replaces validation-first) | Recommend confirming; recorded here as the working position | 2026-12-11 | Open (working position applied) |
 
 ## 8. Baseline change log
@@ -133,6 +134,7 @@ The repository already holds MONIQ Phase 0 research (`MONIQ/research/`) and a go
 |---|---|---|---|
 | 2026-12-08 | Baseline 1.0 created from the directive | Owner directive | — |
 | 2026-12-08 | Architecture-preservation directive received; CR-001 … CR-008 recorded | Owner, 2026-12-08 (D-10) | Directive of 2026-12-08 (`MONIQ/governance/`) |
+| 2026-12-08 | AP-C evidence, proposed phone-first hybrid and cloud assessment framework recorded; D-11 opened | No approval yet | Research only; no requirements, models, procurement or milestone status changed |
 
 ## 9. Standing owner conditions (2026-12-08)
 

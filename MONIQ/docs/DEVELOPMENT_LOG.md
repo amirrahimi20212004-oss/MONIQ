@@ -1,5 +1,41 @@
 # MONIQ V1 — Development log
 
+## 2026-12-08 (day −1) — Session 5 — AP-C compute and wearable-host assessment
+
+| Item | Value |
+|---|---|
+| Stage | Pre-start; architecture-preservation package AP-C (Stage 1 content brought forward) |
+| Objective | Compare smartphone, dedicated compute and hybrid deployment; assess glasses on paper; assess wearable-to-host audio transport; define cloud-use assessment framework |
+| Where | Repository documents; current public vendor, standards and UK privacy/security sources |
+
+**Repository state checked first:** branch claude/brave-galileo-6dguw0, commit cdd55951b8ef453dd4293b3bec21596fafb1bddb (AP-B). The current chat directory contained no checkout, so the source branch was inspected through the connected repository before preparing this update.
+
+**Work completed:** Created COMPUTE_ARCHITECTURE.md v0.1 with dated citations and a non-procurement assessment. Updated the technical architecture’s physical deployment boundary and trace notes; added an AP-C summary to the hardware specification; opened owner decision D-11; updated CP-3, AP-C tracking and risks R-05/R-06 plus R-15/R-16.
+
+**Evidence findings:**
+
+- Proposed, **not approved**, route: phone-first hybrid for the portable core, conditioned on seven compatibility / measurement gates. A nearby computer remains context-only under D-09 Option B.
+- Raspberry Pi 5 and Jetson Orin Nano Super remain cited dedicated-host alternatives, not purchases or V1 selections. Published power/cost facts make them poor assumptions for an unmeasured four-hour wearable route.
+- Audio recommendation is a pre-certified wireless microphone with USB receiver as a *candidate class* to validate, with BLE reserved for wearable control. No product, supplier or purchase is selected.
+- XREAL, Vuzix and Meta glasses were evaluated only as future presentation paths. D-03 remains open; no glasses are an M1 dependency.
+- Cloud remains unapproved and unused. The new framework requires purpose/minimisation, UK-GDPR/transfer evidence, biometric boundary, security, latency/resilience, cost and availability evidence plus D-05 before any use.
+
+**Preserved conditions:** no requirement was changed; no model was selected; no hardware was purchased, ordered or added to the BOM; no human testing/data collection was initiated; no cloud account/API was used; AP-D was not started; AP-C is not marked complete.
+
+**Tests**
+
+| Check | Where | Result |
+|---|---|---|
+| python3 tools/moniq_trace_check.py | Local reconstructed document checkout | **Pass** — 30/30 v0.1 requirements traced; 0 undefined requirement references |
+| python3 -m unittest tests.test_moniq_trace_check tests.test_moniq_env_check tests.test_moniq_mic_check | Local reconstructed document checkout | **20 passed** |
+| Technical/cost/availability figures | Document review | Every external figure is cited in COMPUTE_ARCHITECTURE.md; prices are dated snapshots only, not quotes. No latency/power/runtime result is claimed as measured. |
+
+**Schedule status:** AP-C research is ahead of the baseline dates, but CP-3 remains **not met** and AP-C is at the owner review gate. M0 and M1 remain incomplete. The lack of a phone inventory and host measurements is now explicitly tracked as R-15.
+
+**Next:** owner reviews D-11. Stop here: do not start AP-D, procure hardware, or make a cloud / glasses commitment.
+
+---
+
 One entry per working session, newest first. Each entry: stage, objective, work done, files changed, test results (with where they ran), decisions, open items, schedule status. Unfinished work is never assumed done between sessions.
 
 ---
