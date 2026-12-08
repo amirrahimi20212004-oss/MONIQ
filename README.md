@@ -8,18 +8,19 @@ MONIQ is the active project in this repository. Its working definition (not yet 
 
 | | |
 |---|---|
-| Roadmap of record | Strategic Reassessment 2.0 §10: Phase 0 audit → 1 problem validation → 2 value validation → 3 Conversation prototype → 4 technical validation → 5 independent user evaluation; later S, V, H, C+ |
-| Current position | **Phase 0, not exited.** No engineering phase is active. Every research gate is closed |
-| Rule | No phase automatically authorises the next. Each transition needs a written owner decision |
-| Restrictions in force | No participant recruitment, interviews, participant testing, deployment or external research |
+| Plan of record | **MONIQ V1 90-day build**, 9 Dec 2026 → 8 Mar 2027, set by the owner directive of 2026-12-08 (`MONIQ/governance/MONIQ-V1-MASTER-DIRECTIVE-2026-12-08.md`). It supersedes the validation-first sequencing of Strategic Reassessment 2.0 §10; the conflicts and open owner decisions are listed in `MONIQ/docs/MASTER_PROJECT_PLAN.md` §3 and §7 |
+| Current position | See `MONIQ/docs/MILESTONE_REGISTER.md` (single source of status) |
+| Restrictions still in force | No participant recruitment, interviews, participant testing, deployment or external research until the owner decides D-02 (`MASTER_PROJECT_PLAN.md` §7) |
+| Product rule | Not a medical device, not clinically validated, not a safety device |
 
-Details and evidence: `MONIQ/governance/MONIQ-REPOSITORY-TAKEOVER-RECORD.md`.
+Project documents: `MONIQ/docs/`. Earlier governance and evidence: `MONIQ/governance/MONIQ-REPOSITORY-TAKEOVER-RECORD.md`.
 
 ## Repository layout
 
 | Path | Contents | Owner project |
 |---|---|---|
-| `MONIQ/governance/` | Owner decisions and the repository takeover record | MONIQ |
+| `MONIQ/docs/` | **V1 project documents**: plan, requirements, milestone register, logs, reports | MONIQ |
+| `MONIQ/governance/` | Owner directive, owner decisions and the repository takeover record | MONIQ |
 | `MONIQ/migration/` | Component map (Second Sight → MONIQ), readiness checklist, migration log | MONIQ |
 | `MONIQ/research/phase-0/` | Phase 0 research documents | MONIQ |
 | `MONIQ/research/scratchpad/` | Working documents (not approved), including `roadmap-archive/` | MONIQ |
@@ -31,7 +32,7 @@ Details and evidence: `MONIQ/governance/MONIQ-REPOSITORY-TAKEOVER-RECORD.md`.
 | `tools/`, `benchmarks/`, `experiments/` | Lab tools and configuration | Second Sight |
 | `docs/` | Second Sight study records; `docs/second-sight/` holds the V0.3 user guide | Second Sight |
 
-MONIQ code will live in `moniq_*` packages (`moniq_core`, `moniq_conversation`, `moniq_vision`, `moniq_hearing`, `moniq_eval`; 2.0 §3.1) once a roadmap phase authorises building them. None exists yet, on purpose. Second Sight components that MONIQ adopts will move into those packages, with their history, at that point. `MONIQ/migration/SECOND-SIGHT-COMPONENT-MAP.md` lists which components are candidates.
+MONIQ code will live in `moniq_*` packages (`moniq_core`, `moniq_conversation`, `moniq_vision`, `moniq_hearing`, `moniq_eval`; 2.0 §3.1) when V1 code first needs them (Stage 2 onwards; `MONIQ/docs/SOFTWARE_SPECIFICATION.md` §1). None exists yet, on purpose: no empty packages. The only MONIQ code so far is the Stage 0 tool `tools/moniq_env_check.py`. Second Sight components that MONIQ adopts will move into those packages, with their history, at that point. `MONIQ/migration/SECOND-SIGHT-COMPONENT-MAP.md` lists which components are candidates.
 
 ## Development environment
 

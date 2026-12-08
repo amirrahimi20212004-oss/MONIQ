@@ -1,0 +1,68 @@
+# MONIQ V1 — Milestone and task register
+
+Baseline dates: `MASTER_PROJECT_PLAN.md` §4. A milestone is **Complete** only when every acceptance criterion has evidence listed here. Code written ≠ complete.
+
+Status values: Not started · In progress · Partially complete · Complete (verified) · Failed / Blocked.
+
+## 1. Master milestone register
+
+| ID | Stage | Milestone | Planned finish | Forecast finish | Actual finish | Status | Evidence |
+|---|---|---|---|---|---|---|---|
+| M0 | 0 | Project initialisation | 2026-12-10 | 2026-12-10 | — | In progress | §3 below |
+| M1 | 1 | Research and system architecture; scope frozen | 2026-12-17 | 2026-12-17 | — | Not started | — |
+| M2 | 2 | Software intelligence engine demonstrable | 2027-01-07 | 2027-01-07 | — | Not started | — |
+| M3 | 3 | Hardware integrated with software | 2027-01-21 | 2027-01-21 | — | Not started | — |
+| M4 | 4 | Wearable demonstrator | 2027-02-04 | 2027-02-04 | — | Not started | — |
+| M5 | 5 | Testing and validation results | 2027-02-18 | 2027-02-18 | — | Not started | — |
+| M6 | 6 | Commercial and technical assessment; final demo | 2027-03-08 | 2027-03-08 | — | Not started | — |
+
+### Intermediate checkpoints (dependencies from `MASTER_PROJECT_PLAN.md` §4.1)
+
+| ID | Checkpoint | Planned | Status |
+|---|---|---|---|
+| CP-1 | MacBook spec known | 2026-12-10 | Not started (task S0-03) |
+| CP-2 | First hardware order placed (approved) | 2026-12-18 | Not started |
+| CP-3 | Portable compute host chosen | 2026-12-17 | Not started |
+| CP-4 | Stage 5 participant decision (D-02) | 2026-12-17 | Not started |
+| CP-5 | Fixed speech/sound test sets recorded | 2026-12-24 | Not started |
+| CP-6 | Christmas availability confirmed (D-07) | 2026-12-11 | Not started |
+
+## 2. Stage 0 acceptance criteria
+
+| # | Criterion (directive §4) | How it is verified | Status | Evidence |
+|---|---|---|---|---|
+| A0.1 | Repository exists | Remote reachable; tracking docs committed and pushed | **Met** (2026-12-08) | `amirrahimi20212004-oss/MONIQ`, branch `claude/brave-galileo-6dguw0`; `MONIQ/docs/` |
+| A0.2 | Development environment works | On the **owner's MacBook**: `tools/moniq_env_check.py` report recorded; venv created; a microphone records and plays back a 5 s clip; `python -m unittest tests.test_moniq_env_check` passes | Not met | Container checks only (see `DEVELOPMENT_LOG.md`), which do not count: V1 runs on the MacBook |
+| A0.3 | Equipment inventory documented | `HARDWARE_SPECIFICATION.md` §1 filled by the owner from the physical workshop | Not met | Template only |
+| A0.4 | Initial technical requirements written | `SYSTEM_REQUIREMENTS.md` v0.1 exists, every requirement has an ID, source and verification method; owner has reviewed it | Partially met | Draft v0.1 written 2026-12-08; owner review pending |
+
+## 3. Task register — current stage (Stage 0)
+
+Owner = who must do it. "Claude" tasks are done in the repository; "Owner" tasks need the physical world or a decision.
+
+| ID | Task | Owner | Depends on | Due | Est. | Status | Notes / evidence |
+|---|---|---|---|---|---|---|---|
+| S0-01 | Record the directive verbatim; create `MONIQ/docs/` tracking set | Claude | — | 12-09 | 2 h | **Done** 12-08 | `MONIQ/governance/MONIQ-V1-MASTER-DIRECTIVE-2026-12-08.md`; `MONIQ/docs/*.md` |
+| S0-02 | Review existing repository and reconcile with directive | Claude | — | 12-09 | 1 h | **Done** 12-08 | `MASTER_PROJECT_PLAN.md` §3 |
+| S0-03 | Run `tools/moniq_env_check.py` on the MacBook and commit the report into `HARDWARE_SPECIFICATION.md` §1.1 | Owner | S0-04 | 12-09 | 0.5 h | Not started | First concrete task |
+| S0-04 | Write the MacBook environment check tool (stdlib only, no serials/usernames in output) with tests | Claude | — | 12-09 | 1.5 h | **Done** 12-08 | `tools/moniq_env_check.py`; `tests/test_moniq_env_check.py` |
+| S0-05 | Physical equipment inventory (microcontrollers, mics, haptics, batteries, test equipment, 3D printer?) | Owner | — | 12-10 | 2–3 h | Not started | Fill `HARDWARE_SPECIFICATION.md` §1.2–1.4 |
+| S0-06 | MacBook dev setup: clone repo, Python ≥ 3.11 venv, VS Code/PyCharm interpreter, microphone permission for the terminal/IDE, 5 s record/playback test | Owner (Claude guides) | S0-03 | 12-10 | 1–2 h | Not started | Evidence: command output pasted in `DEVELOPMENT_LOG.md` |
+| S0-07 | Write baseline system requirements v0.1 | Claude | — | 12-10 | 2 h | **Done (draft)** 12-08 | `SYSTEM_REQUIREMENTS.md` |
+| S0-08 | Owner review of `SYSTEM_REQUIREMENTS.md` v0.1 and decisions D-01, D-04, D-06, D-07, D-08 | Owner | S0-07 | 12-10 | 1 h | Not started | Record answers in `MASTER_PROJECT_PLAN.md` §7 |
+| S0-09 | Initial risk register | Claude | — | 12-10 | 1 h | **Done** 12-08 | `RISK_REGISTER.md` |
+| S0-10 | Stage 0 exit review: verify A0.1–A0.4, issue notification | Claude | S0-03, S0-05, S0-06, S0-08 | 12-10 | 0.5 h | Not started | — |
+
+**Stage 0 progress:** 5 of 10 tasks done; acceptance criteria 1 of 4 met, 1 partial. Remaining tasks are all owner-side.
+
+## 4. Future development backlog
+
+Items here are **not scheduled**. Format: idea · relevance · est. time · est. cost · dependencies · deadline impact if pulled into V1.
+
+| ID | Idea | Relevance | Time | Cost | Dependencies | Impact on 8 Mar deadline |
+|---|---|---|---|---|---|---|
+| BL-01 | Enrolled speaker identification ("this is Sarah") | Medium | 1–2 wk | £0 software; legal advice £££ | Consent of every enrolled person; DPIA | High — biometric data; do not pull in |
+| BL-02 | Display glasses output | High for product, low for V1 evidence | 2–3 wk | £300–£800 | Glasses with open SDK | High — exceeds monthly cap |
+| BL-03 | Direction of arrival with a multi-mic array | High (2.0 §5.2 differentiator) | 3–4 wk | £30–£80 | Mic array, synchronised capture | High — would displace Stage 3 work |
+| BL-04 | Vision / active-speaker detection | Low for V1 | 4+ wk | £0–£50 | Camera, privacy review | Very high |
+| BL-05 | BSL or non-English captions | Medium | Unknown | Unknown | Models, access specialist | Very high |

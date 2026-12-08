@@ -1,0 +1,33 @@
+# MONIQ V1 — Software specification
+
+| Item | Value |
+|---|---|
+| Version | 0.1 (2026-12-08) |
+| Status | Repository conventions only. Software architecture and technology selection are Stage 1 deliverables (M1) |
+
+## 1. Repository conventions (in force)
+
+| Rule | Detail |
+|---|---|
+| Packages | MONIQ code lives in `moniq_*` packages at the repository root (2.0 §3.1). A package is created when the first code that needs it is written, not before |
+| Stable vs experimental | Stable code in `moniq_*` packages with tests. Experiments in `experiments/moniq/<YYYY-MM-DD>-<name>/` with a README stating question, method, result. Experimental code is never imported by stable code |
+| Second Sight code | Unchanged (`second_sight_*`). MONIQ code must not import `second_sight.py` / `second_sight_v03.py`. Lab infrastructure may be moved into `moniq_eval` with history when needed |
+| Tests | `python -m unittest discover` must pass. New code needs tests |
+| Dependencies | Every new dependency recorded in §3 with licence and reason. Pinned in `requirements*.txt` |
+| Data | Audio, recordings and model weights never committed (`.gitignore`) |
+| Tools | Developer CLI scripts in `tools/` (stdlib where possible) |
+
+## 2. Existing MONIQ software
+
+| File | Purpose | Requirement |
+|---|---|---|
+| `tools/moniq_env_check.py` | Stage 0: report the development machine's chip, memory, OS, Python and audio inputs without serials or personal paths | Stage 0 A0.2 |
+
+## 3. Dependency and model register
+
+| Name | Version | Licence | Used for | Added | Reason |
+|---|---|---|---|---|---|
+
+## 4. To be produced in Stage 1
+
+Technology selection with justification for: streaming ASR, diarisation, sound classification, keyword spotting, summarisation (if kept), notification engine, host ↔ MCU protocol, MCU firmware toolchain, and the display client. Candidates to evaluate are listed only once Stage 1 begins, with licence and on-device feasibility on the confirmed MacBook (CP-1).
