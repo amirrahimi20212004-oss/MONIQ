@@ -2,8 +2,8 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.2 (2026-12-08) |
-| Status | §1 inventory: **template, owner to fill (tasks S0-03, S0-05)**. §2 is a Stage 0 hypothesis; §3 records AP-C evidence and a proposed direction only. **No hardware is selected, bought or ordered.** Owner D-11 / CP-3 review remains open. |
+| Version | 0.3 (2026-12-08) |
+| Status | §1 inventory: **template, owner to fill (tasks S0-03, S0-05)**. D-11 option A establishes phone-first hybrid as the working direction, conditional on G-1…G-6. **No exact hardware is selected, bought or ordered.** CP-3 implementation evidence remains open. |
 
 ## 1. Existing equipment inventory (Stage 0 deliverable)
 
@@ -114,7 +114,7 @@ The detailed cited assessment is in COMPUTE_ARCHITECTURE.md. It adds no part num
 
 | Area | AP-C evidence / proposed direction | Status |
 |---|---|---|
-| Portable core host | Phone-first hybrid is proposed because an already-owned compatible phone would avoid a new host purchase and can keep the core local. It is conditional on identification and measured G-1…G-6 compatibility gates. | **Owner D-11 review required** |
+| Portable core host | Phone-first hybrid is the owner-approved working direction. The actual phone is still unknown and any use is conditional on measured G-1…G-6 compatibility gates. | **CP-3 conditionally selected; implementation evidence open** |
 | Dedicated compute | Raspberry Pi 5 and Jetson Orin Nano Super were compared as Linux / edge-AI alternatives. Neither is selected or approved to buy; power, thermal and cost make them research / fallback options only. | No action |
 | Audio transport | Validate a pre-certified wireless microphone with USB receiver as a **candidate class**; use BLE only for haptic, button, battery and heartbeat control. Custom Wi-Fi / BLE audio remains future engineering. | No product selected |
 | Smart glasses | XREAL, Vuzix and Meta display paths were evaluated on paper. Phone/laptop display stays the working V1 assumption until D-03. | No purchase / no SDK work |

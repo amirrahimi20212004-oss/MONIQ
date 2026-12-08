@@ -1,5 +1,32 @@
 # MONIQ V1 — Development log
 
+## 2026-12-08 (day −1) — Session 6 — D-11 option A recorded; AP-C review gate closed
+
+| Item | Value |
+|---|---|
+| Stage | Pre-start; AP-C review / owner decision |
+| Objective | Record the owner’s D-11 decision without starting AP-D, selecting a product, buying hardware or changing requirements |
+| Where | Repository documents and local reconstructed document checkout |
+
+**Owner decision:** D-11 **option A**. A phone-first hybrid is the working portable-core direction, conditional on compatibility gates G-1…G-6. This is a direction decision, not evidence that an unnamed phone, receiver or wearable can satisfy the V1 core path.
+
+**Applied:** AP-C assessment status changed from review-pending to reviewed; TECHNICAL_ARCHITECTURE.md now describes the direction and its unmeasured gates; HARDWARE_SPECIFICATION.md records that no exact hardware is selected; CP-3 records conditional selection but remains implementation-open; risk R-06 and R-15 retain the unmeasured-host risk; D-11 and the plan change log record option A.
+
+**Not changed:** system requirements; model selection; BOM; expenditure register; cloud status; glasses status; human-testing restrictions. No hardware was purchased, ordered or added to the BOM. AP-D was not started.
+
+**Tests**
+
+| Check | Where | Result |
+|---|---|---|
+| python3 tools/moniq_trace_check.py | Local reconstructed document checkout | **Pass** — 30/30 requirements traced; 0 undefined references |
+| python3 -m unittest tests.test_moniq_trace_check tests.test_moniq_env_check tests.test_moniq_mic_check | Local reconstructed document checkout | **20 passed** |
+
+**Status:** D-11 review closed. AP-C remains partially complete while the phone, audio transport and G-1…G-6 evidence for CP-3 are outstanding. M0 and M1 retain their prior status.
+
+**Next evidence:** record the owner’s phone model and OS in the equipment inventory (S0-05, G-1).
+
+---
+
 ## 2026-12-08 (day −1) — Session 5 — AP-C compute and wearable-host assessment
 
 | Item | Value |

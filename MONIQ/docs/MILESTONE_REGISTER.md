@@ -22,7 +22,7 @@ Status values: Not started · In progress · Partially complete · Complete (ver
 |---|---|---|---|
 | CP-1 | MacBook spec known | 2026-12-10 | **Met** 2026-12-08: M2, 8 GB, 10.1 GB free (`HARDWARE_SPECIFICATION.md` §1.1) |
 | CP-2 | First hardware order placed (approved) | 2026-12-18 | Not started |
-| CP-3 | Portable compute host chosen | 2026-12-17 | **AP-C recommendation prepared; D-11 owner review pending — not met** |
+| CP-3 | Portable compute host chosen | 2026-12-17 | **D-11 option A: phone-first hybrid conditionally selected as the working direction. Actual phone / transport and G-1…G-6 implementation evidence remain open — not accepted as met.** |
 | CP-4 | Stage 5 participant decision (D-02) | 2026-12-17 | Not started |
 | CP-5 | Fixed speech/sound test sets recorded | 2026-12-24 | Not started |
 | CP-6 | Christmas availability confirmed (D-07) | 2026-12-11 | Not started |
@@ -65,14 +65,14 @@ Source: `MONIQ/governance/MONIQ-V1-ARCHITECTURE-PRESERVATION-DIRECTIVE-2026-12-0
 |---|---|---|---|---|---|
 | AP-A | Record directive; change record CR-001..008; storage reassessment | Governance files | 12-08 | **Complete** 12-08 | Governance files; owner approved CR-001..008 and D-09 (Option B) 12-08 |
 | AP-B | Six-layer modular architecture; coordination layer; scheduling, streaming, quantisation, shared front end, model unloading | `TECHNICAL_ARCHITECTURE.md` | 12-11 → 12-12 | **Complete** 12-08 (logical architecture v0.1; freezes at M1 with AP-C..E) | `TECHNICAL_ARCHITECTURE.md` v0.1; `tools/moniq_trace_check.py` exit 0 (30/30 requirements traced); 20 unit tests pass (container) |
-| AP-C | Compute environments: development / portable / wearable; phone-assisted vs dedicated vs hybrid; glasses evaluation; cloud assessment frame | `COMPUTE_ARCHITECTURE.md`, `TECHNICAL_ARCHITECTURE.md`, `HARDWARE_SPECIFICATION.md` | 12-12 → 12-14 | **Partially complete — evidence and recommendation prepared early; owner D-11 review/approval gate open. Do not mark complete.** | Cited assessment (source date 2026-12-08); no purchase / no requirement change; trace check and 20-unit targeted suite re-run after doc update |
+| AP-C | Compute environments: development / portable / wearable; phone-assisted vs dedicated vs hybrid; glasses evaluation; cloud assessment frame | `COMPUTE_ARCHITECTURE.md`, `TECHNICAL_ARCHITECTURE.md`, `HARDWARE_SPECIFICATION.md` | 12-12 → 12-14 | **Partially complete — owner review closed 2026-12-08. D-11 option A approved the phone-first hybrid direction. Portable-host evidence is outstanding.** | Cited assessment (source date 2026-12-08); D-11 decision recorded; no purchase / no requirement change; trace check and 20-unit targeted suite re-run after documentation updates |
 | AP-D | Evidence-based model candidate matrix (cited sizes, licences, runtimes); benchmark protocol; **no final choice** | `SOFTWARE_SPECIFICATION.md`, `TESTING_PROTOCOL.md` | 12-14 → 12-16 | Not started | — |
 | AP-E | Performance gates per subsystem (proposed vs verified columns) | `SYSTEM_REQUIREMENTS.md` v0.2 | 12-16 → 12-17 | Not started | — |
 | AP-F | Benchmark harness and measurements on the MacBook (memory, latency, accuracy) | code + results | Stage 2 | Not started | — |
 
-### AP-C review gate
+### AP-C review outcome
 
-AP-C cannot be marked Complete until the owner resolves D-11 and CP-3 has a selected, evidence-backed portable route. The documented proposal is conditional on phone compatibility gates G-1…G-6; none has been measured. AP-D and ordering remain outside this package.
+The owner resolved D-11 on 2026-12-08 with **option A**. The cited comparison and review are recorded. AP-C remains partially complete until CP-3 has an evidence-backed portable route. Identify the phone and validate the compatibility and feasibility checks (G-1…G-6).
 
 ## 4. Future development backlog
 

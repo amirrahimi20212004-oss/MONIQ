@@ -2,10 +2,10 @@
 
 | Item | Value |
 |---|---|
-| Version | **0.2 — AP-B logical architecture + AP-C deployment assessment** (2026-12-08) |
-| Status | Proposed. AP-C evidence/recommendation is ready but awaits owner D-11 review; no portable host, transport or glasses purchase is selected. Frozen at M1 (2026-12-17) together with approved AP-C placement, AP-D model shortlist and AP-E performance gates |
+| Version | **0.3 — AP-B logical architecture + AP-C / D-11 direction** (2026-12-08) |
+| Status | Proposed. Owner selected D-11 option A: phone-first hybrid is the working portable-core direction, conditional on G-1…G-6. No exact phone, transport product, glasses platform or cloud path is selected. M1 target remains 2026-12-17. The portable-route evidence, AP-D shortlist and AP-E performance gates are outstanding |
 | Governs | Module boundaries, event contracts, execution model, resource strategy, failure model |
-| Does not decide | Exact portable host / audio product / glasses platform (owner D-11 and later purchase approval); models (AP-D, final choice by benchmark in Stage 2, CR-005); numeric gates (AP-E) |
+| Does not decide | Exact phone / audio product / glasses platform (D-11 option A establishes direction only; measured gates and later purchase approval required); models (AP-D, final choice by benchmark in Stage 2, CR-005); numeric gates (AP-E) |
 | Owner conditions | `MASTER_PROJECT_PLAN.md` §9. In particular: development-host limits are not product limits; the nearby computer is never a permanent dependency |
 
 **Tags:** **[EST]** engineering estimate, not measured · **[SRC]** cited · **[MEAS]** measured (none yet). Every [EST] number becomes a Stage 2 measurement.
@@ -180,9 +180,9 @@ Latency, staleness and loss are therefore measurable from logs without extra ins
 
 Physical transport and framing are AP-C decisions.
 
-### 3.3 AP-C deployment boundary (proposed, pending D-11)
+### 3.3 AP-C deployment boundary (working direction, D-11 option A)
 
-The compute assessment is recorded in COMPUTE_ARCHITECTURE.md. It proposes a phone-first hybrid: the portable core path lives on the phone; wearable I/O is microphone, haptic, button and health; a nearby computer may implement only the temporary, location-transparent heavy context interface authorised by D-09 Option B. The core is explicitly testable with that computer absent. A Pi-class or Jetson-class host is a research/fallback candidate only, not a V1 selection. Cloud is not approved.
+The compute assessment is recorded in COMPUTE_ARCHITECTURE.md. D-11 option A establishes a phone-first hybrid as the **working direction**, conditional on G-1…G-6. The portable core is intended to live on the identified, measured phone; wearable I/O is microphone, haptic, button and health; a nearby computer may implement only the temporary, location-transparent heavy context interface authorised by D-09 Option B. The core is explicitly testable with that computer absent. A Pi-class or Jetson-class host is a research/fallback candidate only, not a V1 selection. Cloud is not approved. No gate has yet been measured.
 
 ## 4. Execution model
 
@@ -235,7 +235,7 @@ Each subsystem may have a different model on each host. The **vision requirement
 | Host | Role | Constraint |
 |---|---|---|
 | Development (M2, 8 GB) | Build, benchmark, debug; may run everything with scheduling | Shares RAM with IDE and browser. Limits here are not product limits (CR-001) |
-| Portable (AP-C) | V1 core path on 8 March (D-09) | Proposed phone-first hybrid pending D-11 and measured compatibility gates; battery, thermal, OS memory and audio-input limits must be measured (COMPUTE_ARCHITECTURE.md §3) |
+| Portable (AP-C) | V1 core path on 8 March (D-09) | Phone-first hybrid approved under D-11 option A, subject to compatibility checks; battery, thermal, OS memory and audio-input limits must be measured (COMPUTE_ARCHITECTURE.md §3) |
 | Nearby computer (temporary, D-09) | V1 heavy context only | Must be removable (§6) |
 | Future wearable | Sensing, haptics, display; compute later | Future-engineering tier |
 
@@ -345,7 +345,7 @@ Every requirement in `SYSTEM_REQUIREMENTS.md` maps to the component that satisfi
 
 | Question | Package |
 |---|---|
-| Owner D-11: approve/reject phone-first hybrid subject to compatibility gates; exact portable host and transport product remain unselected | AP-C review gate |
+| D-11 option A: phone-first hybrid is the working direction; exact phone and transport product remain unselected and G-1…G-6 are unmeasured | Stage 2/3 host-specific evidence; later owner purchase approval |
 | Any glasses platform after D-03: SDK terms, UK availability, display readability, audio/data route, fit and power | Future engineering; AP-C paper evaluation completed |
 | Candidate models and runtimes per layer; whether one runtime family can serve all layers on all hosts | AP-D |
 | Numeric gates for every subsystem (accuracy, latency, memory, reliability, offline, resource use) | AP-E |

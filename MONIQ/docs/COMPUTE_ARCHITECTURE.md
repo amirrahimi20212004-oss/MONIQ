@@ -2,8 +2,8 @@
 
 | Item | Value |
 |---|---|
-| Version | **0.1 — AP-C evidence and recommendation** (2026-12-08) |
-| Status | **Review gate: not approved; AP-C is not complete.** This document records cited options and a proposed direction. It does not select, buy, or order hardware; change a requirement; select models; or authorise AP-D. |
+| Version | **0.2 — AP-C evidence, recommendation and D-11 outcome** (2026-12-08) |
+| Status | **Reviewed.** Owner selected D-11 option A: phone-first hybrid is the working portable-core direction, conditional on G-1…G-6. No exact phone, audio product, glasses platform or cloud path is selected; CP-3 implementation evidence remains open. This document does not authorise AP-D or procurement. |
 | Governs | Evidence for CP-3 / new owner decision D-11; deployment boundaries; wearable-to-host transport assessment; glasses paper evaluation; cloud-use assessment frame |
 | Read with | TECHNICAL_ARCHITECTURE.md §§3, 5–7; HARDWARE_SPECIFICATION.md; MASTER_PROJECT_PLAN.md §9; SYSTEM_REQUIREMENTS.md v0.1 |
 | Evidence tags | **[SRC]** cited external source checked 2026-12-08 · **[EST]** engineering estimate, not measured · **[MEAS]** measured result (none in this document) |
@@ -98,7 +98,7 @@ This placement makes loss of the nearby computer a visible context degradation, 
 | G-6: energy | A measured phone + wearable duty cycle predicts or demonstrates the proposed use period; no extrapolation from vendor battery claims | **Not run** |
 | G-7: fallback decision | If any gate fails, record why and bring a Pi-class or other dedicated-host proposal to the owner with a costed approval request | **Not needed yet** |
 
-**Recommendation:** record D-11 as “approve this phone-first hybrid as the working architecture, conditional on G-1…G-6, with no procurement”. This records a decision path without pretending feasibility has already been demonstrated.
+The owner adopted the phone-first hybrid as the working direction under D-11 option A. The checks above determine whether the actual phone and wearable can meet the V1 requirements.
 
 ## 4. Wearable-to-processor audio transport
 
@@ -185,11 +185,11 @@ The framework has no “assumed pass” rows. It neither changes SR-PRIV-01 nor 
 | Dedicated-host battery/thermal feasibility | Published supply / module ratings are not worn runtime | Instrumented power and thermal trace only if a dedicated-host proposal is approved |
 | Smart-glasses data access and UK supply | SDK pages do not guarantee raw mic access, a suitable prescription fit or current stock | Separate paper due diligence after D-03; no purchasing |
 | Cloud privacy/security | A framework is not a vendor assessment | D-05 pack and owner approval before any use |
-| Schedule | Phone app, audio integration and wearable transport are material Stage 2/3 work | Do not begin AP-D or procurement until this review gate is resolved |
+| Schedule | Phone app, audio integration and wearable transport are material Stage 2/3 work | AP-D is not started; if later authorised, it must benchmark the approved direction against the actual phone and must not treat G-1…G-6 as passed |
 
-## 8. Owner review request — decision D-11
+## 8. Owner review — decision D-11
 
-**Decision requested:** approve the following as the working V1 compute direction, with no purchase authority:
+**Original review request:** approve the following as the working V1 compute direction, with no purchase authority:
 
 > Use a phone-first hybrid architecture for the portable core path, subject to G-1…G-6. Retain a local, temporary nearby-computer context path under D-09 Option B. Validate a pre-certified USB-receiver wireless-microphone category for audio and retain BLE for wearable control only. Do not use cloud services, custom BLE audio, or glasses as a V1 dependency.
 
@@ -201,4 +201,6 @@ Possible responses:
 | **B — keep research-only** | Do not choose a portable host yet. CP-3 remains open and AP-D must not assume a phone runtime. |
 | **C — request a dedicated-host comparison trial** | Bring a separately costed, purchase-free proposal for the owner to approve or reject; no item is ordered. |
 
-**AP-C gate status:** evidence and recommendation are ready; decision D-11 is open; AP-C is **not marked complete**.
+**Decision recorded — 2026-12-08:** the owner selected **D-11 option A**. The phone-first hybrid is the working compute direction, conditional on G-1…G-6. This is an architecture decision, not evidence that an unnamed phone can sustain the core path.
+
+**AP-C review:** closed. D-11 approves the working direction. AP-C and CP-3 remain open pending an evidence-backed portable route (G-1…G-6).
