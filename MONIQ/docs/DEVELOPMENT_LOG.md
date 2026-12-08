@@ -1,5 +1,15 @@
 # MONIQ V1 — Development log
 
+## 2026-12-08 — Session 7 — Equipment inventory started
+
+The owner reported an iPhone 15 Pro Max, a working iPhone 12, a MacBook and a third-party microphone. The MacBook Air M2 remains the development host from the earlier machine report.
+
+The iPhone 15 Pro Max is the first candidate for testing the existing mic because compatible USB-C microphones can connect directly. The iPhone 12 provides a second candidate with a compatible Lightning connection. Mic identity, connector and any receiver are pending, along with installed iOS, free storage and battery condition.
+
+**Evidence:** owner inventory and Apple device documentation. S0-05 and G-1 are partial. Hardware checks and benchmarks remain pending. £0 spent.
+
+---
+
 ## 2026-12-08 (day −1) — Session 6 — D-11 option A recorded; AP-C review gate closed
 
 | Item | Value |

@@ -2,8 +2,8 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.3 (2026-12-08) |
-| Status | §1 inventory: **template, owner to fill (tasks S0-03, S0-05)**. D-11 option A establishes phone-first hybrid as the working direction, conditional on G-1…G-6. **No exact hardware is selected, bought or ordered.** CP-3 implementation evidence remains open. |
+| Version | 0.4 (2026-12-08) |
+| Status | §1 inventory: **partially filled** (S0-05). D-11 option A establishes phone-first hybrid as the working direction, conditional on G-1…G-6. **No exact hardware is selected, bought or ordered.** CP-3 implementation evidence remains open. |
 
 ## 1. Existing equipment inventory (Stage 0 deliverable)
 
@@ -56,7 +56,7 @@ Audio input devices:
 |---|---|---|---|---|
 | Microcontroller boards (ESP32, Arduino, Pico, nRF52 …) | | | | |
 | Single-board computers (Raspberry Pi …) | | | | |
-| Microphones (I2S MEMS, electret, USB, wireless lavalier) | | | | |
+| Microphone (owner-reported third-party unit) | Unknown | At least 1 | Untested | Identify connector, cable or receiver, and any model marking. |
 | Haptic actuators (ERM, LRA) and drivers (DRV2605L …) | | | | |
 | Batteries (LiPo, 18650) and protection/charge boards | | | | |
 | Buttons, switches, LEDs, displays | | | | |
@@ -80,7 +80,9 @@ Audio input devices:
 
 | Item | Model | Relevance |
 |---|---|---|
-| Phone (iOS/Android, model) | | Candidate caption display and portable host (D-03, CP-3) |
+| Phone | iPhone 15 Pro Max | Owner-reported. First candidate for a USB audio-input check. iOS version, free storage and battery condition pending. [Apple specifications](https://support.apple.com/en-us/111828) · [Apple USB-C microphone support](https://support.apple.com/en-gb/105099) |
+| Phone | iPhone 12 | Owner reports it working. Secondary test candidate. Lightning connection. iOS version, free storage and battery condition pending. [Apple specifications](https://support.apple.com/en-gb/111876) |
+| Development computer | MacBook Air (M2) | Owner reconfirmed availability. Existing machine report in §1.1. |
 | Tablet / smartwatch | | Possible display |
 | Headphones / speakers for playing test audio | | Reproducible test playback |
 
@@ -114,7 +116,7 @@ The detailed cited assessment is in COMPUTE_ARCHITECTURE.md. It adds no part num
 
 | Area | AP-C evidence / proposed direction | Status |
 |---|---|---|
-| Portable core host | Phone-first hybrid is the owner-approved working direction. The actual phone is still unknown and any use is conditional on measured G-1…G-6 compatibility gates. | **CP-3 conditionally selected; implementation evidence open** |
+| Portable core host | Phone-first hybrid is the owner-approved working direction. Start audio-input checks with the owned iPhone 15 Pro Max. Host selection remains conditional on G-1…G-6. | **CP-3 conditionally selected; implementation evidence open** |
 | Dedicated compute | Raspberry Pi 5 and Jetson Orin Nano Super were compared as Linux / edge-AI alternatives. Neither is selected or approved to buy; power, thermal and cost make them research / fallback options only. | No action |
 | Audio transport | Validate a pre-certified wireless microphone with USB receiver as a **candidate class**; use BLE only for haptic, button, battery and heartbeat control. Custom Wi-Fi / BLE audio remains future engineering. | No product selected |
 | Smart glasses | XREAL, Vuzix and Meta display paths were evaluated on paper. Phone/laptop display stays the working V1 assumption until D-03. | No purchase / no SDK work |

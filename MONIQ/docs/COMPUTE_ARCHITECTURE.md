@@ -18,7 +18,7 @@ AP-C compares portable compute placement, not models. The existing owner conditi
 3. Processing stays local by default; no cloud path is approved or used.
 4. Final model selection stays benchmark-gated in Stage 2. No performance assertion below is a model benchmark.
 5. Display glasses are researched on paper only; no purchase is authorised (CR-004).
-6. The owner has not yet recorded a phone model in the equipment inventory. A phone-first recommendation is therefore conditional, not a claim about a device that has not been identified or tested.
+6. The owner reports an iPhone 15 Pro Max and a working iPhone 12. Start audio-input checks on the 15 Pro Max because its USB-C port supports compatible microphones. The iPhone 12 can serve as a secondary candidate with a compatible Lightning connection. See [equipment inventory](HARDWARE_SPECIFICATION.md#14-other-devices), [Apple USB-C guidance](https://support.apple.com/en-gb/105099) and [iPhone 12 specifications](https://support.apple.com/en-gb/111876).
 
 AP-C creates no new system requirement and changes none. It makes the physical deployment assumptions explicit so that later measurements can either validate or reject them.
 
@@ -45,14 +45,14 @@ It is accepted only if the gates in §3.5 pass. In particular, the actual phone 
 
 ### 3.1 Evidence-based comparison
 
-| Criterion | Smartphone host (existing device, model unknown) | Raspberry Pi 5 dedicated module | Jetson Orin Nano Super dedicated module | Hybrid: phone core + wearable I/O + nearby context only |
+| Criterion | Smartphone host (owned iPhone candidates) | Raspberry Pi 5 dedicated module | Jetson Orin Nano Super dedicated module | Hybrid: phone core + wearable I/O + nearby context only |
 |---|---|---|---|---|
 | Primary role | Core inference, event coordination, caption display, BLE control | Linux benchmark / integration host; possible pack host | Local AI benchmark / heavy edge experimentation | **Proposed V1 deployment:** portable core on phone; nearby computer only for temporary heavy context |
 | Compute / runtime evidence | Apple documents Core ML on CPU/GPU/Neural Engine; Android documents LiteRT on device CPU/GPU. Actual model speed is unknown until benchmark. | 2.4 GHz quad-core Cortex-A76; 1–16 GB LPDDR4X options; Linux and general I/O. [SRC] | 6-core Cortex-A78AE, 8 GB LPDDR5, 67 INT8 TOPS claimed, JetPack ecosystem. [SRC] | Reuses each host for the role it can evidence; avoids placing the core on the temporary computer |
 | Power / thermal evidence | Device-specific and unmeasured. No generic battery-life claim is made. | Official guidance recommends a 27 W supply / 5 V 5 A; active cooling is recommended under heavy load. [SRC] | Published module power range 7–25 W. [SRC] | Adds link/display activity to phone load; must be measured on the actual device |
-| Cost / availability snapshot | £0 if the owner already has a compatible phone; otherwise **unknown until S0-05 identifies it** | Current official product brief lists US$175 for 8 GB; Pi 5 is stated to remain in production until at least Jan 2036. UK delivered price and accessories were not quoted because no purchase is proposed. [SRC] | RS listed the dev kit at £320 ex VAT / £384 inc VAT and in stock when checked. This is a volatile retail snapshot, not a budget approval. [SRC] | £0 extra for the architecture; any device or accessory still needs a separate approved purchase request |
+| Cost / availability snapshot | £0 for the test phones already owned. Microphone and adapter compatibility is unverified. | Current official product brief lists US$175 for 8 GB; Pi 5 is stated to remain in production until at least Jan 2036. UK delivered price and accessories were not quoted because no purchase is proposed. [SRC] | RS listed the dev kit at £320 ex VAT / £384 inc VAT and in stock when checked. This is a volatile retail snapshot, not a budget approval. [SRC] | £0 extra for the architecture; any device or accessory still needs a separate approved purchase request |
 | Privacy / offline | Strong fit if all core inference is local. OS telemetry, model-download policy and app permissions still need review. | Local Linux gives direct control; security patching and disk encryption become project responsibilities. | Local Linux gives direct control; same patching/storage responsibilities, with a larger software stack. | Core stays local; the optional nearby context path must be disableable and visibly unavailable when absent |
-| Availability risk | Exact phone, OS version, RAM, USB host support and background-audio rules unknown | Widely supported board, but accessory / cooling / power pack changes total integration scope | Current UK stock observed, but cost, power and size make it a poor V1 wearable fit | Two-host failure modes and phone compatibility must be tested |
+| Availability risk | Phone models reported. iOS version, available memory, microphone routing and background-audio behaviour still need checking. | Widely supported board, but accessory / cooling / power pack changes total integration scope | Current UK stock observed, but cost, power and size make it a poor V1 wearable fit | Two-host failure modes and phone compatibility must be tested |
 | AP-C judgement | **Best V1 candidate if gates pass** | Viable engineering fallback, not a default purchase | Valuable research host, not V1 wearable default | **Best fit for D-09 Option B, conditional on phone gates** |
 
 Sources for the table: [Raspberry Pi 5 product and specifications](https://www.raspberrypi.com/products/raspberry-pi-5/) · [current Raspberry Pi 5 product brief](https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008348-DS-10-raspberry-pi-5-product-brief.pdf?disposition=inline) · [NVIDIA Jetson Orin Nano Super specifications](https://www.nvidia.com/en-gb/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/) · [RS UK Jetson listing](https://uk.rs-online.com/web/p/processor-development-tools/2647384).
@@ -90,7 +90,7 @@ This placement makes loss of the nearby computer a visible context degradation, 
 
 | Gate | Evidence required | Result today |
 |---|---|---|
-| G-1: phone identified | Owner completes HARDWARE_SPECIFICATION.md §1.4 with model, OS, storage and battery condition | **Open** |
+| G-1: phone identified | Record model, iOS version, free storage and battery condition in HARDWARE_SPECIFICATION.md §1.4 | **Partial.** Both models recorded. iOS, storage and battery details pending. |
 | G-2: native runtime path | A minimal local ASR or equivalent model runs with no network dependency using the candidate OS runtime | **Not run** |
 | G-3: sustained core feasibility | 30-minute core-path run with memory, thermal state, latency and crash/restart log | **Not run** |
 | G-4: audio-input compatibility | Selected receiver or link enumerates and delivers stable audio to the actual phone; permissions and background behaviour checked | **Not run** |
@@ -179,7 +179,7 @@ The framework has no “assumed pass” rows. It neither changes SR-PRIV-01 nor 
 
 | Item | Why it matters | Required next evidence |
 |---|---|---|
-| Owner’s phone unknown | Host, display, audio input and SDK feasibility cannot be inferred from the MacBook inventory | Complete S0-05 / phone line in HARDWARE_SPECIFICATION.md |
+| Device configuration and mic connector pending | The two phones are available. The audio connection and installed iOS version determine what can be tested first. | Record iPhone 15 Pro Max iOS version, free storage and battery condition. Identify the mic plug or receiver. |
 | Phone ASR/diarisation ability | Framework support is not a measured end-to-end capability | Stage 2 benchmark on the actual phone after AP-D model shortlist is approved |
 | Audio-link latency and resilience | Vendor battery/runtime data does not prove MONIQ latency, packet loss or reconnection | Stage 3 60-minute soak and timestamped end-to-end test |
 | Dedicated-host battery/thermal feasibility | Published supply / module ratings are not worn runtime | Instrumented power and thermal trace only if a dedicated-host proposal is approved |
