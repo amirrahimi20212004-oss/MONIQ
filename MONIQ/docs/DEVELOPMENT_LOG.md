@@ -4,6 +4,28 @@ One entry per working session, newest first. Each entry: stage, objective, work 
 
 ---
 
+## 2026-12-08 (day −1) — Session 3 — work package AP-A
+
+| Item | Value |
+|---|---|
+| Stage | Pre-start; architecture-preservation directive, package AP-A (governance) |
+| Objective | Record the new directive; inspect what it affects; write a change record; reassess storage; ask for decisions before changing any requirement |
+| Where | Cloud container (documents only) |
+
+**Inspected:** both governance files, `SYSTEM_REQUIREMENTS.md` v0.1, `HARDWARE_SPECIFICATION.md` §1.1, `RISK_REGISTER.md` R-02/R-14, `MILESTONE_REGISTER.md` S0-06/S0-11/A0.2, `MASTER_PROJECT_PLAN.md` §2/§4/§7.
+
+**Finding:** two Claude-written entries from Session 2 stated development-machine limits as product limits ("large models ruled out for live use"; "offline diarisation for evaluation only"). Recorded as CR-001 for correction. Not edited yet, per the directive's approval rule.
+
+**Work done:** `MONIQ/governance/MONIQ-V1-ARCHITECTURE-PRESERVATION-DIRECTIVE-2026-12-08.md` (verbatim); `MONIQ/governance/MONIQ-V1-CHANGE-RECORD.md` (CR-001 … CR-008, all Proposed; storage estimate tagged [EST]); work packages AP-A … AP-F added to `MILESTONE_REGISTER.md` §3a; decisions D-09, D-10 added to `MASTER_PROJECT_PLAN.md` §7.
+
+**Tests:** no code changed. `python3 -m unittest tests.test_moniq_env_check tests.test_moniq_mic_check` re-run in container: 13 passed (confirms nothing broke; no new tests needed).
+
+**Schedule status:** ON TRACK for Stage 0. **Stage 1 load is now AT RISK**: AP-B … AP-E add architecture depth to a 7-day stage that already holds competitor research, user problem definition and the BOM, and CP-2 (hardware order by 18 Dec) depends on AP-C.
+
+**Next:** owner decisions D-09, D-10. Owner may proceed with S0-06 now if CR-006 is approved.
+
+---
+
 ## 2026-12-08 (day −1) — Session 2
 
 | Item | Value |

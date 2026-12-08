@@ -123,6 +123,8 @@ The repository already holds MONIQ Phase 0 research (`MONIQ/research/`) and a go
 | D-05 | Cloud services (ASR or LLM for summaries) | Recommend on-device only; cloud allowed only for the owner's own test audio, if at all | 2026-12-17 | Open |
 | D-06 | Budget month definition; anything already spent | Assume calendar months, £0 spent to date | 2026-12-10 | Open |
 | D-07 | Owner availability 24 Dec–1 Jan | Needed to plan Stage 2 | 2026-12-11 | Open |
+| D-09 | Final-demo dependency on the MacBook (CR-003): (A) demo fully on portable host + wearable, or (B) core path on portable host, context may use a nearby host | Recommend **B**, with A attempted if Stage 3 runs ahead | 2026-12-11 | Open |
+| D-10 | Approve or reject change records CR-001 … CR-008 (`MONIQ/governance/MONIQ-V1-CHANGE-RECORD.md`) | — | 2026-12-10 | Open |
 | D-08 | Confirm the supersessions in §3 (build-first replaces validation-first) | Recommend confirming; recorded here as the working position | 2026-12-11 | Open (working position applied) |
 
 ## 8. Baseline change log
@@ -130,3 +132,4 @@ The repository already holds MONIQ Phase 0 research (`MONIQ/research/`) and a go
 | Date | Change | Approved by | Reason |
 |---|---|---|---|
 | 2026-12-08 | Baseline 1.0 created from the directive | Owner directive | — |
+| 2026-12-08 | Architecture-preservation directive received; proposed changes CR-001 … CR-008 recorded, **none applied** | Pending (D-10) | Directive of 2026-12-08 (`MONIQ/governance/`) |

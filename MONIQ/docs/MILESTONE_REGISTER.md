@@ -57,6 +57,19 @@ Owner = who must do it. "Claude" tasks are done in the repository; "Owner" tasks
 
 **Stage 0 progress:** 7 of 12 tasks done; acceptance criteria 1 of 4 met, 2 partial (A0.2: machine known, environment not yet working; A0.4: draft awaiting review). Remaining tasks are owner-side.
 
+## 3a. Architecture-preservation work packages (directive of 2026-12-08)
+
+Source: `MONIQ/governance/MONIQ-V1-ARCHITECTURE-PRESERVATION-DIRECTIVE-2026-12-08.md`. Changes it causes: `MONIQ/governance/MONIQ-V1-CHANGE-RECORD.md`. Each package stops for owner review before the next starts. AP-B to AP-E are Stage 1 content (11–17 Dec); AP-F is Stage 2.
+
+| ID | Work package | Output | Planned | Status | Evidence |
+|---|---|---|---|---|---|
+| AP-A | Record directive; change record CR-001..008; storage reassessment | Governance files | 12-08 | **Complete — awaiting owner decisions on CRs** | Both governance files, commit of 2026-12-08 |
+| AP-B | Six-layer modular architecture; coordination layer; scheduling, streaming, quantisation, shared front end, model unloading | `TECHNICAL_ARCHITECTURE.md` | 12-11 → 12-12 | Not started (awaits AP-A approval) | — |
+| AP-C | Compute environments: development / portable / wearable; phone-assisted vs dedicated vs hybrid; glasses evaluation; cloud assessment frame | `TECHNICAL_ARCHITECTURE.md`, `HARDWARE_SPECIFICATION.md` | 12-12 → 12-14 | Not started | — |
+| AP-D | Evidence-based model candidate matrix (cited sizes, licences, runtimes); benchmark protocol; **no final choice** | `SOFTWARE_SPECIFICATION.md`, `TESTING_PROTOCOL.md` | 12-14 → 12-16 | Not started | — |
+| AP-E | Performance gates per subsystem (proposed vs verified columns) | `SYSTEM_REQUIREMENTS.md` v0.2 | 12-16 → 12-17 | Not started | — |
+| AP-F | Benchmark harness and measurements on the MacBook (memory, latency, accuracy) | code + results | Stage 2 | Not started | — |
+
 ## 4. Future development backlog
 
 Items here are **not scheduled**. Format: idea · relevance · est. time · est. cost · dependencies · deadline impact if pulled into V1.
