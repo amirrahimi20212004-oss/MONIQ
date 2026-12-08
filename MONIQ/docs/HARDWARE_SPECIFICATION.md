@@ -56,7 +56,7 @@ Audio input devices:
 |---|---|---|---|---|
 | Microcontroller boards (ESP32, Arduino, Pico, nRF52 …) | | | | |
 | Single-board computers (Raspberry Pi …) | | | | |
-| Microphone (owner-reported third-party unit) | Unknown | At least 1 | Owner reports successful prior use with the iPhone 15 Pro Max | USB-C connection. Confirm whether it connects by cable or wireless receiver. Sustained capture and background behaviour remain unverified. |
+| Wireless microphone (owner-reported third-party unit) | Unknown | At least 1 | Owner reports successful prior use with the iPhone 15 Pro Max | Wireless transmitter with a USB-C receiver plugged into the phone. Sustained capture and background behaviour remain unverified. |
 | Haptic actuators (ERM, LRA) and drivers (DRV2605L …) | | | | |
 | Batteries (LiPo, 18650) and protection/charge boards | | | | |
 | Buttons, switches, LEDs, displays | | | | |

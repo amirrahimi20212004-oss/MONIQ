@@ -1,5 +1,11 @@
 # MONIQ V1 — Development log
 
+## 2026-12-08 — Session 9 — Wireless receiver confirmed
+
+The owner confirmed the microphone is wireless and uses a USB-C receiver plugged into the iPhone 15 Pro Max. This is an owned candidate for AP-C transport category A. Prior use is owner-reported. G-4 remains partial pending sustained capture and background behaviour in the intended setup. £0 spent.
+
+---
+
 ## 2026-12-08 — Session 8 — Primary phone and USB-C mic details
 
 Settings confirms iPhone 15 Pro Max, iOS 26.7.3 and 512 GB total capacity. The owner reports the USB-C microphone has worked on this iPhone before. G-1 is partial pending available storage and battery condition. G-4 is partial based on prior use reported by the owner. A sustained capture and background audio check on the intended configuration is still needed. AP-C and CP-3 retain their status.
