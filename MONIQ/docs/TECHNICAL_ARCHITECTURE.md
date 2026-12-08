@@ -148,7 +148,7 @@ Two separate components in one layer, because both need a whole-system view.
 | Status | Always-visible degraded states: mic, link, battery, model state, context availability (SR-UI-02, SR-UI-03) |
 | Haptics | Pattern library on the wearable MCU; host sends pattern IDs, not waveforms, so the link carries bytes, not audio (SR-HW-03) |
 | Controls | Button events (pause captions, acknowledge alert, request summary) go back to layer 5 (SR-HW-04) |
-| Device adapters | Renderer per output device (phone screen in V1; glasses display later). Adding glasses = new adapter, no change to layers 0–5 (CR-004; wearable progression requirement CR-002(d), ID assigned in AP-E) |
+| Device adapters | Renderer per output device (phone screen in V1; glasses display later). Adding glasses = new adapter, no change to layers 0–5 (CR-004; SR-ARCH-02) |
 
 ## 3. Interfaces
 
@@ -306,7 +306,7 @@ Targets are measured at level 0. Degraded levels exist so the device fails visib
 
 ## 10. Requirement traceability
 
-Every requirement in `SYSTEM_REQUIREMENTS.md` maps to the component that satisfies it. Checked by `tools/moniq_trace_check.py`. Requirements approved in CR-002/007/008 receive IDs in AP-E and are added here then.
+Every requirement in `SYSTEM_REQUIREMENTS.md` maps to the component that satisfies it. Checked by `tools/moniq_trace_check.py`. The AP-E draft adds trace rows for the approved governance changes and separates proposed gates from verified results.
 
 | Requirement | Satisfied by |
 |---|---|
@@ -340,6 +340,11 @@ Every requirement in `SYSTEM_REQUIREMENTS.md` maps to the component that satisfi
 | SR-PERF-01 | §4, §5 |
 | SR-PERF-02 | §3.1 envelope timings; L5b resource measurements |
 | SR-PERF-03 | L5c watchdog; §5.2 |
+| SR-CTX-01 | L4 light context and bounded session memory; approved placement constraint in §6 |
+| SR-COORD-01 | L5a shared ranking, attention budget, deduplication and stale-event rejection |
+| SR-ARCH-01 | §3.3 portable placement and §6 computer-disconnected trial |
+| SR-ARCH-02 | L6 device adapters; AP-C glasses and host assessment; costed progression review |
+| SR-PRIV-04 | §§6–7 local-first boundaries; AP-C cloud-assessment framework and D-05 |
 
 ## 11. Open questions passed to later packages
 
@@ -348,5 +353,5 @@ Every requirement in `SYSTEM_REQUIREMENTS.md` maps to the component that satisfi
 | D-11 option A: phone-first hybrid is the working direction; exact phone and transport product remain unselected and G-1…G-6 are unmeasured | Stage 2/3 host-specific evidence; later owner purchase approval |
 | Any glasses platform after D-03: SDK terms, UK availability, display readability, audio/data route, fit and power | Future engineering; AP-C paper evaluation completed |
 | Candidate models and runtimes per layer; whether one runtime family can serve all layers on all hosts | AP-D |
-| Numeric gates for every subsystem (accuracy, latency, memory, reliability, offline, resource use) | AP-E |
+| Draft subsystem gates in SYSTEM_REQUIREMENTS.md §10 | AP-E owner review, then Stage 2 measurement |
 | Whether the always-on set fits the portable host's energy budget for ⟨4 h⟩ | Stage 3/5 measurement; AP-C deliberately supplies no runtime claim |

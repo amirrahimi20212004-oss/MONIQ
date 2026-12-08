@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Version | 0.2 (2026-12-08) |
+| Version | 0.3 (2026-12-08) |
 | Status | Evidence rules in force from Stage 0. Detailed test procedures are written in Stage 2 (software) and Stage 5 (system), **before** the tests they govern are run |
 
 ## 1. Evidence rules (apply to every result in every MONIQ document)
@@ -69,3 +69,17 @@ Store a run record with repository commit, artifact and fixture hashes, host/set
 
 Stage 2 adds executable component procedures (checkpoint CP-5, 2026-12-24). Stage 3 covers the hardware soak and integrated link. Stage 5 adds the detailed system and usability procedures under the existing governance.
 
+
+## 5. AP-E acceptance checks
+
+Use the proposed gates in [system requirements §10](SYSTEM_REQUIREMENTS.md#10-proposed-subsystem-performance-gates) for review and pilot planning. Apply approved thresholds for acceptance. For each run record host, commit and benchmark IDs, required conditions, approved threshold, observed result and pass, fail or inconclusive. Leave the results column blank until linked evidence exists.
+
+| Check | Procedure and pass evidence |
+|---|---|
+| Portable core and privacy (SR-ARCH-01, SR-PRIV-01/02/04, SR-COM-04) | Disable internet connectivity while retaining the required local wearable link. Power off the nearby computer. Replay the mixed workload through the wearable path and verify all core functions and explicit optional-context status. Inspect local storage and logs after session reset for raw audio, text or embeddings retained contrary to policy. Exercise loss of the optional context path and confirm core operation continues. For any cloud proposal, inspect the written assessment and D-05 decision separately. |
+| Speaker, context and coordination (SR-COM-03, SR-CTX-01, SR-COORD-01) | Compare annotated onset times with emitted anonymous labels. Verify cue precision and recall, summary timing and factuality on frozen synthetic transcripts, and context expiration. Replay conflict cases with all four candidate sources, expired events, duplicates and an alarm during exhausted low-priority budget. Log the exact delivery decisions for each input and run with context unavailable. |
+| Resource and fault tests (SR-PERF-01/02/03, SR-UI-02) | Measure throughput with accelerated replay and latency and queue bounds with real-time playback. Record memory, CPU and device thermal state under matched workloads. Inject an input disconnect, local-link loss, simulated low battery state and worker failure. Verify health detection, explicit unavailable state and recovery. Keep injected failures separate from sustained normal-run crash counts. |
+| Wearable link, runtime and inspection (SR-HW-01/02/04/05/07) | Confirm input format and local links using the intended hardware. Log dropouts and reconnection during the wearable link soak. Measure wearable runtime under the declared duty cycle, and log phone runtime and conditions separately. Demonstrate physical control actions and inspect electrical protection and charging before prototype runtime trials. |
+| Documentary and governed checks (SR-ARCH-02, SR-PRIV-03, SR-SAFE-01/02, SR-HW-03/06) | Review the route to head-worn output and its dated costs. Inspect data permissions and retention records and review product claims and each alert class's false-positive and missed-event failure modes. Bench-check haptic outputs and enclosure properties. Reserve wearer and perception evidence for methods permitted under D-02 and standing restrictions. |
+
+A clean MacBook mic playback is setup evidence. It does not supply an AP-E accuracy, timing, memory, reliability or battery result.

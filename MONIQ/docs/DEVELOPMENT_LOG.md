@@ -1,5 +1,17 @@
 # MONIQ V1 — Development log
 
+## 2026-12-08 — Session 13 — AP-E acceptance draft and MacBook mic playback
+
+The owner approved the AP-D shortlist and benchmark plan and authorised AP-E. The owner also reported crisp playback from the MacBook's built-in mic after a short local recording. The setup record reflects this playback observation. The MONIQ virtual environment, scripted mic verdict and local setup test results are still outstanding.
+
+The system requirements v0.2 draft adds the previously approved architecture and privacy clauses, preserves the 30 existing requirements and sets proposed gates across the six intelligence layers. The protocol and logical architecture now map those gates and new requirements to checks. Verified result cells are blank.
+
+**Verification:** 35/35 requirements traced, zero undefined references, and 20 targeted unit tests passed in a local copy of the relevant branch files. The existing requirement rows were checked for preservation. No model, runtime, battery or full MacBook setup test results were inferred from these checks.
+
+**Status:** AP-E is at owner review. AP-F and M1 retain their prior status. £0 spent.
+
+---
+
 ## 2026-12-08 — Session 12 — AP-D model shortlist and benchmark plan
 
 The owner authorised AP-D. The software specification now compares local candidates for voice activity, captions, anonymous speaker labels, environmental events, keyword cues and optional context. It records publisher artifact sizes, runtime choices to test and unresolved checkpoint or export terms. The testing protocol defines comparable runs on the M2 MacBook and iPhone 15 Pro Max, including USB-C receiver checks, mixed-workload measurements, offline operation and a selection rule. The owned wireless mic remains the first test candidate.
