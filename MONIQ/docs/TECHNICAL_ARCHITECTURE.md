@@ -3,9 +3,9 @@
 | Item | Value |
 |---|---|
 | Version | **0.3 — AP-B logical architecture + AP-C / D-11 direction** (2026-12-08) |
-| Status | Proposed. Owner selected D-11 option A: phone-first hybrid is the working portable-core direction, conditional on G-1…G-6. No exact phone, transport product, glasses platform or cloud path is selected. M1 target remains 2026-12-17. The portable-route evidence, AP-D shortlist and AP-E performance gates are outstanding |
+| Status | Proposed. Owner selected D-11 option A: phone-first hybrid is the working portable-core direction, conditional on G-1…G-6. No exact phone, transport product, glasses platform or cloud path is selected. M1 target remains 2026-12-17. The owner has approved the AP-D shortlist and AP-E performance gates. Portable-route evidence remains outstanding. |
 | Governs | Module boundaries, event contracts, execution model, resource strategy, failure model |
-| Does not decide | Exact phone / audio product / glasses platform (D-11 option A establishes direction only; measured gates and later purchase approval required); models (AP-D, final choice by benchmark in Stage 2, CR-005); numeric gates (AP-E) |
+| Does not decide | Exact phone / audio product / glasses platform (D-11 option A establishes direction only; measured gates and later purchase approval required); models (AP-D, final choice by benchmark in Stage 2, CR-005); acceptance thresholds (approved in SYSTEM_REQUIREMENTS.md §10) |
 | Owner conditions | `MASTER_PROJECT_PLAN.md` §9. In particular: development-host limits are not product limits; the nearby computer is never a permanent dependency |
 
 **Tags:** **[EST]** engineering estimate, not measured · **[SRC]** cited · **[MEAS]** measured (none yet). Every [EST] number becomes a Stage 2 measurement.
@@ -193,7 +193,7 @@ The compute assessment is recorded in COMPUTE_ARCHITECTURE.md. D-11 option A est
 | Concurrency | Real-time-critical work (front end, VAD, tier 1, alarm DSP) is never queued behind model inference. Heavy inference runs in separate workers so it can be paused, unloaded or restarted without stopping capture |
 | Back-pressure | If a consumer falls behind, it drops to the newest data and reports the gap; it never makes captions arrive later and later |
 
-### 4.1 Timing budgets (targets to be set in AP-E; split shown so each part can be measured)
+### 4.1 Timing budgets (see AP-E targets in SYSTEM_REQUIREMENTS.md §10)
 
 | Path | Budget component | [EST] |
 |---|---|---|
@@ -306,7 +306,7 @@ Targets are measured at level 0. Degraded levels exist so the device fails visib
 
 ## 10. Requirement traceability
 
-Every requirement in `SYSTEM_REQUIREMENTS.md` maps to the component that satisfies it. Checked by `tools/moniq_trace_check.py`. The AP-E draft adds trace rows for the approved governance changes and separates proposed gates from verified results.
+Every requirement in `SYSTEM_REQUIREMENTS.md` maps to the component that satisfies it. Checked by `tools/moniq_trace_check.py`. The approved AP-E requirements add trace rows for the governance changes. Verified results are recorded separately.
 
 | Requirement | Satisfied by |
 |---|---|
@@ -353,5 +353,5 @@ Every requirement in `SYSTEM_REQUIREMENTS.md` maps to the component that satisfi
 | D-11 option A: phone-first hybrid is the working direction; exact phone and transport product remain unselected and G-1…G-6 are unmeasured | Stage 2/3 host-specific evidence; later owner purchase approval |
 | Any glasses platform after D-03: SDK terms, UK availability, display readability, audio/data route, fit and power | Future engineering; AP-C paper evaluation completed |
 | Candidate models and runtimes per layer; whether one runtime family can serve all layers on all hosts | AP-D |
-| Draft subsystem gates in SYSTEM_REQUIREMENTS.md §10 | AP-E owner review, then Stage 2 measurement |
+| Measure the approved subsystem gates in SYSTEM_REQUIREMENTS.md §10 | Stage 2 and later integration |
 | Whether the always-on set fits the portable host's energy budget for ⟨4 h⟩ | Stage 3/5 measurement; AP-C deliberately supplies no runtime claim |

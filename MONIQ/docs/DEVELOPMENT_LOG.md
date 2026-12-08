@@ -1,5 +1,15 @@
 # MONIQ V1 — Development log
 
+## 2026-12-08 — Session 14 — AP-E criteria approved
+
+The owner approved the v0.2 requirements and benchmark gates. The approval is recorded in the requirements, test protocol, technical architecture, project plan and milestone register. The 35 requirement rows and all gate values are unchanged from the reviewed draft. Result cells remain blank pending evidence.
+
+**Verification:** 35/35 requirements traced with zero undefined references. All 20 targeted unit tests passed in a local copy of the relevant branch files.
+
+**Status:** AP-E is complete at the work-package level. AP-F is scheduled for Stage 2, starting 18 December. M1 and portable-host feasibility still need their remaining evidence. £0 spent.
+
+---
+
 ## 2026-12-08 — Session 13 — AP-E acceptance draft and MacBook mic playback
 
 The owner approved the AP-D shortlist and benchmark plan and authorised AP-E. The owner also reported crisp playback from the MacBook's built-in mic after a short local recording. The setup record reflects this playback observation. The MONIQ virtual environment, scripted mic verdict and local setup test results are still outstanding.

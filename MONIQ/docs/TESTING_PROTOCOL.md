@@ -72,7 +72,7 @@ Stage 2 adds executable component procedures (checkpoint CP-5, 2026-12-24). Stag
 
 ## 5. AP-E acceptance checks
 
-Use the proposed gates in [system requirements §10](SYSTEM_REQUIREMENTS.md#10-proposed-subsystem-performance-gates) for review and pilot planning. Apply approved thresholds for acceptance. For each run record host, commit and benchmark IDs, required conditions, approved threshold, observed result and pass, fail or inconclusive. Leave the results column blank until linked evidence exists.
+Apply the owner-approved gates in [system requirements §10](SYSTEM_REQUIREMENTS.md#10-approved-subsystem-performance-gates) for acceptance. Record any deferred gate as pending. For each run record host, commit and benchmark IDs, required conditions, approved threshold, observed result and pass, fail or inconclusive. Leave the results column blank until linked evidence exists.
 
 | Check | Procedure and pass evidence |
 |---|---|

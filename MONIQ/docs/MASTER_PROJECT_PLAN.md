@@ -136,6 +136,7 @@ The repository already holds MONIQ Phase 0 research (`MONIQ/research/`) and a go
 | 2026-12-08 | Architecture-preservation directive received; CR-001 … CR-008 recorded | Owner, 2026-12-08 (D-10) | Directive of 2026-12-08 (`MONIQ/governance/`) |
 | 2026-12-08 | AP-C evidence, proposed phone-first hybrid and cloud assessment framework recorded; D-11 opened | No approval yet | Research only; no requirements, models, procurement or milestone status changed |
 | 2026-12-08 | D-11 option A recorded | Owner | Phone-first hybrid is the working direction, conditional on G-1…G-6; no exact device, purchase, model, cloud path or requirement is approved |
+| 2026-12-08 | AP-E acceptance criteria v0.2 approved | Owner | Benchmarks use the approved thresholds. Device measurements, open owner decisions and M1 scope freeze are outstanding. |
 
 ## 9. Standing owner conditions (2026-12-08)
 
