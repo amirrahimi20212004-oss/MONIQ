@@ -56,7 +56,7 @@ Audio input devices:
 |---|---|---|---|---|
 | Microcontroller boards (ESP32, Arduino, Pico, nRF52 …) | | | | |
 | Single-board computers (Raspberry Pi …) | | | | |
-| Microphone (owner-reported third-party unit) | Unknown | At least 1 | Untested | Identify connector, cable or receiver, and any model marking. |
+| Microphone (owner-reported third-party unit) | Unknown | At least 1 | Owner reports successful prior use with the iPhone 15 Pro Max | USB-C connection. Confirm whether it connects by cable or wireless receiver. Sustained capture and background behaviour remain unverified. |
 | Haptic actuators (ERM, LRA) and drivers (DRV2605L …) | | | | |
 | Batteries (LiPo, 18650) and protection/charge boards | | | | |
 | Buttons, switches, LEDs, displays | | | | |
@@ -80,7 +80,7 @@ Audio input devices:
 
 | Item | Model | Relevance |
 |---|---|---|
-| Phone | iPhone 15 Pro Max | Owner-reported. First candidate for a USB audio-input check. iOS version, free storage and battery condition pending. [Apple specifications](https://support.apple.com/en-us/111828) · [Apple USB-C microphone support](https://support.apple.com/en-gb/105099) |
+| Phone | iPhone 15 Pro Max | iOS 26.7.3, 512 GB total capacity, confirmed in Settings. First candidate for a USB audio-input check. Available storage and battery condition pending. [Apple specifications](https://support.apple.com/en-us/111828) · [Apple USB-C microphone support](https://support.apple.com/en-gb/105099) |
 | Phone | iPhone 12 | Owner reports it working. Secondary test candidate. Lightning connection. iOS version, free storage and battery condition pending. [Apple specifications](https://support.apple.com/en-gb/111876) |
 | Development computer | MacBook Air (M2) | Owner reconfirmed availability. Existing machine report in §1.1. |
 | Tablet / smartwatch | | Possible display |

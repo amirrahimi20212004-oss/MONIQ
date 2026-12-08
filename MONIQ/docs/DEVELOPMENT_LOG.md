@@ -1,5 +1,11 @@
 # MONIQ V1 — Development log
 
+## 2026-12-08 — Session 8 — Primary phone and USB-C mic details
+
+Settings confirms iPhone 15 Pro Max, iOS 26.7.3 and 512 GB total capacity. The owner reports the USB-C microphone has worked on this iPhone before. G-1 is partial pending available storage and battery condition. G-4 is partial based on prior use reported by the owner. A sustained capture and background audio check on the intended configuration is still needed. AP-C and CP-3 retain their status.
+
+---
+
 ## 2026-12-08 — Session 7 — Equipment inventory started
 
 The owner reported an iPhone 15 Pro Max, a working iPhone 12, a MacBook and a third-party microphone. The MacBook Air M2 remains the development host from the earlier machine report.
