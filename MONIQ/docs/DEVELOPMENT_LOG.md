@@ -1,5 +1,11 @@
 # MONIQ V1 — Development log
 
+## 2026-12-08 — Session 10 — Initial audio-input check
+
+The owner reported that the brief tap-recording check worked on the iPhone 15 Pro Max with the wireless mic and USB-C receiver, including across screen lock and unlock. The precise duration and app used were not reported. G-4 remains partial pending a longer capture and checks in the MONIQ app. AP-C and CP-3 retain their status.
+
+---
+
 ## 2026-12-08 — Session 9 — Wireless receiver confirmed
 
 The owner confirmed the microphone is wireless and uses a USB-C receiver plugged into the iPhone 15 Pro Max. This is an owned candidate for AP-C transport category A. Prior use is owner-reported. G-4 remains partial pending sustained capture and background behaviour in the intended setup. £0 spent.
