@@ -21,7 +21,7 @@
 | Reason | Directive §Final instruction. The two statements, written by Claude on 2026-12-08, conflated a laptop's memory with the product's ceiling. That was an error |
 | Consequences | No requirement changes. Architecture must specify which model tier runs on which host |
 | Evidence required | None to correct the wording. Per-host feasibility needs Stage 2 benchmarks |
-| Status | **Proposed** |
+| Status | **Approved** 2026-12-08 by the owner. Implemented 2026-12-08 (AP-B commit) |
 
 ## CR-002 — Make the eight vision capabilities explicit core requirements
 
@@ -32,7 +32,8 @@
 | Reason | Directive §1 |
 | Consequences | **Schedule risk.** Raising summary/context from C to M adds a local language model to an 8 GB pipeline and to Stage 2 (21 days, spanning Christmas). Estimated +3–5 working days in Stage 2 [EST]. Needs a gate (CR-008) so "M" has a measurable minimum, not an open-ended scope |
 | Evidence required | Stage 2 benchmark of at least two local summarisation candidates for memory, latency and factual errors |
-| Status | **Proposed** — needs owner approval because it changes the baseline scope |
+| Status | **Approved with qualification** 2026-12-08 by the owner. To be applied in AP-E |
+| Owner qualification | All eight capabilities stay in MONIQ's **long-term vision**. Requirements are split into three tiers: **(1) Vision requirements**: what the eventual product must deliver; **(2) V1 acceptance requirements**: what must be implemented and demonstrated by 8 March 2027; **(3) Future engineering requirements**: what needs further research, optimisation or hardware. Conversational context remains a core **vision** requirement. **No particular local language model or implementation is forced into V1 before its feasibility is benchmarked.** This supersedes the "(a) SR-CTX priority M" wording above: the V1 tier for context is set in AP-E from benchmark-gated criteria |
 
 ## CR-003 — What "not dependent on the MacBook" means for the 8 March demonstrator
 
@@ -43,7 +44,8 @@
 | Reason | Directive §3: "The final architecture must not depend on the MacBook remaining physically connected to the user" |
 | Consequences | (A) is the strongest evidence but the highest schedule risk: a phone app or embedded Linux port must exist by Stage 4 (4 Feb). (B) keeps the core honest and limits risk. **Neither option permits a MacBook-tethered demo as the final result** |
 | Evidence required | Stage AP-C compute comparison; Stage 2 benchmarks on the candidate portable host |
-| Status | **Proposed — owner decision D-09** |
+| Status | **Approved 2026-12-08: Option B.** Core features operate on portable hardware; conversational context may temporarily use a nearby computer for the 8 March demonstration. Implemented in plan §1 and D-09 |
+| Owner conditions | The nearby computer **must not become a permanent product dependency**: the context interface is location-transparent and the remote path is temporary (`TECHNICAL_ARCHITECTURE.md` §6) |
 
 ## CR-004 — Glasses: investigate in V1, do not buy without approval
 
@@ -54,7 +56,7 @@
 | Reason | Directive §3 "Wearable: glasses hardware …"; budget rule (master directive §3) |
 | Consequences | Paper evaluation only; £0 |
 | Evidence required | Vendor SDK documentation, cited |
-| Status | **Proposed** |
+| Status | **Approved** 2026-12-08 by the owner. Implemented 2026-12-08 (AP-B commit) |
 
 ## CR-005 — Stage 1 "technology selection" becomes a benchmarked shortlist
 
@@ -65,7 +67,7 @@
 | Reason | The two directives conflict on timing; benchmarking cannot be done before Stage 2 tooling exists |
 | Consequences | M1 exit criterion is interpreted as "justified shortlist + selection rule". Stage 2 exit gains "models selected by benchmark" |
 | Evidence required | Benchmark results (Stage 2) |
-| Status | **Proposed** — changes how a baseline exit criterion is read |
+| Status | **Approved** 2026-12-08 by the owner. Implemented 2026-12-08 (AP-B commit) |
 
 ## CR-006 — Replace the single 30 GB storage target with staged requirements
 
@@ -76,7 +78,7 @@
 | Reason | Directive §5. The 30 GB figure was a round safety margin set by Claude, not derived |
 | Consequences | Unblocks Stage 0 now. Moves the storage risk to 18 Dec, where it actually bites |
 | Evidence required | `du -sh` of `.venv`, model store and data store after each install (logged) |
-| Status | **Proposed** |
+| Status | **Approved** 2026-12-08 by the owner. Implemented 2026-12-08 (AP-B commit) |
 
 ### Storage estimate [EST — every figure to be replaced by a measurement]
 
@@ -115,7 +117,7 @@
 | Reason | Directive §3 |
 | Consequences | None now |
 | Evidence required | The assessment, if cloud is ever proposed |
-| Status | **Proposed** (clarification) |
+| Status | **Approved** 2026-12-08 by the owner. Requirement text to be applied in AP-E (`SYSTEM_REQUIREMENTS.md` v0.2) |
 
 ## CR-008 — Performance gates per subsystem, with proposed vs verified columns
 
@@ -126,7 +128,7 @@
 | Reason | Directive §6 |
 | Consequences | More measurements in Stages 2 and 5; the benchmark harness must log memory and CPU |
 | Evidence required | — |
-| Status | **Proposed** (drafted in Stage AP-E) |
+| Status | **Approved** 2026-12-08 by the owner. Requirement text to be applied in AP-E (`SYSTEM_REQUIREMENTS.md` v0.2) |
 
 ---
 
@@ -134,11 +136,11 @@
 
 | CR | Target documents | Status | Decision needed |
 |---|---|---|---|
-| CR-001 | HARDWARE_SPECIFICATION §1.1, RISK_REGISTER R-02 | Proposed | Approve wording correction |
-| CR-002 | SYSTEM_REQUIREMENTS, MASTER_PROJECT_PLAN §2 | Proposed | Approve scope increase |
-| CR-003 | MASTER_PROJECT_PLAN §1, §4.1 | Proposed | **D-09: option A or B** |
-| CR-004 | MASTER_PROJECT_PLAN §2.2, backlog BL-02 | Proposed | Approve |
-| CR-005 | MASTER_PROJECT_PLAN §4, MILESTONE_REGISTER | Proposed | Approve |
-| CR-006 | MILESTONE_REGISTER S0-06/S0-11/A0.2, RISK_REGISTER R-14 | Proposed | Approve |
-| CR-007 | SYSTEM_REQUIREMENTS SR-PRIV-01 | Proposed | Approve |
-| CR-008 | SYSTEM_REQUIREMENTS v0.2 | Proposed | Approve the format (targets follow in AP-E) |
+| CR-001 | HARDWARE_SPECIFICATION §1.1, RISK_REGISTER R-02 | Implemented | — |
+| CR-002 | SYSTEM_REQUIREMENTS, MASTER_PROJECT_PLAN §2 | Approved with qualification | Apply in AP-E |
+| CR-003 | MASTER_PROJECT_PLAN §1, §4.1 | Approved (Option B) | — |
+| CR-004 | MASTER_PROJECT_PLAN §2.2, backlog BL-02 | Implemented | — |
+| CR-005 | MASTER_PROJECT_PLAN §4, MILESTONE_REGISTER | Implemented | — |
+| CR-006 | MILESTONE_REGISTER S0-06/S0-11/A0.2, RISK_REGISTER R-14 | Implemented | — |
+| CR-007 | SYSTEM_REQUIREMENTS SR-PRIV-01 | Approved | Apply in AP-E |
+| CR-008 | SYSTEM_REQUIREMENTS v0.2 | Approved | Apply in AP-E |

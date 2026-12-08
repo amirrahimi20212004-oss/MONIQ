@@ -4,6 +4,36 @@ One entry per working session, newest first. Each entry: stage, objective, work 
 
 ---
 
+## 2026-12-08 (day −1) — Session 4 — owner approvals; work package AP-B
+
+| Item | Value |
+|---|---|
+| Stage | Pre-start; architecture-preservation package AP-B (Stage 1 content brought forward) |
+| Objective | Apply approved change records; produce the six-layer logical architecture |
+| Where | Cloud container (documents and tooling) |
+
+**Owner decisions:** CR-001 … CR-008 approved; CR-002 with a three-tier qualification (vision / V1 acceptance / future engineering; no LLM forced into V1 before benchmarking); D-09 Option B with conditions. Standing conditions recorded in `MASTER_PROJECT_PLAN.md` §9.
+
+**Applied:** CR-001 (HARDWARE_SPECIFICATION §1.1, R-02 rewritten as development-host limits), CR-003 (plan §1 objective, R-06), CR-004 (plan §2.2), CR-005 (plan §4, M1/M2), CR-006 (S0-06 no longer waits for S0-11; S0-11 retargeted to 17 Dec; A0.2 loses the 30 GB clause; R-14). CR-002, CR-007, CR-008 change requirement text and are scheduled for AP-E.
+
+**AP-B work:** `TECHNICAL_ARCHITECTURE.md` v0.1: shared front end + six layers, event envelope, activation cascade, timing split, resource strategy, governor policy, per-host tiers, degradation ladder, Option B exit plan, privacy, failure model, 7 architecture decisions, traceability for all 30 v0.1 requirements. New `tools/moniq_trace_check.py` + tests.
+
+**Tests**
+
+| Check | Where | Result |
+|---|---|---|
+| `python3 tools/moniq_trace_check.py` | Container | First run **failed**: architecture cited `SR-ARCH-02`, which does not exist until AP-E. Fixed by citing CR-002(d). Re-run: exit 0, 30/30 traced, 0 undefined |
+| `python3 -m unittest tests.test_moniq_trace_check tests.test_moniq_env_check tests.test_moniq_mic_check` | Container | 20 passed |
+| Timing budget arithmetic (§4.1, upper estimates) | Review | Caption 0.25 + 0.05 + 1.0 + 0.1 = 1.40 s ≤ 1.5 s; alert 1.0 + 0.3 + 0.1 = 1.40 s ≤ 2 s. **Estimates only; margin at the upper bound is 0.1 s for captions** |
+
+**Not verified:** nothing in the architecture is measured. Every [EST] figure needs a Stage 2 measurement.
+
+**Schedule status:** Stage 0 ON TRACK (owner tasks outstanding). Stage 1 content ahead of baseline (AP-B done before Stage 1 starts), which reduces the Stage 1 load risk noted in Session 3.
+
+**Next:** AP-C, deployment hosts (development / portable / wearable; phone vs dedicated vs hybrid; glasses evaluation; cloud assessment frame). Needs web research for cited figures.
+
+---
+
 ## 2026-12-08 (day −1) — Session 3 — work package AP-A
 
 | Item | Value |

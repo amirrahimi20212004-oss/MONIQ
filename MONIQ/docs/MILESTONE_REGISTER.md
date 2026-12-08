@@ -9,8 +9,8 @@ Status values: Not started · In progress · Partially complete · Complete (ver
 | ID | Stage | Milestone | Planned finish | Forecast finish | Actual finish | Status | Evidence |
 |---|---|---|---|---|---|---|---|
 | M0 | 0 | Project initialisation | 2026-12-10 | 2026-12-10 | — | In progress | §3 below |
-| M1 | 1 | Research and system architecture; scope frozen | 2026-12-17 | 2026-12-17 | — | Not started | — |
-| M2 | 2 | Software intelligence engine demonstrable | 2027-01-07 | 2027-01-07 | — | Not started | — |
+| M1 | 1 | Research and system architecture; scope frozen; justified model **shortlist** (CR-005) | 2026-12-17 | 2026-12-17 | — | Not started | — |
+| M2 | 2 | Software intelligence engine demonstrable; **models selected by benchmark** (CR-005) | 2027-01-07 | 2027-01-07 | — | Not started | — |
 | M3 | 3 | Hardware integrated with software | 2027-01-21 | 2027-01-21 | — | Not started | — |
 | M4 | 4 | Wearable demonstrator | 2027-02-04 | 2027-02-04 | — | Not started | — |
 | M5 | 5 | Testing and validation results | 2027-02-18 | 2027-02-18 | — | Not started | — |
@@ -32,7 +32,7 @@ Status values: Not started · In progress · Partially complete · Complete (ver
 | # | Criterion (directive §4) | How it is verified | Status | Evidence |
 |---|---|---|---|---|
 | A0.1 | Repository exists | Remote reachable; tracking docs committed and pushed | **Met** (2026-12-08) | `amirrahimi20212004-oss/MONIQ`, branch `claude/brave-galileo-6dguw0`; `MONIQ/docs/` |
-| A0.2 | Development environment works | On the **owner's MacBook**: `tools/moniq_env_check.py` report recorded; ≥ 30 GB free; venv created; `tools/moniq_mic_check.py` verdict OK and playback heard; `python -m unittest tests.test_moniq_env_check tests.test_moniq_mic_check` passes | **Partially met**: report recorded 12-08 | Container checks only (see `DEVELOPMENT_LOG.md`), which do not count: V1 runs on the MacBook |
+| A0.2 | Development environment works | On the **owner's MacBook**: `tools/moniq_env_check.py` report recorded; venv created; `tools/moniq_mic_check.py` verdict OK and playback heard; `python -m unittest tests.test_moniq_env_check tests.test_moniq_mic_check` passes | **Partially met**: report recorded 12-08 | Container checks only (see `DEVELOPMENT_LOG.md`), which do not count: V1 runs on the MacBook |
 | A0.3 | Equipment inventory documented | `HARDWARE_SPECIFICATION.md` §1 filled by the owner from the physical workshop | Not met | Template only |
 | A0.4 | Initial technical requirements written | `SYSTEM_REQUIREMENTS.md` v0.1 exists, every requirement has an ID, source and verification method; owner has reviewed it | Partially met | Draft v0.1 written 2026-12-08; owner review pending |
 
@@ -47,13 +47,13 @@ Owner = who must do it. "Claude" tasks are done in the repository; "Owner" tasks
 | S0-03 | Run `tools/moniq_env_check.py` on the MacBook and commit the report into `HARDWARE_SPECIFICATION.md` §1.1 | Owner | S0-04 | 12-09 | 0.5 h | **Done** 12-08 | Report in `HARDWARE_SPECIFICATION.md` §1.1 |
 | S0-04 | Write the MacBook environment check tool (stdlib only, no serials/usernames in output) with tests | Claude | — | 12-09 | 1.5 h | **Done** 12-08 | `tools/moniq_env_check.py`; `tests/test_moniq_env_check.py` |
 | S0-05 | Physical equipment inventory (microcontrollers, mics, haptics, batteries, test equipment, 3D printer?) | Owner | — | 12-10 | 2–3 h | Not started | Fill `HARDWARE_SPECIFICATION.md` §1.2–1.4 |
-| S0-06 | MacBook dev setup: `.venv` with **MONIQ packages only** (numpy, sounddevice; not the Second Sight `requirements.txt`), VS Code interpreter, microphone permission, `tools/moniq_mic_check.py` verdict OK + playback heard | Owner (Claude guides) | S0-11, S0-12 | 12-10 | 1 h | Not started | Evidence: mic-check output and env-check re-run inside the venv, pasted in `DEVELOPMENT_LOG.md` |
+| S0-06 | MacBook dev setup: `.venv` with **MONIQ packages only** (numpy, sounddevice; not the Second Sight `requirements.txt`), VS Code interpreter, microphone permission, `tools/moniq_mic_check.py` verdict OK + playback heard | Owner (Claude guides) | S0-12 | 12-10 | 1 h | Not started | Evidence: mic-check output and env-check re-run inside the venv, pasted in `DEVELOPMENT_LOG.md` |
 | S0-07 | Write baseline system requirements v0.1 | Claude | — | 12-10 | 2 h | **Done (draft)** 12-08 | `SYSTEM_REQUIREMENTS.md` |
 | S0-08 | Owner review of `SYSTEM_REQUIREMENTS.md` v0.1 and decisions D-01, D-04, D-06, D-07, D-08 | Owner | S0-07 | 12-10 | 1 h | Not started | Record answers in `MASTER_PROJECT_PLAN.md` §7 |
 | S0-09 | Initial risk register | Claude | — | 12-10 | 1 h | **Done** 12-08 | `RISK_REGISTER.md` |
-| S0-11 | Free disk space on the MacBook to **≥ 30 GB** (cleanup first; no purchase without approval) | Owner | — | 12-10 | 0.5–1 h | Not started | Evidence: `df -h ~` output |
+| S0-11 | Free disk space on the MacBook for Stage 2: **≈ 15 GB minimum / ≈ 25 GB recommended** (CR-006; measure first, remove only regenerable caches, move rather than delete; no purchase without approval). **No longer blocks Stage 0** | Owner | — | **12-17** | 0.5–1 h | Not started | Evidence: `df -h ~` output |
 | S0-12 | Write `tools/moniq_mic_check.py` (record, level in dBFS, silence/clipping verdict, playback) with tests | Claude | — | 12-09 | 1 h | **Done** 12-08 | `tests/test_moniq_mic_check.py` 5/5 pass (container, synthetic signals only) |
-| S0-10 | Stage 0 exit review: verify A0.1–A0.4, issue notification | Claude | S0-05, S0-06, S0-08, S0-11 | 12-10 | 0.5 h | Not started | — |
+| S0-10 | Stage 0 exit review: verify A0.1–A0.4, issue notification | Claude | S0-05, S0-06, S0-08 | 12-10 | 0.5 h | Not started | — |
 
 **Stage 0 progress:** 7 of 12 tasks done; acceptance criteria 1 of 4 met, 2 partial (A0.2: machine known, environment not yet working; A0.4: draft awaiting review). Remaining tasks are owner-side.
 
@@ -63,8 +63,8 @@ Source: `MONIQ/governance/MONIQ-V1-ARCHITECTURE-PRESERVATION-DIRECTIVE-2026-12-0
 
 | ID | Work package | Output | Planned | Status | Evidence |
 |---|---|---|---|---|---|
-| AP-A | Record directive; change record CR-001..008; storage reassessment | Governance files | 12-08 | **Complete — awaiting owner decisions on CRs** | Both governance files, commit of 2026-12-08 |
-| AP-B | Six-layer modular architecture; coordination layer; scheduling, streaming, quantisation, shared front end, model unloading | `TECHNICAL_ARCHITECTURE.md` | 12-11 → 12-12 | Not started (awaits AP-A approval) | — |
+| AP-A | Record directive; change record CR-001..008; storage reassessment | Governance files | 12-08 | **Complete** 12-08 | Governance files; owner approved CR-001..008 and D-09 (Option B) 12-08 |
+| AP-B | Six-layer modular architecture; coordination layer; scheduling, streaming, quantisation, shared front end, model unloading | `TECHNICAL_ARCHITECTURE.md` | 12-11 → 12-12 | **Complete** 12-08 (logical architecture v0.1; freezes at M1 with AP-C..E) | `TECHNICAL_ARCHITECTURE.md` v0.1; `tools/moniq_trace_check.py` exit 0 (30/30 requirements traced); 20 unit tests pass (container) |
 | AP-C | Compute environments: development / portable / wearable; phone-assisted vs dedicated vs hybrid; glasses evaluation; cloud assessment frame | `TECHNICAL_ARCHITECTURE.md`, `HARDWARE_SPECIFICATION.md` | 12-12 → 12-14 | Not started | — |
 | AP-D | Evidence-based model candidate matrix (cited sizes, licences, runtimes); benchmark protocol; **no final choice** | `SOFTWARE_SPECIFICATION.md`, `TESTING_PROTOCOL.md` | 12-14 → 12-16 | Not started | — |
 | AP-E | Performance gates per subsystem (proposed vs verified columns) | `SYSTEM_REQUIREMENTS.md` v0.2 | 12-16 → 12-17 | Not started | — |

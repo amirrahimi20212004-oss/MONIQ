@@ -43,8 +43,8 @@ Audio input devices:
 | Fact | Consequence |
 |---|---|
 | Apple M2 (4 performance + 4 efficiency cores), native arm64 Python | On-device ASR is plausible with Metal/Core ML-accelerated runtimes (to be measured, not assumed) |
-| **8 GB unified memory** | The binding constraint. ASR + diarisation + sound classifier + IDE + browser must fit in ~8 GB shared with the GPU. Model choice is limited to small/quantised models; large Whisper-class models are ruled out for live use (R-02) |
-| **10.1 GB free disk** | **Blocker** for Stage 2. With 8 GB RAM macOS swaps to disk, and low free space degrades the whole machine. Target ≥ 30 GB free before installing ML tooling (task S0-11, risk R-14) |
+| **8 GB unified memory** | The binding constraint **of the development host** (not of the product, CR-001). Running ASR + diarisation + sound classifier + IDE + browser together in ~8 GB shared with the GPU needs scheduling, model unloading and per-host model tiers (`TECHNICAL_ARCHITECTURE.md` §5). Which models run live is decided by benchmark per target host (CR-005), not by this laptop (R-02) |
+| **10.1 GB free disk** | Enough for Stage 0. **Not enough for Stage 2**: staged targets ≈ 15 GB minimum / ≈ 25 GB recommended free by 18 Dec (CR-006, estimates to be replaced by measurements; task S0-11, risk R-14) |
 | Python 3.13.5 (python.org build) | Meets the ≥ 3.11 rule. Some ML wheels may lag on 3.13; check per package in Stage 1 |
 | No `ffmpeg`, no `cmake` | Needed in Stage 2 (audio conversion; building native ASR runtimes). Install via Homebrew **after** S0-11 |
 | Second input, transport "unknown", user-named | Probably an iPhone Continuity microphone. Owner to confirm. Not to be used for tests: its availability and processing are outside our control |

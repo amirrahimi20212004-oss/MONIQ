@@ -19,7 +19,7 @@ This file is the single source of truth for **scope, schedule, budget rules and 
 
 1. captures speech from a body-worn microphone and shows live captions with anonymous speaker labels on a screen the user can read;
 2. detects a defined, small set of important environmental sounds and signals them through haptics and on screen, marked as supplementary;
-3. runs untethered from mains power for a measured period;
+3. runs its **core path** (captions, anonymous diarisation, environmental alerts, haptics) on **portable hardware**, untethered from mains power for a measured period; conversational context may temporarily use a nearby computer for the demonstration only (D-09 Option B), never as a permanent product dependency;
 4. has its accuracy, latency, battery life and failure modes measured and written down honestly;
 
 and a documented judgement on whether MONIQ deserves to become a company.
@@ -44,7 +44,7 @@ V1 is a **demonstrator**, not a product. It is not a medical device, not clinica
 | Vision / camera features | Not in the directive's mission list; Second Sight evidence (P5: 20 of 23 announcements wrong) says it would not be ready in 90 days |
 | **Speaker identification by enrolled voiceprint** | Special-category biometric data under UK GDPR; needs explicit consent from every enrolled person (2.0 §8.2). V1 does anonymous diarisation only. See decision D-04 |
 | Hearing-aid or audio-routing integration | Medical-device risk (2.0 §8.3) |
-| Display glasses | Cost (≈ £300–£800) exceeds a month's budget; screen = phone, tablet or laptop in V1 |
+| Display glasses (**purchase**) | Cost (≈ £300–£800) exceeds a month's budget; screen = phone, tablet or laptop in V1. Glasses **evaluation** (SDK, audio access, display, power, cost) is in scope as paper work (CR-004, AP-C) |
 | Custom PCB, injection-moulded enclosure | Not needed for a demonstrator; 3D print or off-the-shelf enclosure |
 | Languages other than English; BSL | Capacity |
 | Cloud processing of audio | Privacy default is on-device (SR-PRIV-01). Allowed only by recorded owner decision |
@@ -71,8 +71,8 @@ The repository already holds MONIQ Phase 0 research (`MONIQ/research/`) and a go
 | Stage | Name | Start | End (deadline) | Days | Exit criteria (directive §4) |
 |---|---|---|---|---|---|
 | 0 | Project initialisation | 2026-12-09 | **2026-12-10** | 2 | Repository exists; dev environment works; equipment inventory documented; initial technical requirements written |
-| 1 | Research and system architecture | 2026-12-11 | **2026-12-17** | 7 | Every major component justified; architecture documented; technical risks identified; initial scope frozen |
-| 2 | Software intelligence engine | 2026-12-18 | **2027-01-07** | 21 | Demonstrable ASR, speaker diarisation, sound classification; reproducible test results; known limitations documented |
+| 1 | Research and system architecture | 2026-12-11 | **2026-12-17** | 7 | Every major component justified (models: justified shortlist + selection rule, CR-005); architecture documented; technical risks identified; initial scope frozen |
+| 2 | Software intelligence engine | 2026-12-18 | **2027-01-07** | 21 | Demonstrable ASR, speaker diarisation, sound classification; reproducible test results; known limitations documented; models selected by benchmark (CR-005) |
 | 3 | Hardware integration | 2027-01-08 | **2027-01-21** | 14 | Hardware ↔ software communication; I/O works; power measured; connectivity reliability tested; failures documented |
 | 4 | Wearable prototype | 2027-01-22 | **2027-02-04** | 14 | Functional wearable demonstrator; stable integration; wearability assessed; basic operational testing |
 | 5 | Testing and validation | 2027-02-05 | **2027-02-18** | 14 | Methodology documented; results recorded; failures classified; limitations identified; improvements prioritised |
@@ -123,8 +123,8 @@ The repository already holds MONIQ Phase 0 research (`MONIQ/research/`) and a go
 | D-05 | Cloud services (ASR or LLM for summaries) | Recommend on-device only; cloud allowed only for the owner's own test audio, if at all | 2026-12-17 | Open |
 | D-06 | Budget month definition; anything already spent | Assume calendar months, £0 spent to date | 2026-12-10 | Open |
 | D-07 | Owner availability 24 Dec–1 Jan | Needed to plan Stage 2 | 2026-12-11 | Open |
-| D-09 | Final-demo dependency on the MacBook (CR-003): (A) demo fully on portable host + wearable, or (B) core path on portable host, context may use a nearby host | Recommend **B**, with A attempted if Stage 3 runs ahead | 2026-12-11 | Open |
-| D-10 | Approve or reject change records CR-001 … CR-008 (`MONIQ/governance/MONIQ-V1-CHANGE-RECORD.md`) | — | 2026-12-10 | Open |
+| D-09 | Final-demo dependency on the MacBook (CR-003): (A) demo fully on portable host + wearable, or (B) core path on portable host, context may use a nearby host | Recommend **B**, with A attempted if Stage 3 runs ahead | 2026-12-11 | **Decided 2026-12-08: Option B** (with owner conditions, §9) |
+| D-10 | Approve or reject change records CR-001 … CR-008 (`MONIQ/governance/MONIQ-V1-CHANGE-RECORD.md`) | — | 2026-12-10 | **Decided 2026-12-08: all approved**; CR-002 with tiering qualification |
 | D-08 | Confirm the supersessions in §3 (build-first replaces validation-first) | Recommend confirming; recorded here as the working position | 2026-12-11 | Open (working position applied) |
 
 ## 8. Baseline change log
@@ -132,4 +132,17 @@ The repository already holds MONIQ Phase 0 research (`MONIQ/research/`) and a go
 | Date | Change | Approved by | Reason |
 |---|---|---|---|
 | 2026-12-08 | Baseline 1.0 created from the directive | Owner directive | — |
-| 2026-12-08 | Architecture-preservation directive received; proposed changes CR-001 … CR-008 recorded, **none applied** | Pending (D-10) | Directive of 2026-12-08 (`MONIQ/governance/`) |
+| 2026-12-08 | Architecture-preservation directive received; CR-001 … CR-008 recorded | Owner, 2026-12-08 (D-10) | Directive of 2026-12-08 (`MONIQ/governance/`) |
+
+## 9. Standing owner conditions (2026-12-08)
+
+These apply to every architecture and implementation decision until the owner withdraws them.
+
+1. Requirements are tiered: **vision** (eventual product), **V1 acceptance** (implemented and demonstrated by 8 Mar 2027), **future engineering** (needs more research, optimisation or hardware). All eight vision capabilities stay in the vision tier (CR-002).
+2. Conversational context is a core vision requirement. No local language model or implementation is forced into V1 before benchmarking.
+3. The nearby computer allowed by D-09 is never a permanent product dependency.
+4. Accuracy and functionality targets are not lowered to meet the schedule. A schedule conflict is reported, not absorbed.
+5. No hardware purchase without owner approval.
+6. No milestone is marked complete without supporting evidence.
+7. Existing restrictions on human testing stay in force (D-02).
+8. The original vision is maintained; development-machine limits are not product limits.

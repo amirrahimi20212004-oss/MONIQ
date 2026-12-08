@@ -22,6 +22,7 @@
 | File | Purpose | Requirement |
 |---|---|---|
 | `tools/moniq_env_check.py` | Stage 0: report the development machine's chip, memory, OS, Python and audio inputs without serials or personal paths | Stage 0 A0.2 |
+| `tools/moniq_trace_check.py` | Every requirement in `SYSTEM_REQUIREMENTS.md` is traced in `TECHNICAL_ARCHITECTURE.md` §10, and no undefined ID is cited. Run after any requirement or architecture change | Doc consistency (directive §9) |
 | `tools/moniq_mic_check.py` | Stage 0: record a clip, report peak/RMS dBFS, detect digital silence (macOS permission failure) and clipping, play back. Saves nothing unless `--save` | Stage 0 A0.2 |
 
 ## 3. Dependency and model register
