@@ -80,7 +80,7 @@ The owner resolved D-11 on 2026-12-08 with **option A**. The cited comparison an
 
 | ID | Task | Owner | Depends on | Due | Status | Why it is on the critical path |
 |---|---|---|---|---|---|---|
-| S1-01 | **iOS toolchain feasibility**: install Xcode + iOS platform, build and run a trivial app on the iPhone 15 Pro Max with a free signing team; log disk before/after | Owner (Claude guides) | Disk check | **12-11** | Not started | D-11 option A (phone-first) depends on it. Xcode with the iOS platform needs on the order of 10–20 GB [EST, measure]; ≈ 22 GB is free, so it may consume the Stage 2 benchmark space (S0-11). If it cannot fit or deploy, D-11 must be revisited **before** the BOM |
+| S1-01 | **iOS toolchain feasibility**: install Xcode + iOS platform, build and run a trivial app on the iPhone 15 Pro Max with a free signing team; log disk before/after | Owner (Claude guides) | Disk check | **12-11** | **Blocked at Mac setup** | macOS 15.0.1, ≈20 GB available and no iPhone SDK. [Deployment check ready](../../experiments/moniq/2026-12-09-ios-deployment/README.md). A compatible host, full Xcode and physical launch remain required before the BOM. |
 | S1-02 | Workshop electronics inventory (MCUs, haptic actuators/drivers, batteries, chargers, buttons, test equipment) | Owner | — | **12-10** | Not started | The BOM needs it; unrecorded parts get bought twice |
 | S1-03 | Initial BOM for the wearable unit + purchase approval request | Claude | S1-01, S1-02 | **12-15** | Not started | Order must be placed by 12-18 (CP-2) before Christmas post |
 | S1-04 | Approve or amend BOM; place order | Owner | S1-03 | **12-16 / 12-18** | Not started | CP-2 |

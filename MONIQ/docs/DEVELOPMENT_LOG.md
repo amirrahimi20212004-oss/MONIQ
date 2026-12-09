@@ -1,5 +1,17 @@
 # MONIQ V1 — Development log
 
+## 2026-12-09 — Session 21 (Codex) — iPhone deployment preflight
+
+Read the new shared `AGENTS.md` and `HANDOFF.md` from the current branch at `e3e8eba39c62be1c5c536fcf88e08a061631b708`. The owner replied “oksy go” to the iPhone next step. The Stage 0 deadline remains 10 December and the early S1-01 deployment check is due 11 December.
+
+The development Mac reports macOS 15.0.1 and about 20 GB available. Command Line Tools are selected. The iPhoneOS SDK and deployment tool are unavailable. Prepared the [single-screen iPhone deployment check](../../experiments/moniq/2026-12-09-ios-deployment/README.md) and recorded the prerequisites and pass criteria. No participant data is involved.
+
+**Verification on the MacBook:** 32 targeted MONIQ tests passed and all 35 requirements remain traceable. The new project file passed `plutil -lint`; Swift source passed a syntax parse with implicit modules disabled. The host type check failed in Command Line Tools with conflicting `SwiftBridging` module definitions. No physical iOS build or run was possible.
+
+**Schedule:** S1-01 is blocked at the Mac setup step. The 11 December checkpoint is at risk. Stage dates, milestones and spend remain unchanged (£0). The owner can check available macOS updates or use another compatible Mac. S1-02 can proceed independently from the workshop inventory.
+
+---
+
 ## 2026-12-08 — Session 20 — First merge to main (Claude)
 
 The owner asked to merge the working branch into `main` ("okay merge please"). Pull request https://github.com/amirrahimi20212004-oss/MONIQ/pull/1 was opened and merged (merge commit `472a4ca`, 20 commits, fast-forwardable). Before merging, the MONIQ tests passed (2 skipped) and the traceability check returned exit 0 in the container. The working branch was fast-forwarded to `main`. `AGENTS.md`, `CLAUDE.md` and `HANDOFF.md` are now on the default branch.
